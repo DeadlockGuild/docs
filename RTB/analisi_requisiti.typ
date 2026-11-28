@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-11-18] \
-  #text(size: 14pt)[Versione: 0.1.1]
+  #text(size: 14pt)[Data: 2026-11-28] \
+  #text(size: 14pt)[Versione: 0.2.0]
   
   #v(1.5cm)
   #grid(
@@ -35,7 +35,7 @@
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
     text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin],
-    text(weight: "bold")[Verificatori:], [Mattia Scomparin],
+    text(weight: "bold")[Verificatori:], [Mattia Scomparin, Nikola Miljanovic],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
   
@@ -67,6 +67,7 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.2.0], [2026-11-28], [Mattia Pasquato], [Nikola Miljanovic], [Stesura dei requisiti funzionali, di qualità e di vincolo; aggiunta dell'amministratore di sistema tra gli utenti],
     [0.1.1], [2026-11-20], [Carlo Nardin], [Mattia Scomparin], [Correzioni varie: Termini glossario e formattazione testo],
     [0.1.0], [2026-11-18], [Carlo Nardin \ Godwin Agbleze], [Mattia Scomparin], [Introduzione, descrizione generale del prodotto e impostazione della struttura per i requisiti]
   )
@@ -110,7 +111,7 @@ Ogni variazione, aggiunta o affinamento dei _Casi d'Uso_ e dei requisiti viene t
 == Riferimenti
 
 === Riferimenti normativi
-- *Norme di Progetto* (v????) \
+- *Norme di Progetto* (v0.2.2) \
   
 - *Regolamento del progetto didattico* (ultimo accesso: 2026-11-18) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf")
@@ -175,6 +176,7 @@ Il sistema si rivolge a una rete eterogenea di attori che ruotano attorno al paz
 - *Professionista sanitario (es. medico, pediatra, terapista)*: consulta e carica la documentazione clinica di propria competenza relativa ai pazienti che ha in carico (quali gli esami richiesti e i referti esplicitamente condivisi dalla famiglia). Non ha facoltà di modificare il Disease Pack.
 - *Struttura clinica / Centro specialistico*: ente sanitario coinvolto nella presa in carico del paziente, abilitato a validare e confermare le tappe e le checklist proposte dal sistema per le diverse fasi della patologia.
 - *Ente pubblico o scolastico (es. scuola, servizi sociali)*: attore esterno della rete di cura (come un dirigente scolastico o docente referente per il PEI) che accede in sola consultazione ai soli documenti amministrativi o educativi che la famiglia ha scelto esplicitamente di condividere.
+- *Amministratore di sistema*: figura tecnica, ricoperta durante il progetto dal gruppo di sviluppo, che carica e mantiene i Disease Pack e gli eventuali dati di configurazione della piattaforma (come l'elenco delle strutture del modulo geospaziale). È l'unico attore autorizzato a modificare i Disease Pack.
 
 
 #pagebreak()
@@ -199,39 +201,212 @@ dove:
   - *`V`* (*Vincolo*): definisce restrizioni normative, di dominio o tecnologiche a cui il sistema deve attenersi.
 - *Numero*: identificativo intero progressivo all'interno di ciascuna combinazione di importanza e tipo.
 
-== Requisiti funzionali
+La colonna *Fonti* indica l'origine di ciascun requisito:
+- *Capitolato*: Capitolato d'appalto C5 e relativo _Allegato 1 -- Suggerimenti architetturali_;
+- *VE 2026-10-23*: Verbale esterno dell'incontro con la proponente del 2026-10-23;
+- *Interno*: requisito individuato dal gruppo durante l'attività di analisi, da confermare con la proponente.
 
-#text(
+Per facilitarne la consultazione, i requisiti di ciascuna tabella sono raggruppati per area funzionale. L'attore *Utente* indica un qualsiasi utente autenticato della piattaforma, indipendentemente dal ruolo.
+
+// Riga di intestazione di un'area all'interno delle tabelle dei requisiti
+#let area(titolo) = table.cell(colspan: 3, fill: rgb("#f8e6d9"), align: left)[*#titolo*]
+
+// Tabella dei requisiti
+#let tabella_requisiti(..righe) = text(
   size: 10pt,
   table(
     columns: (1fr, 4.5fr, 1.5fr),
     align: (center + horizon, left + horizon, center + horizon),
     table.header([*Codice*], [*Descrizione*], [*Fonti*]),
-    // Esempio: [ROF1], [Descrizione del requisito...], [Capitolato],
-  )
+    ..righe,
+  ),
+)
+
+== Requisiti funzionali
+
+#tabella_requisiti(
+  area[Autenticazione e gestione dell'account],
+  [ROF1], [L'utente non autenticato deve potersi registrare alla piattaforma fornendo i propri dati anagrafici, un indirizzo e-mail e una password.], [Capitolato],
+  [ROF2], [L'utente non autenticato deve potersi autenticare alla piattaforma tramite le proprie credenziali.], [Capitolato],
+  [ROF3], [Il sistema deve richiedere un secondo fattore di autenticazione (MFA) agli utenti con ruolo professionale (Care Navigator, professionista sanitario, struttura clinica, ente pubblico o scolastico).], [Capitolato],
+  [ROF4], [L'utente deve poter terminare la propria sessione (_logout_).], [Interno],
+  [ROF5], [L'utente non autenticato deve poter recuperare l'accesso al proprio account tramite una procedura di reimpostazione della password inviata via e-mail.], [Interno],
+  [ROF6], [L'utente deve poter visualizzare e modificare i dati del proprio profilo e la propria password.], [Interno],
+  [RDF1], [Il Caregiver deve poter attivare facoltativamente l'autenticazione a più fattori sul proprio account.], [Capitolato],
+
+  area[Consensi e diritti sui dati personali],
+  [ROF7], [Al primo accesso, l'utente deve prendere visione dell'informativa sul trattamento dei dati e prestare un consenso esplicito al trattamento dei dati sanitari prima di poter utilizzare la piattaforma.], [Capitolato],
+  [ROF8], [Il Caregiver deve poter visualizzare i consensi prestati per ciascun attore della rete di cura e revocarli in qualsiasi momento.], [Capitolato],
+  [ROF9], [L'utente deve poter richiedere l'esportazione dei propri dati personali in un formato strutturato e leggibile.], [Capitolato],
+  [ROF10], [L'utente deve poter richiedere la cancellazione del proprio account e dei dati personali associati.], [Capitolato],
+
+  area[Rete di cura e permessi],
+  [ROF11], [Il Caregiver deve poter creare il profilo del paziente indicandone i dati anagrafici e la patologia, alla quale il sistema associa il Disease Pack corrispondente.], [Capitolato],
+  [ROF12], [Il Caregiver deve poter modificare i dati anagrafici del paziente.], [Interno],
+  [ROF13], [Il Caregiver deve poter invitare un nuovo attore nella rete di cura del paziente specificandone il ruolo (Care Navigator, professionista sanitario, struttura clinica, ente pubblico o scolastico).], [Capitolato \ VE 2026-10-23],
+  [ROF14], [L'attore invitato deve poter accettare o rifiutare l'invito a entrare nella rete di cura di un paziente.], [Interno],
+  [ROF15], [L'utente deve poter visualizzare l'elenco degli attori della rete di cura del paziente con il rispettivo ruolo.], [Capitolato],
+  [ROF16], [Il Caregiver deve poter rimuovere un attore dalla rete di cura del paziente; il sistema deve revocargli immediatamente l'accesso a tutti i dati del paziente.], [Interno],
+  [ROF17], [Il sistema deve consentire a ciascun attore l'accesso ai soli dati dei pazienti della cui rete di cura fa parte, limitatamente alle operazioni ammesse dal proprio ruolo e agli attributi della singola risorsa.], [Capitolato],
+  [ROF18], [Il professionista sanitario deve poter accedere ai documenti relativi agli esami da lui richiesti per il paziente e a quelli che il Caregiver ha esplicitamente condiviso con lui.], [VE 2026-10-23],
+  [ROF19], [L'ente pubblico o scolastico deve poter consultare, in sola lettura, esclusivamente i documenti che il Caregiver ha esplicitamente condiviso con lui.], [Capitolato \ VE 2026-10-23],
+  [ROF20], [L'utente che fa parte della rete di cura di più pazienti deve poter selezionare il paziente su cui operare.], [Interno],
+  [ROF21], [L'utente deve poter visualizzare una dashboard del paziente che riepiloghi, nei limiti dei propri permessi, le prossime scadenze, le attività da completare e i documenti caricati di recente.], [Capitolato],
+  [RDF2], [L'utente deve poter inviare messaggi testuali diretti agli altri attori della rete di cura del paziente.], [VE 2026-10-23],
+  [RDF3], [L'utente deve poter allegare a un messaggio un documento del fascicolo, che il destinatario può aprire solo se autorizzato a visualizzarlo.], [VE 2026-10-23],
+  [RFF1], [L'amministratore di sistema deve poter configurare i permessi associati ai ruoli e definire nuovi tipi di attore senza modificare il codice della piattaforma.], [VE 2026-10-23],
+
+  area[Fascicolo digitale],
+  [ROF22], [L'utente autorizzato deve poter caricare un documento nel fascicolo del paziente indicandone la tipologia (referto, piano terapeutico, PAI, PEI, certificazione amministrativa o scolastica).], [Capitolato],
+  [ROF23], [Il sistema deve associare a ogni documento i relativi metadati: titolo, tipologia, data del documento, data di caricamento e autore del caricamento.], [Interno],
+  [ROF24], [L'utente deve poter visualizzare l'elenco dei documenti del paziente a cui ha accesso, filtrandoli per tipologia e per data.], [Interno],
+  [ROF25], [L'utente deve poter visualizzare e scaricare un documento a cui ha accesso.], [Capitolato],
+  [ROF26], [Il Caregiver deve poter stabilire, per ciascun documento, quali attori della rete di cura sono autorizzati a visualizzarlo, e modificare tale scelta in qualsiasi momento.], [Capitolato \ VE 2026-10-23],
+  [ROF27], [L'utente autorizzato deve poter caricare una nuova versione di un documento; il sistema deve conservare tutte le versioni precedenti.], [Capitolato],
+  [ROF28], [L'utente deve poter consultare lo storico delle versioni di un documento a cui ha accesso.], [Capitolato],
+  [ROF29], [L'utente deve poter eliminare un documento da lui caricato.], [Interno],
+  [ROF30], [Il professionista sanitario deve poter caricare nel fascicolo del paziente la documentazione clinica di propria competenza.], [Capitolato],
+
+  area[Fasi della patologia, checklist e timeline],
+  [ROF31], [Il sistema deve associare a ogni paziente una fase clinica corrente, scelta tra quelle definite dal Disease Pack della sua patologia.], [Capitolato],
+  [ROF32], [Il Care Navigator deve poter aggiornare la fase clinica corrente del paziente.], [VE 2026-10-23],
+  [ROF33], [All'impostazione di una nuova fase clinica, il sistema deve proporre le attività previste dai template del Disease Pack per quella fase; le attività diventano effettive solo dopo la conferma del Caregiver o della struttura clinica.], [Capitolato \ VE 2026-10-23],
+  [ROF34], [L'utente deve poter visualizzare la checklist delle attività del paziente con lo stato di ciascuna (da completare, completata).], [Capitolato],
+  [ROF35], [L'utente autorizzato deve poter segnare un'attività come completata o riportarla allo stato da completare.], [Capitolato],
+  [ROF36], [Il Caregiver e il Care Navigator devono poter aggiungere manualmente un'attività alla checklist del paziente.], [Interno],
+  [ROF37], [Il Caregiver e il Care Navigator devono poter modificare o eliminare un'attività della checklist.], [Interno],
+  [ROF38], [L'utente deve poter visualizzare la timeline di cura del paziente, ossia la rappresentazione cronologica delle fasi, delle attività e delle scadenze passate e future.], [Capitolato],
+  [ROF39], [Il Care Navigator deve poter monitorare lo stato di avanzamento delle attività e delle scadenze di tutti i pazienti che segue.], [Capitolato],
+
+  area[Scadenze e notifiche],
+  [ROF40], [L'utente autorizzato deve poter inserire manualmente una scadenza indicandone titolo, categoria (clinica, amministrativa, scolastica), data ed eventuale descrizione.], [Capitolato \ VE 2026-10-23],
+  [ROF41], [L'utente autorizzato deve poter modificare o eliminare una scadenza.], [Interno],
+  [ROF42], [L'utente deve poter visualizzare l'elenco delle scadenze del paziente in ordine cronologico, con evidenza di quelle imminenti e di quelle superate.], [Capitolato],
+  [ROF43], [L'utente autorizzato deve poter segnare una scadenza come completata; il sistema deve quindi annullare i promemoria non ancora inviati.], [Capitolato],
+  [ROF44], [Il sistema deve pianificare automaticamente, per ogni scadenza, più promemoria a intervalli prestabiliti (ad esempio 30, 7 e 1 giorno prima).], [Capitolato],
+  [ROF45], [Il sistema deve inviare i promemoria tramite notifiche push sui dispositivi dell'utente.], [Capitolato],
+  [ROF46], [Il sistema deve inviare i promemoria tramite e-mail.], [Capitolato],
+  [ROF47], [Il sistema deve inviare una segnalazione al Care Navigator quando una scadenza viene superata senza che sia stata segnata come completata.], [Capitolato],
+  [ROF48], [Il sistema deve proporre le scadenze previste dai template del Disease Pack per la fase clinica del paziente; le scadenze diventano effettive solo dopo conferma umana.], [Capitolato],
+  [RDF4], [L'utente deve poter scegliere i canali (push, e-mail) attraverso cui ricevere i promemoria.], [Interno],
+  [RDF5], [L'utente deve poter consultare all'interno dell'applicazione l'elenco delle notifiche ricevute.], [Interno],
+
+  area[Assistente conversazionale],
+  [ROF49], [L'utente deve poter porre domande in linguaggio naturale all'assistente virtuale tramite un'interfaccia di chat.], [Capitolato],
+  [ROF50], [L'assistente deve generare le risposte basandosi esclusivamente sui documenti della base di conoscenza del Disease Pack associato al paziente.], [Capitolato \ VE 2026-10-23],
+  [ROF51], [Ogni risposta dell'assistente deve riportare i riferimenti ai documenti da cui sono tratte le informazioni, consentendo all'utente di aprirli.], [Capitolato \ VE 2026-10-23],
+  [ROF52], [Se non trova fonti pertinenti alla domanda, l'assistente deve dichiarare di non disporre dell'informazione e invitare l'utente a contattare il proprio Care Navigator, senza formulare ipotesi.], [Capitolato],
+  [ROF53], [Se l'utente chiede informazioni su documenti a cui l'assistente non ha accesso, l'assistente deve dichiarare il proprio limite senza inventare dati.], [VE 2026-10-23],
+  [ROF54], [L'assistente deve rifiutare di fornire indicazioni diagnostiche o terapeutiche, rinviando l'utente al personale sanitario.], [Capitolato],
+  [ROF55], [L'interfaccia dell'assistente deve mostrare un avviso che ne chiarisca la natura informativa e l'impossibilità di sostituire il parere del personale sanitario.], [Capitolato],
+  [ROF56], [Il sistema deve consentire l'uso dell'assistente in relazione a un paziente solo agli utenti che fanno parte della sua rete di cura.], [Capitolato],
+  [RDF6], [Ogni risposta dell'assistente deve poter mostrare, oltre al riferimento, l'estratto del documento da cui proviene l'informazione.], [VE 2026-10-23],
+  [RDF7], [L'utente deve poter consultare la cronologia delle proprie conversazioni con l'assistente.], [Interno],
+  [RDF8], [L'assistente deve poter proporre tappe e attività coerenti con la fase clinica del paziente, che diventano effettive solo dopo conferma umana.], [VE 2026-10-23],
+  [RFF2], [L'assistente deve poter rispondere a domande sui documenti del fascicolo del paziente, accedendo esclusivamente ai documenti di quel paziente che l'utente è autorizzato a visualizzare.], [VE 2026-10-23],
+  [RFF3], [L'assistente deve poter attingere, oltre al Disease Pack, a fonti esterne validate concordate con la proponente e con l'associazione.], [VE 2026-10-23],
+
+  area[Estrazione automatica di informazioni],
+  [RFF4], [Il sistema deve estrarre automaticamente dai documenti caricati (es. referti, PAI, PEI) scadenze, farmaci, dosaggi e sintomi.], [Capitolato],
+  [RFF5], [L'utente deve poter registrare una nota vocale o testuale, dalla quale il sistema estrae automaticamente scadenze, farmaci, dosaggi e sintomi.], [Capitolato],
+  [RFF6], [Il sistema deve presentare all'utente le informazioni estratte automaticamente, permettendogli di confermarle, correggerle o scartarle; solo le informazioni confermate vengono salvate.], [Capitolato],
+  [RFF7], [Il sistema deve generare, a partire dai piani PAI e PEI caricati, una proposta di checklist e di promemoria adattata alla fase clinica del paziente, soggetta a conferma umana.], [Capitolato],
+  [RFF8], [Le scadenze estratte e confermate devono essere registrate nel sistema con la relativa pianificazione dei promemoria.], [VE 2026-10-23],
+
+  area[Funzionalità evolutive],
+  [RFF9], [L'utente deve poter visualizzare su una mappa i centri clinici e i servizi territoriali più vicini alla propria posizione.], [Capitolato \ VE 2026-10-23],
+  [RFF10], [L'utente deve poter filtrare le strutture della mappa per tipologia di servizio e consultarne i dettagli (indirizzo, contatti, servizi offerti).], [Interno],
+  [RFF11], [L'amministratore di sistema deve poter inserire, modificare ed eliminare le strutture mostrate sulla mappa.], [VE 2026-10-23],
+  [RFF12], [L'utente deve poter porre domande all'assistente tramite la voce.], [Capitolato],
+  [RFF13], [L'utente deve poter ascoltare la risposta dell'assistente tramite sintesi vocale.], [Capitolato],
+  [RFF14], [Il sistema deve suggerire proattivamente le prossime tappe cliniche o burocratiche sulla base dell'evoluzione tipica della patologia; i suggerimenti diventano effettivi solo dopo conferma umana.], [Capitolato],
+
+  area[Disease Pack e amministrazione],
+  [ROF57], [L'amministratore di sistema deve poter caricare nella piattaforma un Disease Pack contenente fasi della patologia, template di checklist e scadenze, documenti della base di conoscenza, vocabolari clinici e istruzioni per l'assistente.], [Capitolato \ VE 2026-10-23],
+  [ROF58], [Il sistema deve indicizzare i documenti del Disease Pack nella base di conoscenza dell'assistente, conservandone i metadati di provenienza (fonte, data, versione, validatore).], [Capitolato],
+  [ROF59], [Il sistema deve aggiungere le istruzioni del Disease Pack al contesto di ogni domanda posta all'assistente.], [Capitolato \ VE 2026-10-23],
+  [ROF60], [Il sistema deve impedire la modifica del Disease Pack a tutti gli utenti diversi dall'amministratore di sistema.], [VE 2026-10-23],
+
+  area[Audit],
+  [ROF61], [Il sistema deve registrare ogni accesso in lettura o in modifica ai dati del paziente, indicando l'utente, l'operazione, la risorsa coinvolta e l'istante.], [Capitolato],
+  [RDF9], [Il Caregiver deve poter consultare il registro degli accessi ai dati del paziente.], [Interno],
 )
 
 == Requisiti di qualità
 
-#text(
-  size: 10pt,
-  table(
-    columns: (1fr, 4.5fr, 1.5fr),
-    align: (center + horizon, left + horizon, center + horizon),
-    table.header([*Codice*], [*Descrizione*], [*Fonti*]),
-    // Esempio: [ROQ1], [Descrizione del requisito...], [Capitolato],
-  )
+#tabella_requisiti(
+  area[Usabilità e accessibilità],
+  [ROQ1], [L'interfaccia deve adottare un design empatico e intuitivo, con layout e componenti che trasmettano chiarezza e calma, e fornire un riscontro visivo immediato a ogni azione dell'utente.], [Capitolato],
+  [ROQ2], [L'interfaccia deve rispettare le linee guida di accessibilità WCAG 2.1 al livello AA.], [Capitolato],
+  [ROQ3], [Le funzionalità di uso frequente (consultazione delle scadenze, apertura della chat con l'assistente, caricamento di un documento) devono essere raggiungibili con al massimo tre interazioni dalla schermata principale.], [Capitolato],
+  [ROQ4], [L'interfaccia e le risposte dell'assistente devono essere in lingua italiana.], [Interno],
+  [RDQ1], [L'interfaccia deve adattarsi alle dimensioni dello schermo di smartphone, tablet e computer.], [Capitolato],
+
+  area[Affidabilità dell'assistente],
+  [ROQ5], [La qualità delle risposte dell'assistente deve essere misurata su un insieme di domande e risposte attese, validato dalla proponente e dall'associazione, e raggiungere una soglia di correttezza da concordare con la proponente.], [Capitolato],
+  [ROQ6], [Il sistema deve verificare, prima di mostrarla all'utente, che ogni risposta dell'assistente sia supportata dalle fonti recuperate, scartando le risposte non fondate.], [Capitolato],
+  [ROQ7], [Il sistema deve filtrare le domande poste all'assistente, bloccando i temi non ammessi e i dati personali non necessari.], [Capitolato],
+  [RDQ2], [La risposta dell'assistente deve essere mostrata progressivamente, man mano che viene generata.], [Capitolato],
+
+  area[Sicurezza],
+  [ROQ8], [Tutte le comunicazioni tra client e servizi devono essere cifrate con protocollo TLS 1.3.], [Capitolato],
+  [ROQ9], [Tutti i dati memorizzati (documenti, database, indice vettoriale, log) devono essere cifrati a riposo con algoritmo AES-256.], [Capitolato],
+  [ROQ10], [Il client non deve contenere logica di autorizzazione né chiavi di accesso ai servizi di intelligenza artificiale; le credenziali dei servizi devono essere conservate in un gestore di segreti e non nel codice.], [Capitolato],
+  [ROQ11], [I log del sistema, compresi quelli delle interazioni con i modelli linguistici, non devono contenere dati personali in chiaro, oppure devono contenerli in forma pseudonimizzata.], [Capitolato],
+  [ROQ12], [Il registro degli accessi ai dati del paziente deve essere immutabile: le voci registrate non devono poter essere modificate né eliminate.], [Capitolato],
+  [RDQ3], [Le chiavi di cifratura devono essere gestite dal fornitore del servizio, ruotate periodicamente e separate per tipologia di dato.], [Capitolato],
+  [RDQ4], [Il sistema deve proteggersi dagli attacchi web più comuni e limitare il numero di richieste accettate per singolo client.], [Capitolato],
+
+  area[Architettura e manutenibilità],
+  [ROQ13], [Il supporto a una nuova patologia deve richiedere esclusivamente la realizzazione di un nuovo Disease Pack, senza modifiche al codice del _core_.], [Capitolato \ VE 2026-10-23],
+  [ROQ14], [Il _core_ del sistema deve essere indipendente dalla patologia e separato dai servizi di intelligenza artificiale e dai Disease Pack.], [Capitolato],
+  [ROQ15], [Il sistema deve garantire alta disponibilità e adattarsi automaticamente al carico, contenendo i costi in assenza di utilizzo.], [Capitolato],
+  [ROQ16], [Il sistema deve raccogliere in modo centralizzato log, metriche e allarmi di tutti i componenti.], [Capitolato],
+  [ROQ17], [L'infrastruttura deve essere definita tramite codice versionato (IaC), così da poter ricreare in modo riproducibile gli ambienti di sviluppo, test e dimostrazione.], [Capitolato],
+  [RDQ5], [L'accesso ai servizi esterni (in particolare ai modelli linguistici) deve avvenire tramite interfacce che ne permettano la sostituzione senza modificare la logica applicativa.], [Capitolato],
+  [RDQ6], [Le regole di autorizzazione devono essere espresse in forma dichiarativa e separate dal codice applicativo.], [Capitolato],
+  [RDQ7], [Devono essere configurati allarmi che segnalino il superamento delle soglie di spesa dei servizi cloud.], [Capitolato],
+
+  area[Processo e documentazione],
+  [ROQ18], [Lo sviluppo del prodotto e della documentazione deve rispettare quanto definito nelle _Norme di Progetto_.], [Interno],
+  [ROQ19], [Il prodotto deve essere accompagnato da un _Manuale Utente_ che ne descriva l'utilizzo per ciascun tipo di attore.], [Interno],
+  [ROQ20], [Il prodotto deve essere accompagnato da una _Specifica Tecnica_ che ne descriva l'architettura e le scelte progettuali.], [Interno],
 )
 
 == Requisiti di vincolo
 
+#tabella_requisiti(
+  area[Vincoli normativi e di dominio],
+  [ROV1], [Il sistema deve trattare i dati personali in conformità al GDPR, applicando i principi di Privacy by Design e Privacy by Default, con particolare riguardo ai dati sanitari di minori (art. 9).], [Capitolato],
+  [ROV2], [Durante la fase di analisi deve essere redatta una valutazione d'impatto sulla protezione dei dati (DPIA, art. 35 GDPR).], [Capitolato],
+  [ROV3], [Tutti i dati devono essere memorizzati ed elaborati all'interno dell'Unione Europea, comprese le richieste ai modelli linguistici.], [Capitolato],
+  [ROV4], [Il sistema non deve prendere decisioni autonome sul percorso di cura del paziente: ogni contenuto proposto dall'intelligenza artificiale deve essere confermato da un essere umano prima di diventare effettivo.], [Capitolato \ VE 2026-10-23],
+  [ROV5], [L'assistente deve limitarsi a funzioni di orientamento, organizzazione e informazione, così da non ricadere nella disciplina dei dispositivi medici (MDR) e dei sistemi di intelligenza artificiale ad alto rischio (_EU AI Act_).], [Capitolato],
+  [ROV6], [I dati dei pazienti non devono essere utilizzati per addestrare modelli di intelligenza artificiale.], [Capitolato],
+  [ROV7], [Il prodotto deve includere il solo Disease Pack della Sindrome di Sanfilippo, i cui contenuti sono forniti dall'associazione Sanfilippo Fighters e considerati già validati.], [VE 2026-10-23],
+  [ROV8], [Lo sviluppo e il collaudo devono avvenire esclusivamente con dati fittizi (Mock data), senza utilizzare dati di pazienti reali.], [VE 2026-10-23],
+
+  area[Vincoli tecnologici],
+  [ROV9], [Il frontend deve essere fruibile su iOS, Android e Web a partire da un'unica base di codice.], [Capitolato],
+  [ROV10], [L'autenticazione deve basarsi sugli standard OAuth2 e OIDC, adottando per le applicazioni il flusso _Authorization Code_ con PKCE.], [Capitolato],
+  [ROV11], [Il sistema deve operare entro i servizi e i limiti di consumo dell'account AWS messo a disposizione dalla proponente.], [VE 2026-10-23],
+  [RDV1], [Il frontend deve essere realizzato con Flutter o React Native.], [Capitolato],
+  [RDV2], [Il backend deve adottare un'architettura cloud native e serverless (es. AWS Lambda, Amazon API Gateway).], [Capitolato],
+  [RDV3], [I modelli linguistici devono essere integrati tramite servizi di intelligenza artificiale gestiti (es. Amazon Bedrock, OpenAI o modelli open source di HuggingFace).], [Capitolato],
+  [RDV4], [L'infrastruttura deve essere distribuita in una regione AWS europea (eu-south-1 Milano o eu-central-1 Francoforte).], [Capitolato],
+)
+
+== Riepilogo dei requisiti
+
 #text(
   size: 10pt,
   table(
-    columns: (1fr, 4.5fr, 1.5fr),
-    align: (center + horizon, left + horizon, center + horizon),
-    table.header([*Codice*], [*Descrizione*], [*Fonti*]),
-    // Esempio: [ROV1], [Descrizione del requisito...], [Capitolato],
-  )
+    columns: (2fr, 1fr, 1fr, 1fr, 1fr),
+    align: center + horizon,
+    table.header([*Tipo*], [*Obbligatori*], [*Desiderabili*], [*Facoltativi*], [*Totale*]),
+    [Funzionali], [61], [9], [14], [84],
+    [Di qualità], [20], [7], [0], [27],
+    [Di vincolo], [11], [4], [0], [15],
+    [*Totale*], [*92*], [*20*], [*14*], [*126*],
+  ),
 )
-
