@@ -3,13 +3,14 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #7",
   data: "2026-11-18",
-  versione: "0.1.0",
+  versione: "0.1.1",
   uso: "Interno",
   redattore: "Carlo Nardin",
   verificatore: "Nikola Miljanovic",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 1, stato di avanzamento della documentazione, proposta di automazione del flusso di versionamento e pianificazione dello Sprint 2.",
   registro_modifiche: (
+    ("0.1.1", "2026-11-29", "Carlo Nardin", "Nikola Miljanovic", "Correzioni minori"),
     ("0.1.0", "2026-11-25", "Carlo Nardin", "Nikola Miljanovic", "Prima stesura"),
   ),
 )
@@ -47,20 +48,20 @@
 Il responsabile uscente Giacomo Ravazzolo apre la riunione avviando la retrospettiva di chiusura dello Sprint 1, invitando i membri del gruppo a segnalare criticità e aspetti migliorabili emersi nel periodo appena concluso.
 
 Dal confronto emergono tre principali aree di miglioramento:
-- *Bilanciamento dei carichi di lavoro e dei ruoli*: il gruppo ha notato che gran parte delle attività iniziali è ricaduta sul ruolo di amministratore e che entrambi i membri assegnati a questo ruolo nello Sprint 1 sono studenti-lavoratori. In presenza di settimane lavorative intense, questo ha reso più difficile completare tutte le attività previste. Nei prossimi sprint si farà attenzione a distribuire i ruoli in modo più equilibrato, evitando di assegnare lo stesso ruolo a entrambi gli studenti-lavoratori nello stesso sprint.
+- *Bilanciamento dei carichi di lavoro e dei ruoli*: il gruppo ha notato che gran parte delle attività iniziali è ricaduta sul ruolo di amministratore e che entrambi i membri assegnati a questo ruolo nello Sprint 1 sono studenti-lavoratori. In presenza di settimane lavorative intense, questo ha reso più difficile completare tutte le attività previste. Nei prossimi sprint si farà attenzione a distribuire i ruoli in modo più equilibrato, evitando di assegnare il medesimo ruolo a entrambi gli studenti-lavoratori nello stesso sprint.
 - *Comunicazione tempestiva delle difficoltà*: il team riconosce la necessità di segnalare tempestivamente sul canale interno eventuali ritardi o impedimenti rispetto alle scadenze, così da permettere al responsabile di riorganizzare priorità e tempi o, quando possibile, ridistribuire i compiti tra i membri con lo stesso ruolo.
 - *Dettaglio, granularità e scadenze delle issue*: alcune issue dello Sprint 1 avevano titoli troppo generici. Si stabilisce di compilare in modo più preciso la descrizione delle issue su GitHub per chiarire l'obiettivo di ciascun compito e di fissare le scadenze in base al completamento stimato della singola attività, anziché farle coincidere automaticamente con la fine dello sprint.
 
-Nonostante un paio di attività rimaste in completamento, il gruppo valuta positivamente i progressi raggiunti nello Sprint 1 su infrastruttura, sito web, dashboard e prime stesure dei documenti.
+Al netto di alcune attività minori rimaste in corso di completamento, il gruppo valuta positivamente i progressi raggiunti nello Sprint 1 su infrastruttura, sito web, dashboard e prime stesure dei documenti.
 
 #fonte_decisione([D9], [Adottare i correttivi emersi dalla retrospettiva dello Sprint 1 (descrizioni puntuali delle issue, scadenze realistiche, distribuzione equilibrata dei ruoli) e formalizzare la retrospettiva nel Piano di Progetto.])
 
 == Stato di avanzamento della documentazione
 
 Il gruppo fa il punto sui documenti attualmente in lavorazione:
-- *Analisi dei Requisiti*: Carlo Nardin e Godwin Agbleze illustrano la prima stesura del documento, impostata sui capitoli introduttivi, sulla descrizione generale del prodotto e sullo scheletro dei requisiti. La definizione dei casi d'uso e dei diagrammi viene rimandata a valle degli incontri con l'associazione Sanfilippo Fighters e Miriade Srl, poiché il workshop di Design Sprint servirà proprio a definire con chiarezza gli attori del sistema e i relativi flussi di interazione.
+- *Analisi dei Requisiti*: Carlo Nardin e Godwin Agbleze presentano la prima stesura del documento, impostata sui capitoli introduttivi, sulla descrizione generale del prodotto e sullo scheletro dei requisiti. La definizione dei casi d'uso e dei diagrammi viene rimandata a valle degli incontri con l'associazione Sanfilippo Fighters e Miriade Srl, poiché il workshop di Design Sprint servirà proprio a definire con chiarezza gli attori del sistema e i relativi flussi di interazione.
 - *Glossario*: Nikola Miljanovic illustra lo stato del documento, già dotato di struttura introduttiva e di un primo nucleo di termini. Il gruppo concorda di adottare un popolamento graduale e incrementale, inserendo progressivamente i vocaboli effettivamente utilizzati nei documenti di progetto.
-- *Norme di Progetto*: Mattia Pasquato illustra la prima versione del documento, già comprensiva delle sezioni introduttive e dei primi contenuti, su cui verranno aggiunte le sezioni successive nei prossimi sprint.
+- *Norme di Progetto*: Mattia Pasquato espone la prima versione del documento, già comprensiva delle sezioni introduttive e dei primi contenuti, che verrà integrata con le sezioni successive nei prossimi sprint.
 
 #fonte_decisione([D10], [Proseguire la stesura della documentazione di progetto (Analisi dei Requisiti e Norme di Progetto).])
 
