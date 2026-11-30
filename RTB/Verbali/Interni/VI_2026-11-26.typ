@@ -3,13 +3,14 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #8",
   data: "2026-11-26",
-  versione: "0.1.0",
+  versione: "0.1.1",
   uso: "Interno",
   redattore: "Carlo Nardin",
   verificatore: "Nikola Miljanovic",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Allineamento sullo stato dello Sprint 2 e della documentazione, regole di gestione del backlog e della Project Board, miglioramento del workflow GitHub e pianificazione dei prossimi incontri.",
   registro_modifiche: (
+    ("0.1.1", "2026-11-30", "Carlo Nardin", "Nikola Miljanovic", "Correzioni minori"),
     ("0.1.0", "2026-11-27", "Carlo Nardin", "Nikola Miljanovic", "Prima stesura"),
   ),
 )
@@ -84,13 +85,13 @@ Infine, per rispondere alla richiesta del committente di comunicare entro il 21 
 
 #tabella_decisioni(
   (id: [D13], azioni: (
-      (azione: [Aggiornare i riferimenti ai termini del Glossario e la relativa sezione introduttiva nei documenti], issue: [#issue(103)], ass: [-], ver: [-], scad: [-]),
+      (azione: [Aggiornare i riferimenti ai termini del Glossario e la relativa sezione introduttiva nei documenti], issue: [#issue(103)], ass: [Da definire], ver: [Da definire], scad: [Da definire]),
   )),
   (id: [D14], azioni: (
-      (azione: [Aggiungere il campo «Ruolo» alle issue nella Project Board], issue: [#issue(104)], ass: [-], ver: [-], scad: [-]),
+      (azione: [Aggiungere il campo «Ruolo» alle issue nella Project Board], issue: [#issue(104)], ass: [Da definire], ver: [Da definire], scad: [Da definire]),
   )),
   (id: [D15], azioni: (
-      (azione: [Modificare la GitHub Action delle Pull Request per includere l'intera cartella public negli artefatti generati], issue: [#issue(102)], ass: [-], ver: [-], scad: [-]),
+      (azione: [Modificare la GitHub Action delle Pull Request per includere l'intera cartella public negli artefatti generati], issue: [#issue(102)], ass: [Da definire], ver: [Da definire], scad: [Da definire]),
   )),
 )
 
