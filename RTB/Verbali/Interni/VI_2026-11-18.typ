@@ -3,7 +3,7 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #7",
   data: "2026-11-18",
-  versione: "0.1.1",
+  versione: "1.0.0",
   uso: "Interno",
   redattore: "Carlo Nardin",
   verificatore: "Nikola Miljanovic",
