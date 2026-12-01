@@ -10,6 +10,7 @@
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 1, stato di avanzamento della documentazione, proposta di automazione del flusso di versionamento e pianificazione dello Sprint 2.",
   registro_modifiche: (
+    ("1.0.0", "2026-12-01", "Godwin Agbleze", "-", "Approvazione del responsabile")
     ("0.1.1", "2026-11-29", "Carlo Nardin", "Nikola Miljanovic", "Correzioni minori"),
     ("0.1.0", "2026-11-25", "Carlo Nardin", "Nikola Miljanovic", "Prima stesura"),
   ),
