@@ -3,13 +3,14 @@
 #show: verbale.with(
   titolo: "Verbale - Miriade Srl (C5)",
   data: "2026-11-17",
-  versione: "0.1.1",
+  versione: "0.1.2",
   uso: "Esterno",
   redattore: "Carlo Nardin",
   verificatore: "Nikola Miljanovic",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   riassunto: "Allineamento post-aggiudicazione: referenti aziendali, proposta di incontro con Sanfilippo Fighters e workshop di Design Sprint, modalità di comunicazione, orientamento tecnologico e pianificazione.",
   registro_modifiche: (
+    ("0.1.2", "2026-12-02", "Carlo Nardin", "Nikola Miljanovic", "Aggiunta approvazione delle proponente"),
     ("0.1.1", "2026-11-22", "Carlo Nardin", "Nikola Miljanovic", "Correzioni minori"),
     ("0.1.0", "2026-11-22", "Carlo Nardin", "Nikola Miljanovic", "Prima stesura del verbale"),
   ),
@@ -112,7 +113,5 @@ Con la presente firma, la proponente conferma che il contenuto del presente verb
 #align(right)[
   *Per Miriade Srl* \
   Emanuele Righetto \
-  // #image("../../../assets/approvazioni/Miriade_2026-11-17.png", width: 30%)
-  #v(1.2cm)
-  #line(length: 5.5cm, stroke: 0.5pt)
+  #image("../../../assets/approvazioni/Miriade_2026-11-17.png", width: 30%)
 ]
