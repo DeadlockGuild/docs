@@ -2,12 +2,14 @@
 
 #show: verbale.with(
   titolo: "Norme di Progetto",
-  data: "2026-12-01",
-  versione: "0.3.0",
+  data: "2026-12-02",
+  versione: "0.3.1",
   redattore: ("Mattia Pasquato", "Mattia Scomparin", "Carlo Nardin"),
   verificatore: ("Mattia Scomparin", "Nikola Miljanovic"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.3.1], [2026-12-02], [Carlo Nardin], [Nikola Miljanovic], [- Correzioni minori]),
+
     ([0.3.0], [2026-12-01], [Carlo Nardin], [Nikola Miljanovic], [
     - Revisione sezioni 1 (Introduzione) e 2.1 (Fornitura)
     - Stesura sezioni 2.2 (Sviluppo), 3 (Processi di supporto) e 4 (Processi organizzativi)]),
@@ -30,7 +32,7 @@ Il documento di _Norme di Progetto_ definisce e raccoglie le regole, le convenzi
 Disporre di un insieme di norme condiviso e documentato offre al gruppo un riferimento comune da rispettare, permettendo a tutti i componenti di operare con uniformità e di portare a termine il progetto secondo criteri di #g[efficacia] ed #g[efficienza]. Poiché il modo di lavorare del gruppo evolve con l'avvio di nuove fasi e si affina con l'esperienza maturata sul campo, il documento segue un approccio *iterativo e incrementale*: viene sia esteso con nuove sezioni lungo il ciclo di vita del software, sia rivisto sulle parti già redatte sulla base delle decisioni e delle retrospettive interne, fino al consolidamento delle #g[Baseline] di progetto.
 
 == Scopo del prodotto
-Il progetto ha come obiettivo la realizzazione di *RareCare Navigator* (#g[Capitolato] C5), una piattaforma digitale multipiattaforma dotata di assistente virtuale basato su #g[Intelligenza Artificiale], proposta dall'azienda *Miriade Srl* per supportare la gestione delle malattie rare e complesse, a partire dalla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III).
+Il progetto ha come obiettivo la realizzazione di *RareCare Navigator* (#g[Capitolato] C5), un applicativo multipiattaforma dotato di assistente virtuale basato su #g[Intelligenza Artificiale], proposto dall'azienda *Miriade Srl* per supportare la gestione delle malattie rare e complesse, a partire dalla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III).
 
 Il sistema mira a superare la frammentazione informativa e organizzativa che le famiglie dei pazienti si trovano ad affrontare, affiancando la figura del *#g[Care Navigator]* con un insieme di strumenti integrati: un hub collaborativo per la rete di cura, un #g[Fascicolo Digitale] cifrato, la gestione delle scadenze e delle #g[Smart Checklist] per fase clinica, e un assistente conversazionale basato su architettura #g[RAG] e su fonti documentali verificate.
 
@@ -48,6 +50,10 @@ Al fine di evitare ambiguità terminologiche e incomprensioni relative a vocabol
 
 - *Capitolato d'appalto C5 -- RareCare: Piattaforma AI per la raccolta dati e il supporto decisionale nelle malattie rare*, Miriade Srl (ultimo accesso: 2026-11-30) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C5-RareCare.pdf")
+
+- *Preventivo Costi e Dichiarazione Impegni* \
+  #link("https://deadlockguild.github.io/docs/pdf/Candidatura/ValutazioneCostiOre/preventivo_costi_dichiarazione_impegni.pdf")
+
 
 === Riferimenti informativi
 - *Glossario* \
@@ -68,7 +74,7 @@ Lo standard internazionale *ISO/IEC 12207:1995* regola i processi del ciclo di v
 == Fornitura
 
 === Scopo e descrizione
-Il processo di fornitura comprende le attività e i compiti con cui il gruppo fornitore (*DeadlockGuild*) instaura e mantiene un rapporto collaborativo con l'azienda proponente (*Miriade Srl*) e con i committenti (*Prof. Tullio Vardanega* e *Prof. Riccardo Cardin*). In particolare, il fornitore concorda con la proponente, tramite accordo formale, i vincoli e i requisiti del progetto, esaminando le richieste ricevute e valutandone la fattibilità. Sulla base di tale accordo, pianifica le attività: analizza e consolida i requisiti, stabilisce il modello di ciclo di vita e controlla i processi di sviluppo, garantendo la qualità in relazione allo stato di avanzamento del progetto. Il processo copre l'intero arco del progetto, dalla fase preliminare di valutazione dei #g[capitolati] e presentazione dell'offerta di candidatura fino alla verifica dei risultati nelle revisioni intermedie (#g[RTB]) e finali (#g[PB] e collaudo).
+Il processo di fornitura comprende le attività e i compiti con cui il gruppo fornitore (*DeadlockGuild*) instaura e mantiene un rapporto collaborativo con l'azienda proponente (*Miriade Srl*) e con i committenti (*Prof. Tullio Vardanega* e *Prof. Riccardo Cardin*). In particolare, il fornitore concorda con la proponente, tramite accordo formale, i vincoli e i requisiti del progetto, esaminando le richieste ricevute e valutandone la fattibilità. Sulla base di tale accordo, pianifica le attività: analizza e consolida i requisiti, stabilisce il modello di ciclo di vita e controlla i processi di sviluppo, garantendo la qualità in relazione allo stato di avanzamento del progetto. Il processo copre l'intero arco del progetto, dalla fase preliminare di valutazione dei #g[capitolati] e presentazione dell'offerta di candidatura fino alla verifica dei risultati parziali nella revisione intermedia (#g[RTB]) e del prodotto finale in sede di revisione conclusiva (#g[PB] e collaudo).
 
 === Comunicazioni con la proponente
 Per garantire interazioni ordinate, tempestive e tracciabili con l'azienda proponente *Miriade Srl* e gli #g[stakeholder], il gruppo adotta le seguenti modalità di comunicazione:
@@ -166,7 +172,7 @@ Il controllo versione e l'archiviazione condivisa degli artefatti avvengono tram
 === Gestione dei branch, commit e Pull Request
 Per proteggere la stabilità del materiale pubblicato sono stabilite le seguenti regole operative:
 1. *Protezione del #g[branch] principale*: il #g[branch] `main` contiene esclusivamente documenti e file verificati e approvati. Non è consentito effettuare commit o push diretti su `main`;
-2. *Creazione dei #g[branch] di lavoro*: ogni attività viene svolta su un #g[branch] secondario dedicato, generato direttamente a partire dalla rispettiva _Issue_ su #g[GitHub] mantenendo la nomenclatura automatica proposta dalla piattaforma (`<numero-issue>-<titolo-issue>`), così da conservare un legame immediato e privo di ambiguità con il task;
+2. *Creazione dei #g[branch] di lavoro*: ogni attività viene svolta su un #g[branch] secondario dedicato, generato direttamente a partire dalla rispettiva _Issue_ su #g[GitHub] mantenendo la nomenclatura automatica proposta dalla piattaforma (`<numero-issue>-<titolo-issue>`), così da conservare un legame immediato e privo di ambiguità con la task;
 3. *Commit*: i messaggi di commit devono essere brevi, chiari e descrittivi delle modifiche effettivamente introdotte, evitando diciture generiche;
 4. *Integrazione tramite Pull Request*: completata l'attività sul #g[branch] di lavoro, l'autore apre una _Pull Request_ verso `main` collegandola alla issue associata e assegnando come _Reviewer_ il *Verificatore* incaricato. Eventuali conflitti con `main` devono essere risolti prima dell'unione (_merge_), che avviene solo dopo l'esito positivo della compilazione automatica, la revisione del verificatore e l'approvazione finale del *Responsabile*.
 
@@ -184,7 +190,7 @@ L'incremento di un indice comporta l'azzeramento di tutti gli indici posti alla 
 
 === Gestione delle Issue e Project Board
 Il coordinamento operativo di tutte le task avviene tramite *#g[GitHub] Issues* e la *Project Board* dell'organizzazione:
-- *Regola di tracciabilità e compilazione*: ogni compito da svolgere deve corrispondere a una _Issue_ su #g[GitHub] ed essere inserito nella *Project Board*. Le issue devono avere un titolo specifico e una descrizione chiara dell'obiettivo atteso, evitando tuttavia checklist di controllo troppo minuziose che guiderebbero il verificatore limitandone l'autonomia. Ogni issue riporta nella Board _Assegnatario_, _Verificatore_, il campo *Ruolo* (che identifica il ruolo di progetto competente per il task) e i campi temporali *Start Date* (data di inizio) e *Due Date* (data di scadenza), stimati sulla singola attività evitando di far coincidere automaticamente tutte le scadenze con l'ultimo giorno dello #g[sprint]\;
+- *Regola di tracciabilità e compilazione*: ogni compito da svolgere deve corrispondere a una _Issue_ su #g[GitHub] ed essere inserito nella *Project Board*. Le issue devono avere un titolo specifico e una descrizione chiara dell'obiettivo atteso, evitando tuttavia checklist di controllo troppo minuziose che guiderebbero il verificatore limitandone l'autonomia. Ogni issue riporta nella Board _Assegnatario_, _Verificatore_, il campo *Ruolo* (che identifica il ruolo di progetto competente per la task) e i campi temporali *Start Date* (data di inizio) e *Due Date* (data di scadenza), stimati sulla singola attività evitando di far coincidere automaticamente tutte le scadenze con l'ultimo giorno dello #g[sprint]\;
 - *Viste della Project Board*: la Board mette a disposizione tre viste complementari:
   1. *Tutte le issue*: panoramica completa delle attività di progetto;
   2. *Issue per singolo utente*: vista filtrata sui carichi assegnati a ciascun componente;
