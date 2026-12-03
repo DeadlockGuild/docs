@@ -121,7 +121,7 @@ Ogni variazione, aggiunta o affinamento dei _Casi d'Uso_ e dei requisiti viene t
 
 === Riferimenti normativi
 - *Norme di Progetto* \
-  
+  #link("https://deadlockguild.github.io/docs/pdf/RTB/NormeDiProgetto/norme_di_progetto.pdf")
 - *Regolamento del progetto didattico* (ultimo accesso: 2026-11-18) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf")
 - *Capitolato d'appalto C5 -- RareCare: Piattaforma AI per la raccolta dati e il supporto decisionale nelle malattie rare*, Miriade Srl (ultimo accesso: 2026-11-18) \
@@ -134,7 +134,7 @@ Ogni variazione, aggiunta o affinamento dei _Casi d'Uso_ e dei requisiti viene t
 
 === Riferimenti informativi
 - *Glossario* \
-
+  #link("https://deadlockguild.github.io/docs/pdf/RTB/Glossario/glossario.pdf")
 - *T05 -- Analisi dei Requisiti* (ultimo accesso: 2026-11-18) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T05.pdf")
 - *P2 -- I Diagrammi dei Casi d'Uso* (ultimo accesso: 2026-11-18) \
