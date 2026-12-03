@@ -7,7 +7,7 @@
 #show link: it => text(fill: rgb("#c85815"), weight: "bold")[#it]
 
 // Funzione di utilità per indicare i termini presenti nel Glossario
-#let g(term) = [#emph(term)#sub[G]]
+#let g(term) = [#term#sub[*G*]]
 
 #align(center)[
   #v(1cm)
@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-02] \
-  #text(size: 14pt)[Versione: 0.3.0]
+  #text(size: 14pt)[Data: 2026-12-03] \
+  #text(size: 14pt)[Versione: 0.3.1]
   
   #v(1.5cm)
   #grid(
@@ -67,10 +67,13 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
-    [0.3.0], [2026-12-02], [Giacomo Ravazzolo], [Nikola Miljanovic], [Redazione dell’introduzione e degli attori della sezione 3 e dei casi d’uso da UC1 a UC20 ],
-    [0.2.0], [2026-11-28], [Mattia Pasquato], [Nikola Miljanovic], [Stesura dei requisiti funzionali, di qualità e di vincolo; aggiunta dell'amministratore di sistema tra gli utenti],
-    [0.1.1], [2026-11-20], [Carlo Nardin], [Mattia Scomparin], [Correzioni varie: Termini glossario e formattazione testo],
-    [0.1.0], [2026-11-18], [Carlo Nardin \ Godwin Agbleze], [Mattia Scomparin], [Introduzione, descrizione generale del prodotto e impostazione della struttura per i requisiti]
+    [0.3.1], [2026-12-03], [Giacomo Ravazzolo], [Nikola Miljanovic], [- Correzioni minori],
+    [0.3.0], [2026-12-02], [Giacomo Ravazzolo], [Nikola Miljanovic], [
+    - Redazione dell’introduzione e degli attori della sezione 3 
+    - Scrittura dei casi d’uso da UC1 a UC20],
+    [0.2.0], [2026-11-28], [Mattia Pasquato], [Nikola Miljanovic], [- Stesura dei requisiti funzionali, di qualità e di vincolo; aggiunta dell'amministratore di sistema tra gli utenti],
+    [0.1.1], [2026-11-20], [Carlo Nardin], [Mattia Scomparin], [- Correzioni varie: Termini glossario e formattazione testo],
+    [0.1.0], [2026-11-18], [Carlo Nardin \ Godwin Agbleze], [Mattia Scomparin], [- Introduzione, descrizione generale del prodotto e impostazione della struttura per i requisiti]
   )
 )
 
@@ -117,20 +120,20 @@ Ogni variazione, aggiunta o affinamento dei _Casi d'Uso_ e dei requisiti viene t
 == Riferimenti
 
 === Riferimenti normativi
-- *Norme di Progetto* (v0.2.2) \
+- *Norme di Progetto* \
   
 - *Regolamento del progetto didattico* (ultimo accesso: 2026-11-18) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf")
 - *Capitolato d'appalto C5 -- RareCare: Piattaforma AI per la raccolta dati e il supporto decisionale nelle malattie rare*, Miriade Srl (ultimo accesso: 2026-11-18) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C5-RareCare.pdf")
-- *Verbale esterno del 2026-10-23* (v1.0.4) \
+- *Verbale esterno del 2026-10-23* \
   #link("https://deadlockguild.github.io/docs/pdf/Candidatura/Verbali/Esterni/VE_Miriade_2026-10-23.pdf")
 
 - *Regolamento Generale sulla Protezione dei Dati -- #g[GDPR] (Regolamento UE 2016/679)* (ultimo accesso: 2026-11-18) \
   #link("https://eur-lex.europa.eu/eli/reg/2016/679/oj")
 
 === Riferimenti informativi
-- *Glossario* (v????) \
+- *Glossario* \
 
 - *T05 -- Analisi dei Requisiti* (ultimo accesso: 2026-11-18) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T05.pdf")
@@ -192,7 +195,7 @@ Il sistema si rivolge a una rete eterogenea di attori che ruotano attorno al paz
 Questa sezione descrive i casi d'uso individuati per il progetto *RareCare Navigator* dal gruppo *DeadlockGuild*. Le fonti da cui sono stati ricavati sono:
 - il capitolato d'appalto proposto da *Miriade Srl*;
 - il workshop con la proponente e con l'associazione *Sanfilippo Fighters*;
-- le riunioni sostenute con la proponente;
+- le riunioni sostenute con la proponente.
 
 Ogni #g[caso d'uso] è identificato in modo univoco dalla sigla UC seguita da un numero progressivo, a cui segue un titolo che ne sintetizza lo scopo (ad esempio UC1 - Registrazione). Ogni #g[caso d'uso] è descritto attraverso le seguenti informazioni:
 
@@ -250,7 +253,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenari alternativi:*
   - Al passo 5, se l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 2 dove l'utente può correggerlo.
   - Al passo 5, se la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 3 dove l'utente può correggerla.
-  - Al passo 5, se ci sono campi obbligatori mancanti il sistema segnala l'errore e si torna al passo 2.
+  - Al passo 5, se ci sono campi obbligatori mancanti, il sistema segnala l'errore e si torna al passo 2.
   - Al passo 6, se l'indirizzo email è già associato a un account, il sistema informa l'utente e il #g[caso d'uso] termina.
   - Al passo 10, se l'utente apre un link di conferma scaduto, l'account resta non attivo e si procede con #link(<uc4>)[UC4].
 - *Inclusioni:* 
@@ -267,7 +270,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 2.
   - Il sistema mostra all'utente il campo email nel modulo di registrazione.
 - *Postcondizioni:*
-  - Il sistema ha aquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc1>)[UC1].
+  - Il sistema ha acquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc1>)[UC1].
 - *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] raggiunge il passo 2 e richiede all'utente l'inserimento dell'indirizzo email.
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento dell'indirizzo email.
@@ -291,7 +294,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento della password nel modulo di registrazione.
   + L'utente non registrato inserisce la password.
-  + Il sistema aquisisce il dato inserito nel campo password del modulo di registrazione.
+  + Il sistema acquisisce il dato inserito nel campo password del modulo di registrazione.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
@@ -306,7 +309,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Il link di conferma inviato all'utente è scaduto.
 - *Postcondizioni:*
   - La registrazione non viene completata e l'account non viene attivato.
-  - I dati della registrazione non confermata non sono più utilizzabili, così l'utente può registrarsi di nuovo con lo stesso indirizzo email
+  - I dati della registrazione non confermata non sono più utilizzabili, così l'utente può registrarsi di nuovo con lo stesso indirizzo email.
 - *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] ha raggiunto il passo 10 e l'utente apre il link di conferma dopo la sua scadenza.
 - *Scenario principale:*
   + Il servizio di autenticazione segnala al sistema che il link di conferma è scaduto. 
@@ -335,12 +338,12 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Trigger:* L'utente seleziona l'opzione di accesso all'applicazione.
 - *Scenario principale:*
   + Il sistema mostra il modulo di accesso.
-  + L'utente non autenticato inserisce il proprio indirizzo email #link(<uc6>)[UC6].
-  + L'utente non autenticato inserisce la password #link(<uc7>)[UC7].
+  + L'utente non autenticato inserisce il proprio indirizzo email (#link(<uc6>)[UC6]).
+  + L'utente non autenticato inserisce la password (#link(<uc7>)[UC7]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che i campi siano compilati e in un formato valido.
   + Il sistema invia le credenziali al servizio di autenticazione, che verifica che corrispondano a un account esistente.
-  + Il sistema richiede all'utente il secondo fattore di verifica
+  + Il sistema richiede all'utente il secondo fattore di verifica.
   + L'utente inserisce il secondo fattore di verifica.
   + Il servizio di autenticazione verifica il secondo fattore e conferma l'identità dell'utente.
   + Il sistema consente l'accesso e mostra l'interfaccia corrispondente al ruolo dell'utente.
@@ -368,7 +371,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento dell'indirizzo email.
   + L'utente non autenticato inserisce il proprio indirizzo email.
-  + Il sistema aquisisce il dato inserito nel campo per l'indirizzo email.
+  + Il sistema acquisisce il dato inserito nel campo per l'indirizzo email.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
@@ -387,7 +390,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento della password.
   + L'utente non autenticato inserisce la password.
-  + Il sistema aquisisce il dato inserito nel campo password.
+  + Il sistema acquisisce il dato inserito nel campo password.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
@@ -416,24 +419,23 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 === UC9 - Logout dall'applicazione <uc9>
 #figure(
   image("/assets/use_cases/UC9.png", width: 80%),
-  caption: [Diagramma del casi d'uso UC9],
+  caption: [Diagramma del caso d'uso UC9],
 ) <fig_uc3>
 
 - *#g[Attore] principale:* Utente autenticato
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'utente è autenticato e dispone di una #g[sessione] di autenticazione attiva sul dispositivo in uso.
+  - L'utente risulta autenticato nell'applicazione.
 - *Postcondizioni:*
   - La #g[sessione] dell'utente autenticato è terminata.
   - L'utente non risulta più autenticato nel sistema.
   - Il sistema mostra il modulo di accesso.
 - *Trigger:* L'utente autenticato seleziona l'opzione di logout dall'applicazione.
 - *Scenario principale:*
-  + L'utente, nell'interfaccia dell'applicazione, seleziona il bottone per effettuare il logout dall'applicazione.
   + Il sistema termina la #g[sessione] attiva dell'utente.
   + Il sistema ripresenta il modulo di accesso per effettuare il login.
 - *Scenari alternativi:* 
-  - Al passo 1, qualora la #g[sessione] risulti già scaduta o non più valida, il sistema notifica l'errore all'utente e lo reindirizza alla schermata di autenticazione (#link(<uc5>)[UC5]). 
+  - Al passo 1, se la #g[sessione] risulta già scaduta o non più valida, il sistema informa l'utente che la #g[sessione] era già terminata e mostra il modulo di accesso. 
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -454,9 +456,9 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Trigger:* L'utente seleziona l'opzione di modifica della password del proprio account.
 - *Scenario principale:*
   + Il sistema mostra il modulo di modifica della password.
-  + L'utente autenticato inserisce la vecchia password. #link(<uc11>)[UC11].
-  + L'utente autenticato inserisce la nuova password #link(<uc12>)[UC12].
-  + L'utente autenticato inserisce di nuovo la nuova password per confermarla #link(<uc13>)[UC13].
+  + L'utente autenticato inserisce la vecchia password (#link(<uc11>)[UC11]).
+  + L'utente autenticato inserisce la nuova password (#link(<uc12>)[UC12]).
+  + L'utente autenticato inserisce di nuovo la nuova password per confermarla (#link(<uc13>)[UC13]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che i campi siano compilati, che la nuova password rispetti i criteri richiesti e che coincida con la sua conferma.
   + Il sistema invia al servizio di autenticazione i dati inseriti dall'utente.
@@ -467,7 +469,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 6, se l'utente lascia un campo vuoto, il sistema segnala l'errore e si torna al passo 2.
   - Al passo 6, se la nuova password non rispetta i criteri richiesti o non coincide con la sua conferma, il sistema segnala l'errore e si torna al passo 3.
   - Al passo 8, se la vecchia password inserita dall'utente non è corretta, si procede con #link(<uc14>)[UC14].
-  - Al passo 8, se la nuova password coincide con la vecchia si procede con #link(<uc15>)[UC15].
+  - Al passo 8, se la nuova password coincide con la vecchia, si procede con #link(<uc15>)[UC15].
 - *Inclusioni:* 
   - #link(<uc11>)[UC11 - Inserimento della vecchia password]
   - #link(<uc12>)[UC12 - Inserimento della nuova password]
@@ -522,12 +524,12 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 4.
   - Il sistema mostra all'utente il campo per la conferma della nuova password.
 - *Postcondizioni:*
-  - Il sistema ha acquisito la conferma della nuova password inserita dall'utente, che verrà confrontato con la nuova password da #link(<uc10>)[UC10].
+  - Il sistema ha acquisito la conferma della nuova password inserita dall'utente, che verrà confrontata con la nuova password da #link(<uc10>)[UC10].
 - *Trigger:* #link(<uc10>)[UC10] giunge al passo 4 e richiede all'utente di inserire di nuovo la nuova password.
 - *Scenario principale:*
   + Il sistema mostra all'utente il campo per la conferma della nuova password nel modulo di modifica della password.
   + L'utente autenticato inserisce di nuovo la nuova password.
-  + Il sistema acquisisce il dato inserito nel campo di conferma nel modulo di recupero password. 
+  + Il sistema acquisisce il dato inserito nel campo di conferma nel modulo di modifica della password. 
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto o non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
 - *Inclusioni:* -
@@ -538,7 +540,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *#g[Attore] principale:* Utente autenticato
 - *Attori secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - #link(<uc10>)[UC10] è in esecuzione ed è giutno al passo 8.
+  - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 8.
   - La vecchia password inserita dall'utente non corrisponde a quella attuale dell'account.
 - *Postcondizioni:*
   - La password dell'account dell'utente non è stata cambiata. 
@@ -589,14 +591,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenario principale:*
   + Il sistema mostra il modulo per il recupero della password.
   + Il sistema chiede all'utente non autenticato di inserire il proprio indirizzo email.
-  + L'utente inserisce il proprio indirizzo email nel campo apposito #link(<uc17>)[UC17].
+  + L'utente inserisce il proprio indirizzo email nel campo apposito (#link(<uc17>)[UC17]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che il campo sia compilato e che l'indirizzo email sia in un formato valido.
   + Il sistema invia l'indirizzo email inserito dall'utente al servizio di autenticazione.
   + Il servizio di autenticazione verifica l'email dell'utente e invia a tale indirizzo un #g[codice OTP].
   + Il sistema informa l'utente che riceverà un #g[codice OTP] per il recupero della password.
-  + L'utente inserisce nel campo opportuno il #g[codice OTP] ricevuto #link(<uc18>)[UC18].
-  + L'utente inserisce nel campo opportuno la nuova password #link(<uc19>)[UC19].
+  + L'utente inserisce nel campo opportuno il #g[codice OTP] ricevuto (#link(<uc18>)[UC18]).
+  + L'utente inserisce nel campo opportuno la nuova password (#link(<uc19>)[UC19]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che i campi siano compilati e che la nuova password rispetti i criteri richiesti.
   + Il sistema invia al servizio di autenticazione il #g[codice OTP] e la nuova password inseriti dall'utente non autenticato.
@@ -608,7 +610,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 7, se l'indirizzo email non è associato a nessun account, il servizio di autenticazione lo comunica al sistema, che informa l'utente con un messaggio di errore generico e si torna al passo 3.
   - Al passo 12, se il campo del #g[codice OTP] è vuoto, il sistema segnala l'errore e si torna al passo 9.
   - Al passo 12, se il campo della nuova password è vuoto o la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 10.
-  - Al passo 14, se il #g[codice OTP] non è valido (errato o scaduto) si procede con #link(<uc20>)[UC20].
+  - Al passo 14, se il #g[codice OTP] non è valido (errato o scaduto), si procede con #link(<uc20>)[UC20].
 - *Inclusioni:* 
   - #link(<uc17>)[UC17 - Inserimento indirizzo email durante il recupero password]
   - #link(<uc18>)[UC18 - Inserimento codice OTP]
@@ -629,7 +631,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenario principale:*
   + Il sistema mostra il campo per l'indirizzo email nel modulo di recupero della password.
   + L'utente non autenticato inserisce il proprio indirizzo email.
-  + Il sistema aquisisce il dato inserito nel campo dedicato all'indirizzo email.
+  + Il sistema acquisisce il dato inserito nel campo dedicato all'indirizzo email.
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
@@ -643,12 +645,12 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 9.
   - Il sistema mostra all'utente il campo per il #g[codice OTP].
 - *Postcondizioni:*
-  - Il sistema ha aquisito il #g[codice OTP] inserito dall'utente, che verrà verificato dal Servizio di autenticazione tramite #link(<uc16>)[UC16].
+  - Il sistema ha acquisito il #g[codice OTP] inserito dall'utente, che verrà verificato dal servizio di autenticazione tramite #link(<uc16>)[UC16].
 - *Trigger:* #link(<uc16>)[UC16] giunge al passo 9 e richiede l'inserimento del #g[codice OTP].
 - *Scenario principale:*
-  + Il sistema mostra all'utente, il campo per l'inserimento del #g[codice OTP] nel modulo di recupero della password.
+  + Il sistema mostra all'utente il campo per l'inserimento del #g[codice OTP] nel modulo di recupero della password.
   + L'utente non autenticato inserisce il #g[codice OTP].
-  + Il sistema acquisisce il dato inserito nel campo nel modulo di recupero password.
+  + Il sistema acquisisce il dato inserito nel campo del modulo di recupero password.
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
   - Al passo 2, se il codice inserito non è valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 14, durante la verifica del servizio di autenticazione.
@@ -684,7 +686,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Postcondizioni:*
   - La password dell'account non è stata modificata e l'utente rimane non autenticato.
   - L'utente può avviare di nuovo il recupero a partire dal passo 2 di #link(<uc16>)[UC16].
-- *Trigger:* Il servizio di autenticazione comunica al sistema che il#g[codice OTP], inserito dall'utente, non è valido.
+- *Trigger:* Il servizio di autenticazione comunica al sistema che il #g[codice OTP], inserito dall'utente, non è valido.
 - *Scenario principale:*
   + Il servizio di autenticazione interrompe la procedura di recupero della password e segnala l'errore al sistema.
   + Il sistema informa l'utente, con un messaggio di errore, che il recupero password non è andato a buon fine.
