@@ -12,8 +12,8 @@
   verificatore: ("Nikola Miljanovic"),
   destinatari: ("Gruppo DeadlockGuild","Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade S.r.l."),
   registro_modifiche: (
-    ([0.1.0], [2026-11-21], [Godwin Agbleze], [Nikola Miljanovic], 
-    [- Prima stesura. Introduzione e Retrospettiva sprint 1]),
+    ([0.2.0], [2026-12-06], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
+    ([0.1.0], [2026-11-21], [Godwin Agbleze], [Nikola Miljanovic], [- Prima stesura. Introduzione e Retrospettiva sprint 1]),
   ),
 )
 
