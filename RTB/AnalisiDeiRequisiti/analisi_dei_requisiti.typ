@@ -12,7 +12,7 @@
 #align(center)[
   #v(1cm)
 
-  #figure(image("../assets/logo_nobg.png", width: 35%), outlined: false, numbering: none)
+  #figure(image("../../../assets/logo_nobg.png", width: 35%), outlined: false, numbering: none)
   #v(0.5cm)
   #text(size: 14pt, weight: "bold")[UNIVERSITÀ DEGLI STUDI DI PADOVA] \
   #text(size: 12pt)[Corso di Laurea in Informatica] \
