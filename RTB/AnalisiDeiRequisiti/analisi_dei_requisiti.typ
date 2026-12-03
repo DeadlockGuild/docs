@@ -53,7 +53,7 @@
       columns: (1fr, auto, 1fr),
       align: horizon,
       line(length: 100%, stroke: 1.5pt + rgb("#c85815")),
-      box(inset: (x: 10pt))[#image("../assets/logo_text_nobg.png", width: 85pt)],
+      box(inset: (x: 10pt))[#image("..//logo_text_nobg.png", width: 85pt)],
       line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
     )
   ],
