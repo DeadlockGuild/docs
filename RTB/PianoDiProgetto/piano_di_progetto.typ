@@ -6,7 +6,7 @@
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
   data: "2026-11-21",
-  versione: "0.1.0",
+  versione: "0.2.0",
   uso: "Esterno",
   redattore: ("Godwin Agbleze"),
   verificatore: ("Nikola Miljanovic"),
