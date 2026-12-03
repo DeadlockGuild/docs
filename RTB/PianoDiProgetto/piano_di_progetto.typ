@@ -5,14 +5,14 @@
 
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
-  data: "2026-11-21",
+  data: "2026-12-03",
   versione: "0.2.0",
   uso: "Esterno",
   redattore: ("Godwin Agbleze"),
   verificatore: ("Nikola Miljanovic"),
-  destinatari: ("Gruppo DeadlockGuild","Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade S.r.l."),
+  destinatari: ("Gruppo DeadlockGuild","Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
-    ([0.2.0], [2026-12-06], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
+    ([0.2.0], [2026-12-03], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
     ([0.1.0], [2026-11-21], [Godwin Agbleze], [Nikola Miljanovic], [- Prima stesura. Introduzione e Retrospettiva sprint 1]),
   ),
 )
@@ -61,7 +61,7 @@ Il prodotto mira a facilitare la transizione verso uno scenario _TO-BE_ basato s
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T02.pdf")
 
 - *T04 -- Gestione di progetto* (ultimo accesso: 2026-12-01) \
-  https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf
+  #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf")
 
 = Analisi dei rischi
 
