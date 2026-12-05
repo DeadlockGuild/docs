@@ -63,4 +63,5 @@ jobs:
           git push
 
   realign:
+    needs: if_merged_develop
     uses: ./.github/workflows/realign_develop_with_main.yml
