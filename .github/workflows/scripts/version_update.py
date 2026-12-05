@@ -174,7 +174,7 @@ with open(args.file, "r+") as file_handler:
 
         if latest_version[2].count("]") > 0:
             version_patch = latest_version[2].split("]")[0]
-            edit_registry_str_start = "]"
+            edit_registry_str_end = "]"
         elif latest_version[2].count("\"") > 0:
             version_patch = latest_version[2].split("\"")[0]
             edit_registry_str_end = "\""
