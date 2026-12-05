@@ -61,3 +61,6 @@ jobs:
           fi
           git commit -m "Bump versione Major di ${#CHANGED_FILES[@]} document$pluralizzazione"
           git push
+
+  realign:
+    uses: ./.github/workflows/realign_develop_with_main.yml

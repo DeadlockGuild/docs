@@ -3,6 +3,7 @@ name: Riallinea la develop con main
 on:
   push:
     branches: main
+  workflow_call:
 
 permissions:
   contents: write
