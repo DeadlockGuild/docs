@@ -111,18 +111,20 @@ with open(args.file, "r+") as file_handler:
     for index, line in enumerate(lines):
         if main_table_start_index == -1 and (match := re.search(main_table_start_pattern, line)):
             main_table_start_index = index
-        elif main_table_end_index == -1 and (match := re.search(main_table_end_pattern, line)):
+        elif main_table_end_index == -1 and main_table_start_index != -1 and (match := re.search(main_table_end_pattern, line)):
             main_table_end_index = index
-        elif main_version_index == -1 and (match := re.search(main_version_pattern, line)):
-            main_version_index = index
-        elif edit_registry_index == -1 and (match := re.search(edit_registry_pattern, line)):
-            edit_registry_index = index
-        elif latest_edit_index == -1 and (match := re.search(latest_edit_pattern, line)):
-            latest_edit_index = index
-        elif writer_list_index == -1 and (match := re.search(writer_list_pattern, line)):
-            writer_list_index = index
-        elif reviewer_list_index == -1 and (match := re.search(reviewer_list_pattern, line)):
-            reviewer_list_index = index
+        elif main_table_start_index != -1 and  main_table_end_index == -1:
+            #In main table
+            if main_version_index == -1 and (match := re.search(main_version_pattern, line)):
+                main_version_index = index
+            elif edit_registry_index == -1 and (match := re.search(edit_registry_pattern, line)):
+                edit_registry_index = index
+            elif latest_edit_index == -1 and (match := re.search(latest_edit_pattern, line)):
+                latest_edit_index = index
+            elif writer_list_index == -1 and (match := re.search(writer_list_pattern, line)):
+                writer_list_index = index
+            elif reviewer_list_index == -1 and (match := re.search(reviewer_list_pattern, line)):
+                reviewer_list_index = index
         elif secondary_table_index == -1 and (match := re.search(secondary_table_pattern, line)):
             secondary_table_index = index
 
