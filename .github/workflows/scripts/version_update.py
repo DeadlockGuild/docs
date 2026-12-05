@@ -12,16 +12,16 @@ username_to_name = {
 
 def github_array_process(array_str: str) -> list[str]:
     array = array_str.split("\n")
+    result = []
     if len(array) > 1:
         array.pop(0)
         array.pop()
-    for i, n in enumerate(array):
-        n = n.strip()
-        if n[-1] == ",":
-            n = n[:-1]
-        array[i] = n
+    for n in array:
+        n = n.strip(",\"'")
+        if result.count(n) < 1:
+            result.append(n)
 
-    return array
+    return result
 
 def string_args_process(string_args: list[str]) -> list[str]:
     arg_strings = []

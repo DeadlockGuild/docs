@@ -38,9 +38,26 @@ jobs:
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
           PR_BODY: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for file in ${CHANGED_FILES}; do
-            python ./.github/workflows/scripts/version_update.py -f "$file" -w "${{ toJson(github.event.pull_request.assignees.*.login) != '[]' && toJson(github.event.pull_request.assignees.*.login) || github.event.pull_request.user.login }}" -r "${{ toJson(github.event.pull_request.requested_reviewers.*.login) != '[]' && toJson(github.event.pull_request.requested_reviewers.*.login) || github.event.pull_request.user.login }}" -m "$PR_BODY" --patch;
+          writers="${{ toJson(github.event.pull_request.assignees.*.login) }}"
+          if [[ "$writers" == "[]" ]]; then
+            writers="${{ github.event.pull_request.user.login }}"
+          fi
+
+          reviewers="$(gh api /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews \
+            | jq 'map(.user.login)')";
+          if [[ "$reviewers" == "[]" ]]; then
+            reviewers="${{ github.event.pull_request.user.login}}"
+          fi
+
+          for file in "${CHANGED_FILES}"; do
+            python ./.github/workflows/scripts/version_update.py \
+              -f "$file" \
+              -w "$writers" \
+              -r "$reviewers" \
+              -m "$PR_BODY" \
+              --patch;
           done;
 
       - name: Setup git user
