@@ -24,9 +24,9 @@ jobs:
       - name: Compila Typst in PDF
         run: |
           mkdir -p public
-          
+
           cp website/* public/ 2>/dev/null || true
-          
+
           cp -r assets public/ 2>/dev/null || true
 
           # Pubblica i tool HTML (es. stima ore e costi) mantenendo il percorso
@@ -43,16 +43,16 @@ jobs:
             mkdir -p "public/pdf/$dir_path"
             typst compile --root . --font-path assets/fonts "$file" "public/pdf/${file%.typ}.pdf"
           done
-      
-      - name: Upload PDF Preview Artifact (Solo PR)
+
+      - name: Upload Preview Artifact (Solo PR)
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: pr-preview-pdfs
-          path: public/pdf/
+          name: pr-preview
+          path: public/
           retention-days: 5
 
-      
+
       - name: Setup GitHub Pages
         if: github.event_name == 'push'
         uses: actions/configure-pages@v4
