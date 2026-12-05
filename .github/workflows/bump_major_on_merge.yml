@@ -55,8 +55,8 @@ jobs:
         run: |
           git add .
           pluralizzazione="o"
-          if [[ "${CHANGED_FILES[@]}" -gt 1 ]]; then
+          if (( ${#CHANGED_FILES[@]} > 1 )) then
             pluralizzazione="i"
           fi
-          git commit -m "Bump versione Major di $FILE_COUNT document$pluralizzazione"
+          git commit -m "Bump versione Major di ${#CHANGED_FILES[@]} document$pluralizzazione"
           git push
