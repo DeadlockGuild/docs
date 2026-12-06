@@ -663,13 +663,17 @@ function disegnaSprint() {
   const st = statoSprint(sp);
   const durata = giorni(data(sp.inizio), data(sp.fine)) + 1;
   const rimanenti = st === "chiuso" ? `chiuso il ${formattaData(sp.dataChiusura)}` : st === "in corso" ? nGiorni(giorni(OGGI, data(sp.fine))) : st === "futuro" ? `inizia tra ${nGiorni(giorni(OGGI, data(sp.inizio)))}` : "concluso";
+  // Ore stimate per membro: la stima del ruolo divisa tra i membri che lo ricoprono nello sprint
+  const membriPerRuolo = {};
+  for (const a of sp.assegnazioni) if (a.ruolo) membriPerRuolo[a.ruolo] = (membriPerRuolo[a.ruolo] ?? 0) + 1;
   const righe = dati.membri.map((mb) => {
     const a = sp.assegnazioni.find((x) => x.membro === mb);
     const r = a && ruolo(a.ruolo);
+    const stima = r ? (Number(sp.stima?.[r.id]) || 0) / membriPerRuolo[r.id] : 0;
     return `<tr><td>${esc(mb)}</td>
       <td>${r ? `<span class="colore" style="background:${coloreRuolo(r.id)}; margin-right:6px"></span>${esc(r.nome)}` : stato("ko", "Nessun ruolo")}</td>
-      <td class="num">${numero.format(Number(a?.ore) || 0)} h</td>
-      <td class="num">${euro.format((Number(a?.ore) || 0) * (r?.costoOrario ?? 0))}</td></tr>`;
+      <td class="num">${numero.format(stima)} h</td>
+      <td class="num">${euro.format(stima * (r?.costoOrario ?? 0))}</td></tr>`;
   }).join("");
 
   dettaglio.innerHTML = `
@@ -678,8 +682,8 @@ function disegnaSprint() {
       <span><b>Durata</b>${durata} giorni (${numero.format(durata / 7)} settimane)</span>
       <span><b>Stato</b>${st === "chiuso" ? stato("ok", "Chiuso, non modificabile") : st}</span>
       <span><b>Tempo rimanente</b>${rimanenti}</span>
-      <span><b>Ore</b>${numero.format(oreSprint(sp))} h</span>
-      <span><b>Costo</b>${euro.format(costoSprint(sp))}</span>
+      <span><b>Ore effettive</b>${numero.format(oreSprint(sp))} h</span>
+      <span><b>Costo effettivo</b>${euro.format(costoSprint(sp))}</span>
       <span><b>Ore stimate</b>${numero.format(oreStimate(sp))} h</span>
       <span><b>Costo stimato</b>${euro.format(costoStimato(sp))}</span>
     </div>
@@ -689,13 +693,15 @@ function disegnaSprint() {
     <div class="dettaglio-sprint">
       <div class="tabella-wrap">
         <table>
-          <thead><tr><th>Membro</th><th>Ruolo</th><th class="num">Ore</th><th class="num">Costo</th></tr></thead>
+          <thead><tr><th>Membro</th><th>Ruolo</th><th class="num">Ore stimate</th><th class="num">Costo stimato</th></tr></thead>
           <tbody>${righe}</tbody>
+          <tfoot><tr><td colspan="2">Totale stimato</td><td class="num">${numero.format(oreStimate(sp))} h</td><td class="num">${euro.format(costoStimato(sp))}</td></tr></tfoot>
         </table>
+        <p class="nota">La stima di ogni ruolo è divisa in parti uguali tra i membri che lo ricoprono nello sprint.</p>
         ${sp.note ? `<p class="nota"><b>Note:</b> ${esc(sp.note)}</p>` : ""}
       </div>
       <div>
-        <div class="titolo-blocco" style="margin-top:0">Registro ore (${sp.registro.length})</div>
+        <div class="titolo-blocco" style="margin-top:0">Registro ore effettive (${sp.registro.length} · ${numero.format(oreSprint(sp))} h)</div>
         ${registroHtml(sp)}
       </div>
     </div>`;
@@ -708,7 +714,7 @@ function registroHtml(sp) {
   if (!sp.registro.length) return `<div class="vuoto">Nessuna registrazione${sp.chiuso ? "" : ". Usa «+ Registra ore»"}.</div>`;
   const voci = sp.registro.map((v, i) => ({ ...v, i })).sort((a, b) => b.data.localeCompare(a.data) || b.i - a.i);
   return `<div class="tabella-wrap registro-ore"><table>
-    <thead><tr><th>Data</th><th>Membro</th><th>Ruolo</th><th class="num">Ore</th><th>Attività</th>${sp.chiuso ? "" : "<th></th>"}</tr></thead>
+    <thead><tr><th>Data</th><th>Membro</th><th>Ruolo</th><th class="num">Ore effettive</th><th>Attività</th>${sp.chiuso ? "" : "<th></th>"}</tr></thead>
     <tbody>${voci.map((v) => `<tr>
       <td>${formattaData(v.data)}</td><td>${esc(v.membro)}</td><td>${esc(ruolo(v.ruolo)?.nome ?? v.ruolo)}</td>
       <td class="num">${numero.format(v.ore)} h</td><td class="attivita">${esc(v.nota)}</td>
