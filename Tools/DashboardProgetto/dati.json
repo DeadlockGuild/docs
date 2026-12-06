@@ -1,222 +1,309 @@
 {
-  "versione": 1,
-  "progetto": {
-    "nome": "C5 – RareCare",
-    "costoMassimo": 11220,
-    "orePerMembro": 91,
-    "scadenza": "2027-04-09",
-    "durataSprintPredefinita": 2,
-    "linkGithubProject": "@DeadlockGuild's SWE",
-    "linkPreventivo": "https://deadlockguild.github.io/docs/pdf/Candidatura/ValutazioneCostiOre/preventivo_costi_dichiarazione_impegni.pdf"
-  },
-  "ruoli": [
-    {
-      "id": "responsabile",
-      "nome": "Responsabile",
-      "costoOrario": 30,
-      "orePreviste": 54
-    },
-    {
-      "id": "amministratore",
-      "nome": "Amministratore",
-      "costoOrario": 20,
-      "orePreviste": 48
-    },
-    {
-      "id": "analista",
-      "nome": "Analista",
-      "costoOrario": 25,
-      "orePreviste": 90
-    },
-    {
-      "id": "progettista",
-      "nome": "Progettista",
-      "costoOrario": 25,
-      "orePreviste": 108
-    },
-    {
-      "id": "programmatore",
-      "nome": "Programmatore",
-      "costoOrario": 15,
-      "orePreviste": 132
-    },
-    {
-      "id": "verificatore",
-      "nome": "Verificatore",
-      "costoOrario": 15,
-      "orePreviste": 114
-    }
-  ],
-  "membri": [
-    "Godwin Agbleze",
-    "Nikola Miljanovic",
-    "Carlo Nardin",
-    "Mattia Pasquato",
-    "Giacomo Ravazzolo",
-    "Mattia Scomparin"
-  ],
-  "milestone": [
-    {
-      "nome": "Primi requisiti",
-      "data": "2026-12-18",
-      "descrizione": "Presentazione del primo lotto di requisiti alla proponente per una verifica preliminare e per validare l'impostazione del lavoro."
-    },
-    {
-      "nome": "Verifica requisiti",
-      "data": "2027-01-15",
-      "descrizione": "Presentazione alla proponente di tutti i requisiti completati, includendo l'eventuale revisione del primo lotto e l'analisi dei requisiti mancanti."
-    },
-    {
-      "nome": "RTB",
-      "data": "2027-01-29",
-      "descrizione": "Presentazione ai committenti della Requirements and Technology Baseline con la consegna dei documenti richiesti (Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario)"
-    },
-    {
-      "nome": "Chiusura sviluppo",
-      "data": "2027-03-26",
-      "descrizione": "Completamento delle funzionalità previste e chiusura dello sviluppo con margine di anticipo rispetto alla consegna finale, così da dedicare l'ultima fase alla correzione di eventuali problematiche."
-    },
-    {
-      "nome": "PB",
-      "data": "2027-04-09",
-      "descrizione": "Consegna finale di tutti i documenti e del prodotto per la Product Baseline, in linea con la scadenza fissata nel documento Preventivo Costi e Dichiarazione Impegni per la chiusura del progetto."
-    }
-  ],
-  "sprint": [
-    {
-      "id": 1,
-      "nome": "Sprint 1",
-      "inizio": "2026-11-05",
-      "fine": "2026-11-18",
-      "assegnazioni": [
-        {
-          "membro": "Godwin Agbleze",
-          "ruolo": "analista",
-          "ore": 3
-        },
-        {
-          "membro": "Nikola Miljanovic",
-          "ruolo": "amministratore",
-          "ore": 5
-        },
-        {
-          "membro": "Carlo Nardin",
-          "ruolo": "analista",
-          "ore": 3
-        },
-        {
-          "membro": "Mattia Pasquato",
-          "ruolo": "amministratore",
-          "ore": 5
-        },
-        {
-          "membro": "Giacomo Ravazzolo",
-          "ruolo": "responsabile",
-          "ore": 2
-        },
-        {
-          "membro": "Mattia Scomparin",
-          "ruolo": "verificatore",
-          "ore": 2
-        }
-      ],
-      "stima": {
-        "responsabile": 3,
-        "amministratore": 8,
-        "analista": 8,
-        "progettista": 0,
-        "programmatore": 0,
-        "verificatore": 4
-      },
-      "link": "https://github.com/users/DeadlockGuild/projects/1/insights/2",
-      "registro": [
-        {
-          "data": "2026-11-18",
-          "membro": "Giacomo Ravazzolo",
-          "ruolo": "responsabile",
-          "ore": 2
-        },
-        {
-          "data": "2026-11-18",
-          "membro": "Nikola Miljanovic",
-          "ruolo": "amministratore",
-          "ore": 5
-        },
-        {
-          "data": "2026-11-18",
-          "membro": "Mattia Pasquato",
-          "ruolo": "amministratore",
-          "ore": 5
-        },
-        {
-          "data": "2026-11-18",
-          "membro": "Godwin Agbleze",
-          "ruolo": "analista",
-          "ore": 3
-        },
-        {
-          "data": "2026-11-18",
-          "membro": "Carlo Nardin",
-          "ruolo": "analista",
-          "ore": 3
-        },
-        {
-          "data": "2026-11-18",
-          "membro": "Mattia Scomparin",
-          "ruolo": "verificatore",
-          "ore": 2
-        }
-      ],
-      "chiuso": true,
-      "dataChiusura": "2026-11-18"
-    },
-    {
-      "id": 2,
-      "nome": "Sprint 2",
-      "inizio": "2026-11-19",
-      "fine": "2026-12-02",
-      "assegnazioni": [
-        {
-          "membro": "Godwin Agbleze",
-          "ruolo": "responsabile",
-          "ore": 0
-        },
-        {
-          "membro": "Nikola Miljanovic",
-          "ruolo": "verificatore",
-          "ore": 0
-        },
-        {
-          "membro": "Carlo Nardin",
-          "ruolo": "amministratore",
-          "ore": 0
-        },
-        {
-          "membro": "Mattia Pasquato",
-          "ruolo": "analista",
-          "ore": 0
-        },
-        {
-          "membro": "Giacomo Ravazzolo",
-          "ruolo": "analista",
-          "ore": 0
-        },
-        {
-          "membro": "Mattia Scomparin",
-          "ruolo": "amministratore",
-          "ore": 0
-        }
-      ],
-      "stima": {
-        "responsabile": 4,
-        "amministratore": 10,
-        "analista": 10,
-        "progettista": 0,
-        "programmatore": 0,
-        "verificatore": 4
-      },
-      "link": "https://github.com/users/DeadlockGuild/projects/1/insights/4",
-      "registro": []
-    }
-  ]
+"versione": 1,
+"progetto": {
+"nome": "C5 – RareCare",
+"costoMassimo": 11220,
+"orePerMembro": 91,
+"scadenza": "2027-04-09",
+"durataSprintPredefinita": 2,
+"linkGithubProject": "@DeadlockGuild's SWE",
+"linkPreventivo": "https://deadlockguild.github.io/docs/pdf/Candidatura/ValutazioneCostiOre/preventivo_costi_dichiarazione_impegni.pdf"
+},
+"ruoli": [
+{
+"id": "responsabile",
+"nome": "Responsabile",
+"costoOrario": 30,
+"orePreviste": 54
+},
+{
+"id": "amministratore",
+"nome": "Amministratore",
+"costoOrario": 20,
+"orePreviste": 48
+},
+{
+"id": "analista",
+"nome": "Analista",
+"costoOrario": 25,
+"orePreviste": 90
+},
+{
+"id": "progettista",
+"nome": "Progettista",
+"costoOrario": 25,
+"orePreviste": 108
+},
+{
+"id": "programmatore",
+"nome": "Programmatore",
+"costoOrario": 15,
+"orePreviste": 132
+},
+{
+"id": "verificatore",
+"nome": "Verificatore",
+"costoOrario": 15,
+"orePreviste": 114
+}
+],
+"membri": [
+"Godwin Agbleze",
+"Nikola Miljanovic",
+"Carlo Nardin",
+"Mattia Pasquato",
+"Giacomo Ravazzolo",
+"Mattia Scomparin"
+],
+"milestone": [
+{
+"nome": "Primi requisiti",
+"data": "2026-12-18",
+"descrizione": "Presentazione del primo lotto di requisiti alla proponente per una verifica preliminare e per validare l'impostazione del lavoro."
+},
+{
+"nome": "Verifica requisiti",
+"data": "2027-01-15",
+"descrizione": "Presentazione alla proponente di tutti i requisiti completati, includendo l'eventuale revisione del primo lotto e l'analisi dei requisiti mancanti."
+},
+{
+"nome": "RTB",
+"data": "2027-01-29",
+"descrizione": "Presentazione ai committenti della Requirements and Technology Baseline con la consegna dei documenti richiesti (Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario)"
+},
+{
+"nome": "Chiusura sviluppo",
+"data": "2027-03-26",
+"descrizione": "Completamento delle funzionalità previste e chiusura dello sviluppo con margine di anticipo rispetto alla consegna finale, così da dedicare l'ultima fase alla correzione di eventuali problematiche."
+},
+{
+"nome": "PB",
+"data": "2027-04-09",
+"descrizione": "Consegna finale di tutti i documenti e del prodotto per la Product Baseline, in linea con la scadenza fissata nel documento Preventivo Costi e Dichiarazione Impegni per la chiusura del progetto."
+}
+],
+"sprint": [
+{
+"id": 1,
+"nome": "Sprint 1",
+"inizio": "2026-11-05",
+"fine": "2026-11-18",
+"assegnazioni": [
+{
+"membro": "Godwin Agbleze",
+"ruolo": "analista",
+"ore": 3
+},
+{
+"membro": "Nikola Miljanovic",
+"ruolo": "amministratore",
+"ore": 5
+},
+{
+"membro": "Carlo Nardin",
+"ruolo": "analista",
+"ore": 3
+},
+{
+"membro": "Mattia Pasquato",
+"ruolo": "amministratore",
+"ore": 5
+},
+{
+"membro": "Giacomo Ravazzolo",
+"ruolo": "responsabile",
+"ore": 2
+},
+{
+"membro": "Mattia Scomparin",
+"ruolo": "verificatore",
+"ore": 2
+}
+],
+"stima": {
+"responsabile": 3,
+"amministratore": 8,
+"analista": 8,
+"progettista": 0,
+"programmatore": 0,
+"verificatore": 4
+},
+"link": "https://github.com/users/DeadlockGuild/projects/1/insights/2",
+"registro": [
+{
+"data": "2026-11-18",
+"membro": "Giacomo Ravazzolo",
+"ruolo": "responsabile",
+"ore": 2
+},
+{
+"data": "2026-11-18",
+"membro": "Nikola Miljanovic",
+"ruolo": "amministratore",
+"ore": 5
+},
+{
+"data": "2026-11-18",
+"membro": "Mattia Pasquato",
+"ruolo": "amministratore",
+"ore": 5
+},
+{
+"data": "2026-11-18",
+"membro": "Godwin Agbleze",
+"ruolo": "analista",
+"ore": 3
+},
+{
+"data": "2026-11-18",
+"membro": "Carlo Nardin",
+"ruolo": "analista",
+"ore": 3
+},
+{
+"data": "2026-11-18",
+"membro": "Mattia Scomparin",
+"ruolo": "verificatore",
+"ore": 2
+}
+],
+"chiuso": true,
+"dataChiusura": "2026-11-18"
+},
+{
+"id": 2,
+"nome": "Sprint 2",
+"inizio": "2026-11-19",
+"fine": "2026-12-02",
+"assegnazioni": [
+{
+"membro": "Godwin Agbleze",
+"ruolo": "responsabile",
+"ore": 3
+},
+{
+"membro": "Nikola Miljanovic",
+"ruolo": "verificatore",
+"ore": 4
+},
+{
+"membro": "Carlo Nardin",
+"ruolo": "amministratore",
+"ore": 5
+},
+{
+"membro": "Mattia Pasquato",
+"ruolo": "analista",
+"ore": 4
+},
+{
+"membro": "Giacomo Ravazzolo",
+"ruolo": "analista",
+"ore": 5
+},
+{
+"membro": "Mattia Scomparin",
+"ruolo": "amministratore",
+"ore": 4
+}
+],
+"stima": {
+"responsabile": 4,
+"amministratore": 10,
+"analista": 10,
+"progettista": 0,
+"programmatore": 0,
+"verificatore": 4
+},
+"link": "https://github.com/users/DeadlockGuild/projects/1/insights/4",
+"registro": [
+{
+"data": "2026-12-02",
+"membro": "Godwin Agbleze",
+"ruolo": "responsabile",
+"ore": 3
+},
+{
+"data": "2026-12-02",
+"membro": "Carlo Nardin",
+"ruolo": "amministratore",
+"ore": 5
+},
+{
+"data": "2026-12-02",
+"membro": "Mattia Scomparin",
+"ruolo": "amministratore",
+"ore": 4
+},
+{
+"data": "2026-12-02",
+"membro": "Mattia Pasquato",
+"ruolo": "analista",
+"ore": 4
+},
+{
+"data": "2026-12-02",
+"membro": "Giacomo Ravazzolo",
+"ruolo": "analista",
+"ore": 5
+},
+{
+"data": "2026-12-02",
+"membro": "Nikola Miljanovic",
+"ruolo": "verificatore",
+"ore": 4
+}
+],
+"chiuso": true,
+"dataChiusura": "2026-12-03"
+},
+{
+"id": 3,
+"nome": "Sprint 3",
+"inizio": "2026-12-03",
+"fine": "2026-12-16",
+"assegnazioni": [
+{
+"membro": "Godwin Agbleze",
+"ruolo": "amministratore",
+"ore": 0
+},
+{
+"membro": "Nikola Miljanovic",
+"ruolo": "responsabile",
+"ore": 0
+},
+{
+"membro": "Carlo Nardin",
+"ruolo": "analista",
+"ore": 0
+},
+{
+"membro": "Mattia Pasquato",
+"ruolo": "verificatore",
+"ore": 0
+},
+{
+"membro": "Giacomo Ravazzolo",
+"ruolo": "amministratore",
+"ore": 0
+},
+{
+"membro": "Mattia Scomparin",
+"ruolo": "analista",
+"ore": 0
+}
+],
+"stima": {
+"responsabile": 3,
+"amministratore": 10,
+"analista": 8,
+"progettista": 0,
+"programmatore": 0,
+"verificatore": 4
+},
+"link": "https://github.com/users/DeadlockGuild/projects/1/insights/8",
+"registro": []
+}
+]
 }
