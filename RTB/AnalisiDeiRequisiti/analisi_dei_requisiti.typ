@@ -12,7 +12,7 @@
 #align(center)[
   #v(1cm)
 
-  #figure(image("../assets/logo_nobg.png", width: 35%), outlined: false, numbering: none)
+  #figure(image("../../assets/logo_nobg.png", width: 35%), outlined: false, numbering: none)
   #v(0.5cm)
   #text(size: 14pt, weight: "bold")[UNIVERSITÀ DEGLI STUDI DI PADOVA] \
   #text(size: 12pt)[Corso di Laurea in Informatica] \
@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-03] \
-  #text(size: 14pt)[Versione: 0.3.1]
+  #text(size: 14pt)[Data: 2026-12-07] \
+  #text(size: 14pt)[Versione: 0.3.2]
   
   #v(1.5cm)
   #grid(
@@ -35,7 +35,7 @@
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
     text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
-    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic],
+    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
   
@@ -53,7 +53,7 @@
       columns: (1fr, auto, 1fr),
       align: horizon,
       line(length: 100%, stroke: 1.5pt + rgb("#c85815")),
-      box(inset: (x: 10pt))[#image("../assets/logo_text_nobg.png", width: 85pt)],
+      box(inset: (x: 10pt))[#image("../../assets/logo_text_nobg.png", width: 85pt)],
       line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
     )
   ],
@@ -67,6 +67,7 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.3.2], [2026-12-07], [Godwin Agbleze], [Mattia Pasquato], [- Aggiornamento percorsi logo],
     [0.3.1], [2026-12-03], [Giacomo Ravazzolo], [Nikola Miljanovic], [- Correzioni minori],
     [0.3.0], [2026-12-02], [Giacomo Ravazzolo], [Nikola Miljanovic], [
     - Redazione dell’introduzione e degli attori della sezione 3 
