@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-03] \
-  #text(size: 14pt)[Versione: 0.3.1]
+  #text(size: 14pt)[Data: 2026-12-07] \
+  #text(size: 14pt)[Versione: 0.3.2]
   
   #v(1.5cm)
   #grid(
@@ -67,6 +67,7 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.3.2], [2026-12-07], [Godwin Agbleze], [Mattia Pasquato], [- Aggiornamento percorsi logo],
     [0.3.1], [2026-12-03], [Giacomo Ravazzolo], [Nikola Miljanovic], [- Correzioni minori],
     [0.3.0], [2026-12-02], [Giacomo Ravazzolo], [Nikola Miljanovic], [
     - Redazione dell’introduzione e degli attori della sezione 3 
