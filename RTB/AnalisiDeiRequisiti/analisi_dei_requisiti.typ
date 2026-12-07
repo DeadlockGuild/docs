@@ -35,7 +35,7 @@
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
     text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
-    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic],
+    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
   
