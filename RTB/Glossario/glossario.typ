@@ -2,11 +2,18 @@
 
 #show: glossario.with(
   titolo: "Glossario",
-  data: "2026-11-11",
-  versione: "0.2.0",
+  data: "2026-12-11",
+  versione: "0.3.0",
+  uso: "Interno",
+  redattore: ("Nikola Miljanovic", "Giacomo Ravazzolo"),
+  verificatore: ("Mattia Scomparin", "Mattia Pascquato"),
+  destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
-    ("0.2.0", "2026-11-18", "Nikola Miljanovic", "Mattia Scomparin", "Correzioni di stile e di struttura del template del glossario"),
-    ("0.1.0", "2026-11-17", "Nikola Miljanovic", "Mattia Scomparin", "Prima stesura del glossario e inserimento del primo lotto di termini"),
+    ([0.3.0], [2026-12-11], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "AI", "Amazon Bedrock", "Amazon Cognito", "API", "Attore", "Audit log", "AWS", "Baseline", "Capitolato", "Caregiver", "Care Navigator", "Casi d'uso", "Ciclo di vita del software", "Codice OTP" e "Consuntivo"]),
+    ([0.2.0], [2026-11-18], [Nikola Miljanovic], [Mattia Scomparin], [- Correzioni di stile e di struttura del template del glossario]),
+    ([0.1.0], [2026-11-17], [Nikola Miljanovic], [Mattia Scomparin], [
+    - Prima stesura del glossario 
+    - Aggiunto i termini "Backlog", "Back-end", "Branch", "Dashboard", "Database", "Diagramma di Gantt", "Front-end", "Git", "GitHub", "GitHub Pages", "PoC", "Sprint", "Typst" e "WoW"]),
   ),
 )
 
@@ -30,17 +37,47 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 = Glossario
 
-// == A
+== A
+
+#voce([AI], [Acronimo di #emph[Artificial Intelligence]. Per la definizione, si rimanda alla voce Intelligenza Artificiale.])
+
+#voce([Amazon Bedrock], [Servizio completamente gestito di AWS che permette di integrare nelle applicazioni modelli di intelligenza artificiale generativa tramite API, senza doverne gestire l'infrastruttura. Dà accesso a modelli di diversi fornitori a seconda della disponibilità nella regione AWS scelta, e consente di personalizzare le risposte con i propri dati.])
+
+#voce([Amazon Cognito], [Servizio cloud di AWS per la gestione degli accessi degli utenti alle applicazioni web e mobile. Si occupa di registrazione, login sicuro, autenticazione a due fattori e gestione dei permessi. Funziona come server di autenticazione e autorizzazione: verifica l'identità degli utenti e rilascia token di accesso che permettono di riconoscerli dopo il login.])
+
+#voce([API], [Acronimo di #emph[Application Programming Interface]. Interfaccia che permette a software diversi di comunicare e scambiarsi dati in modo standardizzato, seguendo regole e protocolli condivisi. Consente di accedere a funzionalità o dati di un'applicazione, un servizio o una piattaforma, facilitando l'integrazione tra sistemi diversi.])
+
+#voce([Attore], [Ruolo che una persona o un sistema esterno (come un altro software o un dispositivo) assume interagendo con il sistema per raggiungere un proprio obiettivo, scambiando informazioni, comandi o dati.])
+
+#voce([Audit log], [Cronologia digitale sicura e non modificabile in cui il sistema registra automaticamente ogni azione o modifica rilevante compiuta dagli utenti o dal software, indicando cosa è stato fatto, chi l'ha eseguito, quando e da dove. Serve a ricostruire la sequenza degli eventi e a fornire prove in caso di controlli o problemi di sicurezza.])
+
+#voce([AWS], [Acronimo di #emph[Amazon Web Services]. Piattaforma di cloud computing di Amazon, che offre l'infrastruttura di calcolo e di archiviazione dati necessaria al sistema. Permette di usare risorse informatiche su richiesta, pagando solo in base al consumo effettivo e senza dover gestire direttamente l'hardware.])
 
 == B
 
+#voce([Back-end], [Logica operativa di un prodotto software. Si occupa di elaborare le richieste dell'interfaccia, gestire la persistenza dei dati, controllare gli accessi e comunicare con eventuali servizi esterni.])
+
 #voce([Backlog], [Elenco ordinato e aggiornato di tutte le attività, funzionalità o correzioni che devono essere realizzate per un progetto software.])
+
+#voce([Baseline], [Versione di un prodotto di progetto (come requisiti, documentazione o codice) formalmente revisionata e approvata, che diventa il riferimento stabile per il lavoro successivo e può essere modificata solo tramite procedure formali di controllo delle modifiche. Viene definita al raggiungimento di una milestone, e ogni nuova baseline comprende la precedente più i nuovi risultati ottenuti.])
 
 #voce([Branch], [Linea di sviluppo parallela e indipendente all'interno di un sistema di controllo versione (es. Git). Creando un nuovo branch è possibile lavorare su una nuova funzionalità o effettuare correzioni in un ambiente isolato, senza alterare il codice principale del progetto.])
 
-#voce([Back-end], [Logica operativa di un prodotto software. Si occupa di elaborare le richieste dell'interfaccia, gestire la persistenza dei dati, controllare gli accessi e comunicare con eventuali servizi esterni.])
+== C
 
-// == C
+#voce([Capitolato], [Documento tecnico-amministrativo fornito dalla proponente, che descrive ciò che viene richiesto per realizzare il progetto: requisiti, modalità di esecuzione e standard qualitativi da rispettare.])
+
+#voce([Caregiver], [Persona che si prende cura di un familiare o di un'altra persona non autosufficiente, fornendo assistenza quotidiana e supporto pratico, emotivo e sociale.])
+
+#voce([Care Navigator], [Figura professionale dell'ambito socio-sanitario che guida e orienta il paziente e la sua famiglia lungo l'intero percorso di cura e assistenza, aiutandoli a trovare i servizi medici e sociali di cui hanno bisogno. È detto anche case manager.])
+
+#voce([Casi d'uso], [Insieme di scenari (sequenze di azioni) che hanno in comune uno scopo finale (obiettivo) per un utente (attore).])
+
+#voce([Ciclo di vita del software], [Insieme delle fasi attraverso cui passa un software dalla sua ideazione fino al ritiro definitivo, comprendendo sviluppo, uso e dismissione. Il prodotto attraversa stati successivi che indicano il suo grado di maturazione, e il passaggio da uno stato al successivo avviene tramite attività svolte dal team con un obiettivo preciso.])
+
+#voce([Codice OTP], [Acronimo di #emph[One Time Password]. Codice numerico o alfanumerico generato in modo casuale, valido per un solo utilizzo e per un tempo limitato. Viene usato per verificare l'identità di una persona e aumentare la sicurezza dei servizi online.])
+
+#voce([Consuntivo], [Rendiconto di quanto è stato effettivamente speso o utilizzato in un dato periodo di attività, in termini di costi, ore di lavoro e risorse. Riporta le attività completate e gli obiettivi raggiunti, e viene confrontato con il preventivo per capire come sta avanzando il progetto.])
 
 == D
 
