@@ -5,15 +5,18 @@
 
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
-  data: "2026-12-03",
+  data: "2026-12-12",
   versione: "0.2.0",
   uso: "Esterno",
-  redattore: ("Godwin Agbleze"),
-  verificatore: ("Nikola Miljanovic"),
+  redattore: ("Godwin Agbleze", "Giacomo Ravazzolo"),
+  verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild","Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
-    ([0.2.0], [2026-12-03], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
-    ([0.1.0], [2026-11-21], [Godwin Agbleze], [Nikola Miljanovic], [- Prima stesura. Introduzione e Retrospettiva sprint 1]),
+    ([0.2.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [
+    - Aggiunta sezione del glossario
+    - Correzioni occorenze dei termini presenti nel glossario]),
+    ([0.1.1], [2026-12-03], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
+    ([0.1.0], [2026-11-21], [Godwin Agbleze], [Nikola Miljanovic], [- Prima stesura di Introduzione e Retrospettiva sprint 1]),
   ),
 )
 
@@ -39,7 +42,7 @@ Nello scenario attuale (_AS-IS_), le famiglie dei pazienti operano in una condiz
 Il prodotto mira a facilitare la transizione verso uno scenario _TO-BE_ basato su un percorso assistenziale integrato e accessibile, affiancando e potenziando l'operato del *#g[Care Navigator]* (con funzioni di _case manager_). La piattaforma funge quindi da connettore tecnologico e punto di riferimento unico, garantendo la gestione centralizzata e sicura di documenti, scadenze, checklist operative e comunicazioni tra tutti gli attori della rete di cura.
 
 == Glossario
-
+Al fine di evitare ambiguità terminologiche e incomprensioni relative a vocaboli tecnici, acronimi e concetti di dominio derivanti dall’uso del linguaggio naturale, il gruppo redige e mantiene un _Glossario_ esterno. I termini in esso definiti sono contrassegnati nel corpo del testo, a ogni loro occorrenza, con la lettera *G* posta a pedice (ad esempio: #g[Termine]).
 
 
 == Riferimenti
@@ -85,7 +88,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
 
 - *Gestione dei rischi*: in questa fase vengono messe in atto misure preventive e correttive rispetto i rischi individuati per limitarne i danni.
 
-- *Monitoraggio e controllo*: vengono eseguite verifiche periodiche sull'efficacia delle soluzioni adottate e sulla possibile insorgenza di nuovi rischi. Questa fase garantisce che la gestione si adatti all'evoluzione del progetto.
+- *Monitoraggio e controllo*: vengono eseguite verifiche periodiche sull'#g[efficacia] delle soluzioni adottate e sulla possibile insorgenza di nuovi rischi. Questa fase garantisce che la gestione si adatti all'evoluzione del progetto.
 
 == Sistema di classsificazione
 
@@ -111,12 +114,12 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
 
 Le attività che il gruppo si era prefissato di concludere nel corso delle due settimane erano:
 - la predisposizione della struttura del Glossario;
-- la definizione delle prime milestone di progresso;
+- la definizione delle prime #g[milestone] di progresso;
 - la redazione dei verbali interni del 2026-11-05 e del 2026-11-12;
-- l'inizio della stesura dell'Analisi dei Requisiti;
-- l'aggiunta della colonna *Ready for release* alla dashboard per il tracciamento delle issue;
+- l'inizio della stesura dell'Analisi dei #g[Requisiti];
+- l'aggiunta della colonna *Ready for release* alla #g[dashboard] per il tracciamento delle issue;
 - la revisione dello stile grafico del Diario di Bordo;
-- la creazione di una dashboard sul sito web del gruppo per il monitoraggio del preventivo, del consuntivo e delle milestone.
+- la creazione di una #g[dashboard] sul sito web del gruppo per il monitoraggio del #g[preventivo], del #g[consuntivo] e delle #g[milestone].
 
 ==== Preventivo
 
@@ -138,7 +141,7 @@ Le attività che il gruppo si era prefissato di concludere nel corso delle due s
 
   [*Totale per ruolo*],  [3], [8], [8], [0], [0], [4], [23],
   ),
-  caption: [Preventivo delle ore nel primo sprint per membro e per ruolo]
+  caption: [#g[Preventivo] delle ore nel primo #g[sprint] per membro e per ruolo]
 )
 
 
@@ -161,7 +164,7 @@ Le attività che il gruppo si era prefissato di concludere nel corso delle due s
 
   [*Totale per ruolo*],  [2], [10], [6], [0], [0], [2], [20],
   ),
-  caption: [Consuntivo delle ore nel primo sprint per membro e per ruolo]
+  caption: [#g[Consuntivo] delle ore nel primo #g[sprint] per membro e per ruolo]
 )
 
 ==== Costi sostenuti
@@ -178,17 +181,17 @@ Le attività che il gruppo si era prefissato di concludere nel corso delle due s
     [Verificatore], [30 €],
     [*Totale*], [440 €],
   ),
-  caption: [Costi sostenuti nel primo sprint]
+  caption: [Costi sostenuti nel primo #g[sprint]]
 )
 
 
 ==== Retrospettiva
 
-Il primo sprint si è concluso con un bilancio non del tutto positivo, dato il mancato completamento di alcune attività pianificate.
+Il primo #g[sprint] si è concluso con un bilancio non del tutto positivo, dato il mancato completamento di alcune attività pianificate.
 
-Il gruppo ha infatti riscontrato alcune difficoltà organizzative e operative. In particolare, è emerso uno sbilanciamento nella distribuzione dei carichi di lavoro: gran parte delle attività iniziali è ricaduta sul ruolo di Amministratore, ricoperto in questo primo periodo da due studenti-lavoratori. Per i prossimi _sprint_, il gruppo ha quindi stabilito di distribuire in modo più equilibrato l'assegnazione dei ruoli, evitando di concentrare il medesimo incarico su membri con impegni lavorativi.
+Il gruppo ha infatti riscontrato alcune difficoltà organizzative e operative. In particolare, è emerso uno sbilanciamento nella distribuzione dei carichi di lavoro: gran parte delle attività iniziali è ricaduta sul ruolo di Amministratore, ricoperto in questo primo periodo da due studenti-lavoratori. Per i prossimi #g[sprint], il gruppo ha quindi stabilito di distribuire in modo più equilibrato l'assegnazione dei ruoli, evitando di concentrare il medesimo incarico su membri con impegni lavorativi.
 
 A questo si è aggiunta una scarsa tempestività nella comunicazione degli impedimenti incontrati. Il gruppo riconosce la necessità di segnalare prontamente sui canali interni eventuali ritardi o criticità rispetto alle scadenze fissate, così da permettere al Responsabile di riorganizzare le priorità o di ridistribuire i compiti tra i membri con il medesimo ruolo.
 
-Infine, sono state rilevate alcune lacune nella gestione e nella definizione delle _issue_ su GitHub, che spesso presentavano titoli troppo generici, rendendo poco chiari gli obiettivi e i criteri di completamento delle singole attività.
-Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più dettagliate per ogni _issue_ e di impostare scadenze calibrate sul tempo effettivo stimato per la singola _task_, anziché farle coincidere automaticamente con la chiusura dello _sprint_.
+Infine, sono state rilevate alcune lacune nella gestione e nella definizione delle _issue_ su #g[GitHub], che spesso presentavano titoli troppo generici, rendendo poco chiari gli obiettivi e i criteri di completamento delle singole attività.
+Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più dettagliate per ogni _issue_ e di impostare scadenze calibrate sul tempo effettivo stimato per la singola _task_, anziché farle coincidere automaticamente con la chiusura dello #g[sprint].
