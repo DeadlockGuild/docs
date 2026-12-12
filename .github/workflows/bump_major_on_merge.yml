@@ -39,7 +39,7 @@ jobs:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          for file in "${CHANGED_FILES}"; do
+          for file in ${CHANGED_FILES}; do
             python ./.github/workflows/scripts/version_update.py \
               -f "$file" \
               -w "${{ github.event.pull_request.merged_by.login }}" \
@@ -56,14 +56,14 @@ jobs:
       - name: Push changes
         if: ${{ steps.changed-files.outputs.any_changed == 'true' }}
         env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          CHANGE_COUNT: ${{ steps.changed-files.outputs.all_changed_files_count }}
         run: |
           git add .
           pluralizzazione="o"
-          if (( ${#CHANGED_FILES[@]} > 1 )) then
+          if (( $CHANGE_COUNT > 1 )) then
             pluralizzazione="i"
           fi
-          git commit -m "Bump versione Major di ${#CHANGED_FILES[@]} document$pluralizzazione"
+          git commit -m "Bump versione Major di $CHANGE_COUNT document$pluralizzazione"
           git push
 
   realign:
