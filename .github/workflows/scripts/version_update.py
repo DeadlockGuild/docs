@@ -17,7 +17,7 @@ def github_array_process(array_str: str) -> list[str]:
         array.pop(0)
         array.pop()
     for n in array:
-        n = n.strip(",\"'")
+        n = n.strip().strip(",\"'")
         if result.count(n) < 1:
             result.append(n)
 
