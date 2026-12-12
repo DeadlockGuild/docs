@@ -3,12 +3,13 @@
 #show: glossario.with(
   titolo: "Glossario",
   data: "2026-12-12",
-  versione: "0.4.0",
+  versione: "0.5.0",
   uso: "Interno",
   redattore: ("Nikola Miljanovic", "Giacomo Ravazzolo"),
   verificatore: ("Mattia Scomparin", "Mattia Pascquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.5.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "Milestone", "Mock data", "Mockup", "MVP", "NER", "NLP", "PB", "PAI", "PEI", "Project Board", "Privacy by Design", "Privacy by Default", "Pipeline", "Preventivo", "Requisiti", "RTB", "RAG", "Repository", "Sindorme di Sanfilippo", "Stakeholders", "SAL", "sessione", "UML", "Verifica", "Validazione", "Versionamento" e "Workflow"]),
     ([0.4.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "Design Sprint", "Disease Pack", "Document Repository", "Efficacia", "Efficienza", "Fascicolo Digitale", "Flutter", "GDPR", "GitHub Actions", "Intelligenza Artificiale", "LLM" e "Machine Learning"]),
     ([0.3.0], [2026-12-11], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "AI", "Amazon Bedrock", "Amazon Cognito", "API", "Attore", "Audit log", "AWS", "Baseline", "Capitolato", "Caregiver", "Care Navigator", "Casi d'uso", "Ciclo di vita del software", "Codice OTP" e "Consuntivo"]),
     ([0.2.0], [2026-11-18], [Nikola Miljanovic], [Mattia Scomparin], [- Correzioni di stile e di struttura del template del glossario]),
@@ -138,7 +139,19 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 #voce([Machine Learning], [Sottoinsieme dell'intelligenza artificiale in cui i sistemi imparano a riconoscere schemi a partire dai dati di addestramento e poi fanno previsioni su dati nuovi, senza che ogni regola venga programmata esplicitamente.])
 
-// == N
+#voce([Milestone], [Traguardo di avanzamento fissato in una data precisa del calendario di progetto, entro la quale ci si aspetta di aver raggiunto un determinato livello di avanzamento. Il raggiungimento degli obiettivi previsti è associato alla realizzazione di una baseline.])
+
+#voce([Mock data], [Dati fittizi ma realistici, costruiti con la stessa struttura e lo stesso formato di quelli reali, usati per simulare situazioni concrete senza ricorrere a dati autentici o sensibili. Sono utili soprattutto per sviluppo, test e dimostrazioni di un'applicazione.]) 
+
+#voce([Mockup], [Rappresentazione visiva statica e ad alta fedeltà di un prodotto o di un'interfaccia, che mostra l'aspetto finale prima che venga sviluppato. Non include le funzionalità complete dell'originale ma serve a presentare e a valutare l'idea prima della realizzazione.]) 
+
+#voce([MVP], [Acronimo di #emph[Minimum Viable Product]. Versione del prodotto completa e funzionante, ma limitata alle sole funzionalità essenziali per rispondere ai requisiti minimi. È già sufficiente per essere utilizzata e testata, e permette di verificare se risponde a ciò che la proponente si aspetta.])
+
+== N
+
+#voce([NER], [Acronimo di #emph[Named Entity Recognition]. Tecnica dell'NLP che individua e classifica automaticamente nel testo parole o espressioni chiave, dette entità nominate (come date, nomi di persone o concetti clinici), assegnando a ciascuna una categoria.])
+
+#voce([NLP], [Acronimo di #emph[Natural Language Processing]. Campo dell'intelligenza artificiale che permette ai computer di comprendere, interpretare, analizzare e generare il linguaggio umano naturale, rendendo possibile l'interazione tra persone e macchine.])
 
 // == O
 
@@ -146,25 +159,67 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 #voce([PoC], [Acronimo di #emph[Proof of Concept]. Prototipo realizzato in tempi brevi e con risorse limitate. Serve a dimostrare che un'idea, una tecnologia o un'architettura software sia effettivamente realizzabile dal punto di vista tecnico prima di entrare nello sviluppo definitivo.])
 
+#voce([PB], [Acronimo di #emph[Product Baseline]. Milestone che segna la configurazione tecnica definitiva e approvata del prodotto software, pronto per il rilascio finale e l'accettazione. In questa fase il team presenta un prodotto funzionante (MVP) che soddisfa i requisiti minimi concordati, accompagnato da documentazione tecnica e test.])
+
+#voce([PAI], [Acronimo di #emph[Piano Assistenziale Individualizzato]. Documento socio-sanitario che definisce il progetto di cura e assistenza personalizzato per un paziente. Serve a coordinare gli interventi clinici e assistenziali in base ai suoi bisogni specifici.])
+
+#voce([PEI], [Acronimo di #emph[Piano Educativo Individualizzato]. Documento che descrive la programmazione educativa e didattica prevista per gli alunni con disabilità. Serve a garantire l'inclusione scolastica e a favorire lo sviluppo delle potenzialità degli studenti con disabilità certificata.])
+
+#voce([Project Board], [Strumento digitale e condiviso che rappresenta visivamente lo stato delle attività di un progetto. Permette al team di pianificare i compiti, assegnare le responsabilità e monitorare avanzamenti, priorità e blocchi in modo intuitivo.])
+
+#voce([Privacy by Design], [Principio secondo cui la protezione dei dati personali va integrata fin dalla fase di progettazione di sistemi, servizi, prodotti o processi, prima che inizi qualsiasi trattamento. È previsto dall'art. 25 del GDPR e richiede misure tecniche e organizzative adeguate.])
+
+#voce([Privacy by Default], [Principio del GDPR (art. 25) secondo cui, per impostazione predefinita, i dati personali vengono trattati solo per quanto e per il tempo strettamente necessari, con accesso limitato a chi ha davvero bisogno di vederli.])
+
+#voce([Pipeline], [Sequenza ordinata di fasi o componenti software collegati in cascata, in cui l'output di ciascun elemento diventa l'input di quello successivo.])
+
+#voce([Preventivo], [Stima preliminare dei costi, delle risorse e dell'impegno orario necessari per realizzare le attività di un progetto, fatta prima dell'inizio del lavoro. Indica quanto ci si aspetta di consumare e permette di aggiornare la pianificazione futura.])
+
 // == Q
 
-// == R
+== R
+
+#voce([Requisiti], [Specifiche che descrivono ciò che un sistema software deve fare e le caratteristiche che deve avere (funzionalità, prestazioni, vincoli) per rispondere alle esigenze di utenti e stakeholder. Non coincidono con le richieste iniziali degli stakeholder, ma sono il risultato di un lavoro di analisi che le trasforma in indicazioni precise.])
+
+#voce([RTB], [Acronimo di #emph[Requirements Tecnology Baseline]. Milestone di progetto in cui si verifica la fattibilità tecnologica del sistema e si consolida la baseline dei requisiti analizzati. Viene raggiunta quando i requisiti sono validati e le tecnologie scelte risultano adeguate a soddisfarli.])
+
+#voce([RAG], [Acronimo di #emph[Retrieval-Augmented Generation]. Tecnica che migliora l'affidabilità delle risposte di un modello linguistico: prima di generare la risposta, il modello recupera le informazioni utili da una base di conoscenza esterna, come una raccolta di documenti aggiornati, e le usa per rispondere in modo più preciso.])
+
+#voce([Repository], [Spazio di archiviazione digitale centralizzato in cui vengono raccolti i file di un progetto, come codice sorgente, documentazione e risorse. Conserva la cronologia delle modifiche e permette ai membri del team di collaborare in modo ordinato.])
 
 == S
 
 #voce([Sprint], [Intervallo di tempo fisso e breve (nel contesto del nostro progetto, di 2 settimane) utilizzato nelle metodologie di sviluppo Agile, durante il quale il team si impegna a completare un insieme specifico di attività selezionate dal backlog. Ogni sprint comprende le fasi di pianificazione iniziale, sviluppo, test e revisione finale.])
 
+#voce([Sindrome di Sanfilippo], [Malattia genetica rara, nota anche come mucopolisaccaridosi di tipo III, causata dalla mancanza di un enzima che serve a eliminare una sostanza chiamata eparan solfato. Questa sostanza si accumula nelle cellule e provoca un deterioramento neurologico progressivo, con perdita graduale delle capacità cognitive e motorie richiedendo un'assistenza complessa e continua.])
+
+#voce([Stakeholders], [Persone, gruppi o organizzazioni che hanno un interesse in un progetto e che possono influenzarne le attività e i risultati, oppure esserne influenzati. Sono, ad esempio, gli utenti che useranno il prodotto, il committente che lo acquista, chi ne sostiene i costi di realizzazione e gli enti che ne verificano la qualità.])
+
+#voce([SAL], [Acronimo di #emph[Stato di Avanzamento Lavori]. momento periodico di verifica in cui si fa il punto su un progetto, confrontando quanto è stato realizzato con quanto pianificato. Serve a controllare che tempi, costi e obiettivi siano rispettati, a discutere cosa è completato, cosa è in corso e cosa potrebbe creare ostacoli, e a intervenire per tempo in caso di ritardi.])
+
+#voce([Sessione], [Intervallo di tempo delimitato durante il quale un utente interagisce con un'applicazione o un sito web. Permette al sistema di riconoscerlo tra una richiesta e l'altra senza chiedere ogni volta di autenticarsi, e termina con il logout o per inattività.])
+
 == T
 
 #voce([Typst], [Sistema di composizione tipografica moderno e open source basato su markup, nato per semplificare la scrittura professionale di documenti scientifici, tesi e documentazione tecnica.])
 
-// == U
+== U
 
-// == V
+#voce([UML], [Acronimo di #emph[Unified Modeling Language]. Linguaggio grafico standard usato in ingegneria del software per analizzare, descrivere e documentare un sistema attraverso diagrammi. Permette di rappresentare visivamente come è fatto il sistema, quali sono i suoi componenti e come interagiscono tra loro.])
+
+== V
+
+#voce([Verifica], [Attività che accerta che il prodotto e i processi di sviluppo rispettino quanto stabilito, cioè che ogni fase produca risultati conformi ai requisiti specificati e non introduca errori.])
+
+#voce([Validazione], [Attività che accerta che il prodotto realizzato corrisponda a ciò che era realmente voluto, cioè che soddisfi le esigenze degli utenti e gli usi previsti.])
+
+#voce([Versionamento], [Processo con cui si salvano e si tengono traccia dei successivi cambiamenti di un software, di un documento o di un file, conservandoli come versioni separate e identificabili. In questo modo si può consultare lo storico delle modifiche e tornare a una versione precedente quando serve, anche dopo il rilascio di versioni più recenti.])
 
 == W
 
 #voce([WoW], [Acronimo di #emph[Way of Working]. Insieme condiviso di regole, pratiche, strumenti e processi che un team di sviluppo definisce e adotta per collaborare in modo organizzato ed efficace.])
+
+#voce([Workflow], [Sequenza ordinata di attività, passaggi e regole che porta un processo dal suo inizio fino al completamento. Descrive come il lavoro procede da una fase all'altra, ad esempio dai requisiti al prodotto funzionante, oppure come un sistema elabora dati e azioni lungo un percorso definito.])
 
 // == X
 
