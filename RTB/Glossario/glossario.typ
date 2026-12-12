@@ -2,13 +2,14 @@
 
 #show: glossario.with(
   titolo: "Glossario",
-  data: "2026-12-11",
-  versione: "0.3.0",
+  data: "2026-12-12",
+  versione: "0.4.0",
   uso: "Interno",
   redattore: ("Nikola Miljanovic", "Giacomo Ravazzolo"),
   verificatore: ("Mattia Scomparin", "Mattia Pascquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.4.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "Design Sprint", "Disease Pack", "Document Repository", "Efficacia", "Efficienza", "Fascicolo Digitale", "Flutter", "GDPR", "GitHub Actions", "Intelligenza Artificiale", "LLM" e "Machine Learning"]),
     ([0.3.0], [2026-12-11], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "AI", "Amazon Bedrock", "Amazon Cognito", "API", "Attore", "Audit log", "AWS", "Baseline", "Capitolato", "Caregiver", "Care Navigator", "Casi d'uso", "Ciclo di vita del software", "Codice OTP" e "Consuntivo"]),
     ([0.2.0], [2026-11-18], [Nikola Miljanovic], [Mattia Scomparin], [- Correzioni di stile e di struttura del template del glossario]),
     ([0.1.0], [2026-11-17], [Nikola Miljanovic], [Mattia Scomparin], [
@@ -81,37 +82,61 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 == D
 
+#voce([Dashboard], [Interfaccia grafica centralizzata che raccoglie e visualizza in forma sintetica dati, metriche e indicatori di stato di un sistema. Permette di monitorare l'andamento delle operazioni principali e rilevare tempestivamente eventuali anomalie.])
+
 #voce([Database], [Raccolta strutturata di dati memorizzati in modo permanente su un sistema informatico, progettata per permettere l'accesso, la gestione e l'aggiornamento rapido delle informazioni.])
 
-#voce([Dashboard], [Interfaccia grafica centralizzata che raccoglie e visualizza in forma sintetica dati, metriche e indicatori di stato di un sistema. Permette di monitorare l'andamento delle operazioni principali e rilevare tempestivamente eventuali anomalie.])
+#voce([Design Sprint], [Workshop intensivo e collaborativo tra il team di progetto e l'azienda proponente, finalizzato a comprendere il contesto in cui si opera, mappare i flussi e i processi esistenti e allineare gli obiettivi.])
 
 #voce([Diagramma di Gantt], [Strumento grafico usato nella gestione dei progetti per pianificare e monitorare le attività nel tempo. Permette di visualizzare istantaneamente scadenze, sovrapposizioni e dipendenze tra le diverse fasi del lavoro.])
 
-// == E
+#voce([Disease Pack], [Pacchetto di configurazione e contenuti non di codice dedicato a una specifica patologia. Raccoglie in modo strutturato tutto ciò che la riguarda: il modello delle fasi tipiche, i template di checklist con le relative scadenze, la base documentale (linee guida e fonti validate) e i vocabolari clinici con le relative codifiche.])
+
+#voce([Document Repository], [Archivio digitale sicuro in cui vengono conservati i documenti clinici e amministrativi (come referti, piani terapeutici e certificazioni), che possono essere facilmente recuperati e condivisi con altri sistemi nel rispetto della privacy.])
+
+== E
+
+#voce([Efficacia],[Capacità di un'attività o di un sistema di raggiungere l'obiettivo prefissato, soddisfacendo le aspettative attese.])
+
+#voce([Efficienza],[Capacità di raggiungere l'obiettivo impiegando il minor numero possibile di risorse, come tempo, costi o energia.])
 
 == F
+
+#voce([Fascicolo Digitale], [Servizio che raccoglie e presenta all'utente, in forma organizzata, i documenti che lo riguardano (come referti, piani terapeutici e certificazioni) conservati in uno o più repository. Permette di consultarli, di gestire il consenso al loro utilizzo e di condividerli, nel rispetto della normativa sulla privacy.])
+
+#voce([Flutter], [Framework open-source di Google che permette di sviluppare applicazioni per dispositivi diversi partendo da un unico codice sorgente scritto in Dart. In questo modo si scrive il programma una sola volta e lo si può usare su più piattaforme.])
 
 #voce([Front-end], [Parte di un'applicazione web o software visibile all'utente, responsabile della presentazione dei contenuti e della gestione delle interazioni a schermo.])
 
 == G
 
+#voce([GDPR], [Acronimo di #emph[General Data Protection Regulation]. Regolamento dell'Unione Europea (UE 2016/679) che disciplina il trattamento dei dati personali e tutela la privacy delle persone quando organizzazioni e aziende li raccolgono, conservano, usano o condividono.])
+
 #voce([Git], [Sistema di controllo versione distribuito che traccia le modifiche effettuate ai file di un progetto nel tempo, consentendo di ripristinare stati precedenti e coordinare lo sviluppo parallelo tra più persone su rami indipendenti.])
 
 #voce([GitHub], [Piattaforma web per l'hosting remoto di repository che utilizza Git come sistema di controllo versione. Integra funzionalità per lo sviluppo collaborativo, tra cui il tracciamento delle anomalie, la revisione del codice e l'automazione dei flussi di test e rilascio.])
+
+#voce([GitHub Actions], [Strumento di automazione integrato in GitHub che esegue in automatico operazioni ripetitive, come test, build e distribuzione del codice, al verificarsi di determinati eventi nel repository.])
 
 #voce([GitHub Pages], [Servizio di hosting gratuito integrato direttamente in GitHub che permette di pubblicare siti web statici partendo dai file contenuti in una repository.])
 
 // == H
 
-// == I
+== I
+
+#voce([Intelligenza Artificiale], [Branca dell'informatica che crea sistemi e programmi capaci di svolgere attività che normalmente richiederebbero l'intelligenza umana, come comprendere il linguaggio, riconoscere schemi, imparare dai dati, risolvere problemi e prendere decisioni.])
 
 // == J
 
 // == K
 
-// == L
+== L
 
-// == M
+#voce([LLM], [Acronimo di #emph[Large Language Model]. Modello linguistico di grandi dimensioni, addestrato su enormi quantità di dati per comprendere e generare linguaggio naturale in modo coerente con il contesto.])
+
+== M
+
+#voce([Machine Learning], [Sottoinsieme dell'intelligenza artificiale in cui i sistemi imparano a riconoscere schemi a partire dai dati di addestramento e poi fanno previsioni su dati nuovi, senza che ogni regola venga programmata esplicitamente.])
 
 // == N
 
