@@ -46,7 +46,7 @@ jobs:
           fi
 
           reviewers="$(gh api /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews \
-            | jq 'map(.user.login)')";
+            | jq --argjson authors "$writers" 'map(.user.login) - $authors | unique')";
           if [[ "$reviewers" == "[]" ]]; then
             reviewers="${{ github.event.pull_request.user.login}}"
           fi
