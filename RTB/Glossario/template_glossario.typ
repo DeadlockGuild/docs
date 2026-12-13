@@ -2,6 +2,9 @@
   titolo: "",
   data: "",
   versione: "",
+  uso: "Interno",
+  redattore: "",
+  verificatore: "",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (),
   body
@@ -37,6 +40,19 @@
       columns: (1fr, 1fr),
       align: (right, left),
       inset: (x: 10pt, y: 5pt),
+      text(weight: "bold")[Uso:], uso,
+      // Con più redattori (array) l'etichetta passa al plurale
+      ..if type(redattore) == array {
+        (text(weight: "bold")[Redattori:], redattore.join([\ ]))
+      } else {
+        (text(weight: "bold")[Redattore:], redattore)
+      },
+      // Con più verificatori (array) l'etichetta passa al plurale
+      ..if type(verificatore) == array {
+        (text(weight: "bold")[Verificatori:], verificatore.join([\ ]))
+      } else {
+        (text(weight: "bold")[Verificatore:], verificatore)
+      },
       text(weight: "bold")[Destinatari:], destinatari.join([\ ]),
     )
     
