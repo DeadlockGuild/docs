@@ -48,10 +48,10 @@ Al fine di evitare ambiguità terminologiche e incomprensioni relative a vocabol
 - *Standard ISO/IEC 12207:1995* (ultimo accesso: 2026-11-30) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf")
 
-- *#g[Capitolato] d'appalto C5 -- RareCare: Piattaforma #g[AI] per la raccolta dati e il supporto decisionale nelle malattie rare*, Miriade Srl (ultimo accesso: 2026-11-30) \
+- *Capitolato d'appalto C5 -- RareCare: Piattaforma AI per la raccolta dati e il supporto decisionale nelle malattie rare*, Miriade Srl (ultimo accesso: 2026-11-30) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C5-RareCare.pdf")
 
-- *#g[Preventivo] Costi e Dichiarazione Impegni* \
+- *Preventivo Costi e Dichiarazione Impegni* \
   #link("https://deadlockguild.github.io/docs/pdf/Candidatura/ValutazioneCostiOre/preventivo_costi_dichiarazione_impegni.pdf")
 
 
@@ -251,7 +251,7 @@ Il processo di accertamento della qualità assicura che i processi interni e i p
 == Gestione dei processi e pianificazione
 
 === Organizzazione in Sprint e assegnazione dei ruoli
-Il gruppo adotta un modello di lavoro iterativo e incrementale scandito in *#g[Sprint]* della durata fissa di due settimane. All'apertura di ciascuno #g[sprint] il team svolge una #g[sessione] di pianificazione in cui definisce gli obiettivi del periodo, seleziona e stima le attività da porre in `Todo` sulla #g[*Project Board*] e assegna i ruoli ai componenti.
+Il gruppo adotta un modello di lavoro iterativo e incrementale scandito in *#g[Sprint]* della durata fissa di due settimane. All'apertura di ciascuno #g[sprint] il team svolge una sessione di pianificazione in cui definisce gli obiettivi del periodo, seleziona e stima le attività da porre in `Todo` sulla #g[*Project Board*] e assegna i ruoli ai componenti.
 
 Per garantire una gestione ordinata e sostenibile vengono applicate le seguenti regole:
 - *Invariabilità e separazione dei ruoli nello #g[sprint]*: il ruolo assegnato a ciascun componente in sede di pianificazione resta fisso per l'intera durata dello #g[sprint]\; non è in alcun caso ammesso cambiare ruolo o svolgere mansioni appartenenti ad altri ruoli a #g[sprint] in corso. In caso di imprevisti o difficoltà sulle scadenze, l'interessato avvisa tempestivamente il gruppo così che il *Responsabile* possa rimodulare priorità e scadenze oppure ridistribuire i compiti unicamente tra membri che ricoprono il medesimo ruolo nello #g[sprint] attivo;
@@ -275,7 +275,7 @@ Le comunicazioni interne quotidiane avvengono tramite il gruppo dedicato su *Tel
 Per mantenere un allineamento costante contenendo la durata delle chiamate, il coordinamento sincrono segue queste modalità:
 - *Incontro interno settimanale*: è fissato un incontro periodico ogni *giovedì alle ore 18:30* su *Google Meet*, strutturato come riunione snella di controllo della #g[*Project Board*] e delle attività in corso; a fine #g[sprint] la riunione comprende la retrospettiva, il #g[consuntivo] orario e la pianificazione dello #g[sprint] successivo;
 - *Incontri interni straordinari*: qualora emergano decisioni urgenti o scadenze ravvicinate, il Responsabile convoca riunioni aggiuntive concordandone l'orario su Telegram;
-- *Confronto post-Diario di Bordo*: al termine di ogni #g[sessione] in aula dedicata al _Diario di Bordo_, i membri presenti si confrontano direttamente sulle osservazioni e sulle indicazioni generali rivolte dal docente ai gruppi a partire dalle presentazioni svolte, aggiornando poi tramite i canali interni i componenti assenti;
+- *Confronto post-Diario di Bordo*: al termine di ogni sessione in aula dedicata al _Diario di Bordo_, i membri presenti si confrontano direttamente sulle osservazioni e sulle indicazioni generali rivolte dal docente ai gruppi a partire dalle presentazioni svolte, aggiornando poi tramite i canali interni i componenti assenti;
 - *Verbalizzazione*: ogni riunione interna ufficiale viene documentata in un verbale interno secondo le regole definite nella sezione 3.1.3.
 
 == Miglioramento e formazione
