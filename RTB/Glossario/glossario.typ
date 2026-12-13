@@ -2,16 +2,19 @@
 
 #show: glossario.with(
   titolo: "Glossario",
-  data: "2026-12-12",
-  versione: "0.5.0",
+  data: "2026-12-13",
+  versione: "0.5.1",
   uso: "Interno",
   redattore: ("Nikola Miljanovic", "Giacomo Ravazzolo"),
-  verificatore: ("Mattia Scomparin", "Mattia Pascquato"),
+  verificatore: ("Mattia Scomparin", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
-    ([0.5.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "Milestone", "Mock data", "Mockup", "MVP", "NER", "NLP", "PB", "PAI", "PEI", "Project Board", "Privacy by Design", "Privacy by Default", "Pipeline", "Preventivo", "Requisiti", "RTB", "RAG", "Repository", "Sindorme di Sanfilippo", "Stakeholders", "SAL", "sessione", "UML", "Verifica", "Validazione", "Versionamento" e "Workflow"]),
-    ([0.4.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "Design Sprint", "Disease Pack", "Document Repository", "Efficacia", "Efficienza", "Fascicolo Digitale", "Flutter", "GDPR", "GitHub Actions", "Intelligenza Artificiale", "LLM" e "Machine Learning"]),
-    ([0.3.0], [2026-12-11], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunto i termini "AI", "Amazon Bedrock", "Amazon Cognito", "API", "Attore", "Audit log", "AWS", "Baseline", "Capitolato", "Caregiver", "Care Navigator", "Casi d'uso", "Ciclo di vita del software", "Codice OTP" e "Consuntivo"]),
+    ([0.5.1], [2026-12-13], [Giacomo Ravazzolo], [Mattia Pasquato], [
+    - Correzioni minori
+    - Aggiunto il termine "Case manager", sostituito "Codice OTP" con "OTP"]),
+    ([0.5.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunti i termini "Milestone", "Mock data", "Mockup", "MVP", "NER", "NLP", "PB", "PAI", "PEI", "Project Board", "Privacy by Design", "Privacy by Default", "Pipeline", "Preventivo", "Requisiti", "RTB", "RAG", "Repository", "Sindrome di Sanfilippo", "Stakeholder", "SAL", "Sessione", "UML", "Verifica", "Validazione", "Versionamento" e "Workflow"]),
+    ([0.4.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunti i termini "Design Sprint", "Disease Pack", "Document Repository", "Efficacia", "Efficienza", "Fascicolo Digitale", "Flutter", "GDPR", "GitHub Actions", "Intelligenza Artificiale", "LLM" e "Machine Learning"]),
+    ([0.3.0], [2026-12-11], [Giacomo Ravazzolo], [Mattia Pasquato], [- Aggiunti i termini "AI", "Amazon Bedrock", "Amazon Cognito", "API", "Attore", "Audit log", "AWS", "Baseline", "Capitolato", "Caregiver", "Care Navigator", "Casi d'uso", "Ciclo di vita del software", "Codice OTP" e "Consuntivo"]),
     ([0.2.0], [2026-11-18], [Nikola Miljanovic], [Mattia Scomparin], [- Correzioni di stile e di struttura del template del glossario]),
     ([0.1.0], [2026-11-17], [Nikola Miljanovic], [Mattia Scomparin], [
     - Prima stesura del glossario 
@@ -71,13 +74,13 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 #voce([Caregiver], [Persona che si prende cura di un familiare o di un'altra persona non autosufficiente, fornendo assistenza quotidiana e supporto pratico, emotivo e sociale.])
 
-#voce([Care Navigator], [Figura professionale dell'ambito socio-sanitario che guida e orienta il paziente e la sua famiglia lungo l'intero percorso di cura e assistenza, aiutandoli a trovare i servizi medici e sociali di cui hanno bisogno. È detto anche case manager.])
+#voce([Care Navigator], [Figura professionale dell'ambito socio-sanitario che guida e orienta il paziente e la sua famiglia lungo l'intero percorso di cura e assistenza, aiutandoli a trovare i servizi medici e sociali di cui hanno bisogno.])
+
+#voce([Case manager], [Professionista sanitario o assistente sociale con formazione specifica che prende in carico una persona con bisogni complessi. Ne valuta le esigenze, definisce il piano di cura e assistenza e ne monitora l'attuazione, garantendo la collaborazione tra i professionisti coinvolti e la continuità delle cure.])
 
 #voce([Casi d'uso], [Insieme di scenari (sequenze di azioni) che hanno in comune uno scopo finale (obiettivo) per un utente (attore).])
 
 #voce([Ciclo di vita del software], [Insieme delle fasi attraverso cui passa un software dalla sua ideazione fino al ritiro definitivo, comprendendo sviluppo, uso e dismissione. Il prodotto attraversa stati successivi che indicano il suo grado di maturazione, e il passaggio da uno stato al successivo avviene tramite attività svolte dal team con un obiettivo preciso.])
-
-#voce([Codice OTP], [Acronimo di #emph[One Time Password]. Codice numerico o alfanumerico generato in modo casuale, valido per un solo utilizzo e per un tempo limitato. Viene usato per verificare l'identità di una persona e aumentare la sicurezza dei servizi online.])
 
 #voce([Consuntivo], [Rendiconto di quanto è stato effettivamente speso o utilizzato in un dato periodo di attività, in termini di costi, ore di lavoro e risorse. Riporta le attività completate e gli obiettivi raggiunti, e viene confrontato con il preventivo per capire come sta avanzando il progetto.])
 
@@ -87,7 +90,7 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 #voce([Database], [Raccolta strutturata di dati memorizzati in modo permanente su un sistema informatico, progettata per permettere l'accesso, la gestione e l'aggiornamento rapido delle informazioni.])
 
-#voce([Design Sprint], [Workshop intensivo e collaborativo tra il team di progetto e l'azienda proponente, finalizzato a comprendere il contesto in cui si opera, mappare i flussi e i processi esistenti e allineare gli obiettivi.])
+#voce([Design Sprint], [Workshop intensivo e collaborativo tra il team di progetto e l'azienda proponente, finalizzato ad approfondire l'ecosistema e i flussi degli utenti per coglierne i bisogni e tradurli in requisiti e in una prima bozza delle interfacce.])
 
 #voce([Diagramma di Gantt], [Strumento grafico usato nella gestione dei progetti per pianificare e monitorare le attività nel tempo. Permette di visualizzare istantaneamente scadenze, sovrapposizioni e dipendenze tra le diverse fasi del lavoro.])
 
@@ -103,9 +106,9 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 == F
 
-#voce([Fascicolo Digitale], [Servizio che raccoglie e presenta all'utente, in forma organizzata, i documenti che lo riguardano (come referti, piani terapeutici e certificazioni) conservati in uno o più repository. Permette di consultarli, di gestire il consenso al loro utilizzo e di condividerli, nel rispetto della normativa sulla privacy.])
+#voce([Fascicolo Digitale], [Servizio che raccoglie e presenta all'utente, in forma organizzata, i documenti che lo riguardano (come referti, piani terapeutici e certificazioni) conservati in uno o più archivi. Permette di consultarli, di gestire il consenso al loro utilizzo e di condividerli in modo controllato, nel rispetto della normativa sulla privacy.])
 
-#voce([Flutter], [Framework open-source di Google che permette di sviluppare applicazioni per dispositivi diversi partendo da un unico codice sorgente scritto in Dart. In questo modo si scrive il programma una sola volta e lo si può usare su più piattaforme.])
+#voce([Flutter], [Framework open source di Google che permette di sviluppare applicazioni per dispositivi diversi partendo da un unico codice sorgente scritto in Dart. In questo modo si scrive il programma una sola volta e lo si può usare su più piattaforme.])
 
 #voce([Front-end], [Parte di un'applicazione web o software visibile all'utente, responsabile della presentazione dei contenuti e della gestione delle interazioni a schermo.])
 
@@ -153,51 +156,53 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 #voce([NLP], [Acronimo di #emph[Natural Language Processing]. Campo dell'intelligenza artificiale che permette ai computer di comprendere, interpretare, analizzare e generare il linguaggio umano naturale, rendendo possibile l'interazione tra persone e macchine.])
 
-// == O
+== O
+
+#voce([OTP], [Acronimo di #emph[One-Time Password]. Codice numerico o alfanumerico generato in modo casuale, valido per un solo utilizzo e per un tempo limitato. Viene usato per verificare l'identità di una persona e aumentare la sicurezza dei servizi online.])
 
 == P
 
-#voce([PoC], [Acronimo di #emph[Proof of Concept]. Prototipo realizzato in tempi brevi e con risorse limitate. Serve a dimostrare che un'idea, una tecnologia o un'architettura software sia effettivamente realizzabile dal punto di vista tecnico prima di entrare nello sviluppo definitivo.])
-
-#voce([PB], [Acronimo di #emph[Product Baseline]. Milestone che segna la configurazione tecnica definitiva e approvata del prodotto software, pronto per il rilascio finale e l'accettazione. In questa fase il team presenta un prodotto funzionante (MVP) che soddisfa i requisiti minimi concordati, accompagnato da documentazione tecnica e test.])
-
 #voce([PAI], [Acronimo di #emph[Piano Assistenziale Individualizzato]. Documento socio-sanitario che definisce il progetto di cura e assistenza personalizzato per un paziente. Serve a coordinare gli interventi clinici e assistenziali in base ai suoi bisogni specifici.])
+
+#voce([PB], [Acronimo di #emph[Product Baseline]. Milestone che segna la configurazione tecnica definitiva e approvata del prodotto software, pronto per il rilascio finale e l'accettazione. Al raggiungimento di questa milestone il team presenta un prodotto funzionante (MVP) che soddisfa i requisiti minimi concordati, accompagnato da documentazione tecnica e test.])
 
 #voce([PEI], [Acronimo di #emph[Piano Educativo Individualizzato]. Documento che descrive la programmazione educativa e didattica prevista per gli alunni con disabilità. Serve a garantire l'inclusione scolastica e a favorire lo sviluppo delle potenzialità degli studenti con disabilità certificata.])
 
-#voce([Project Board], [Strumento digitale e condiviso che rappresenta visivamente lo stato delle attività di un progetto. Permette al team di pianificare i compiti, assegnare le responsabilità e monitorare avanzamenti, priorità e blocchi in modo intuitivo.])
+#voce([Pipeline], [Sequenza ordinata di fasi o componenti software collegati in cascata, in cui l'output di ciascun elemento diventa l'input di quello successivo.])
 
-#voce([Privacy by Design], [Principio secondo cui la protezione dei dati personali va integrata fin dalla fase di progettazione di sistemi, servizi, prodotti o processi, prima che inizi qualsiasi trattamento. È previsto dall'art. 25 del GDPR e richiede misure tecniche e organizzative adeguate.])
+#voce([PoC], [Acronimo di #emph[Proof of Concept]. Prototipo realizzato in tempi brevi e con risorse limitate. Serve a dimostrare che un'idea, una tecnologia o un'architettura software sia effettivamente realizzabile dal punto di vista tecnico prima di entrare nello sviluppo definitivo.])
+
+#voce([Preventivo], [Stima preliminare dei costi, delle risorse e dell'impegno orario necessari per realizzare le attività di un progetto, fatta prima dell'inizio del lavoro. Indica quanto ci si aspetta di consumare e permette di aggiornare la pianificazione futura.])
 
 #voce([Privacy by Default], [Principio del GDPR (art. 25) secondo cui, per impostazione predefinita, i dati personali vengono trattati solo per quanto e per il tempo strettamente necessari, con accesso limitato a chi ha davvero bisogno di vederli.])
 
-#voce([Pipeline], [Sequenza ordinata di fasi o componenti software collegati in cascata, in cui l'output di ciascun elemento diventa l'input di quello successivo.])
+#voce([Privacy by Design], [Principio secondo cui la protezione dei dati personali va integrata fin dalla fase di progettazione di sistemi, servizi, prodotti o processi, prima che inizi qualsiasi trattamento. È previsto dall'art. 25 del GDPR e richiede misure tecniche e organizzative adeguate.])
 
-#voce([Preventivo], [Stima preliminare dei costi, delle risorse e dell'impegno orario necessari per realizzare le attività di un progetto, fatta prima dell'inizio del lavoro. Indica quanto ci si aspetta di consumare e permette di aggiornare la pianificazione futura.])
+#voce([Project Board], [Strumento digitale e condiviso che rappresenta visivamente lo stato delle attività di un progetto. Permette al team di pianificare i compiti, assegnare le responsabilità e monitorare avanzamenti, priorità e blocchi in modo intuitivo.])
 
 // == Q
 
 == R
 
+#voce([RAG], [Acronimo di #emph[Retrieval-Augmented Generation]. Tecnica che combina il recupero di informazioni da una base di conoscenza esterna, come una raccolta di documenti aggiornati, con un modello linguistico generativo, che le utilizza per produrre risposte più precise e affidabili.])
+
+#voce([Repository], [Spazio di archiviazione digitale in cui vengono raccolti i file di un progetto, come codice sorgente, documentazione e risorse. Conserva la cronologia delle modifiche e permette ai membri del team di collaborare in modo ordinato.])
+
 #voce([Requisiti], [Specifiche che descrivono ciò che un sistema software deve fare e le caratteristiche che deve avere (funzionalità, prestazioni, vincoli) per rispondere alle esigenze di utenti e stakeholder. Non coincidono con le richieste iniziali degli stakeholder, ma sono il risultato di un lavoro di analisi che le trasforma in indicazioni precise.])
 
 #voce([RTB], [Acronimo di #emph[Requirements Tecnology Baseline]. Milestone di progetto in cui si verifica la fattibilità tecnologica del sistema e si consolida la baseline dei requisiti analizzati. Viene raggiunta quando i requisiti sono validati e le tecnologie scelte risultano adeguate a soddisfarli.])
 
-#voce([RAG], [Acronimo di #emph[Retrieval-Augmented Generation]. Tecnica che migliora l'affidabilità delle risposte di un modello linguistico: prima di generare la risposta, il modello recupera le informazioni utili da una base di conoscenza esterna, come una raccolta di documenti aggiornati, e le usa per rispondere in modo più preciso.])
-
-#voce([Repository], [Spazio di archiviazione digitale centralizzato in cui vengono raccolti i file di un progetto, come codice sorgente, documentazione e risorse. Conserva la cronologia delle modifiche e permette ai membri del team di collaborare in modo ordinato.])
-
 == S
+
+#voce([SAL], [Acronimo di #emph[Stato di Avanzamento Lavori]. Momento periodico di verifica in cui si fa il punto su un progetto, confrontando quanto è stato realizzato con quanto pianificato. Serve a controllare che tempi, costi e obiettivi siano rispettati, a discutere cosa è completato, cosa è in corso e cosa potrebbe creare ostacoli, e a intervenire per tempo in caso di ritardi.])
+
+#voce([Sessione], [Intervallo di tempo delimitato durante il quale un utente interagisce con un'applicazione o un sito web. Permette al sistema di riconoscerlo tra una richiesta e l'altra senza chiedere ogni volta di autenticarsi, e termina con il logout o per inattività.])
+
+#voce([Sindrome di Sanfilippo], [Malattia genetica rara, nota anche come mucopolisaccaridosi di tipo III, causata dalla mancanza di un enzima che serve a eliminare una sostanza chiamata eparan solfato. Questa sostanza si accumula nelle cellule e provoca un deterioramento neurologico progressivo, con perdita graduale delle capacità cognitive,  motorie e relazionali richiedendo un'assistenza complessa e continua.])
 
 #voce([Sprint], [Intervallo di tempo fisso e breve (nel contesto del nostro progetto, di 2 settimane) utilizzato nelle metodologie di sviluppo Agile, durante il quale il team si impegna a completare un insieme specifico di attività selezionate dal backlog. Ogni sprint comprende le fasi di pianificazione iniziale, sviluppo, test e revisione finale.])
 
-#voce([Sindrome di Sanfilippo], [Malattia genetica rara, nota anche come mucopolisaccaridosi di tipo III, causata dalla mancanza di un enzima che serve a eliminare una sostanza chiamata eparan solfato. Questa sostanza si accumula nelle cellule e provoca un deterioramento neurologico progressivo, con perdita graduale delle capacità cognitive e motorie richiedendo un'assistenza complessa e continua.])
-
-#voce([Stakeholders], [Persone, gruppi o organizzazioni che hanno un interesse in un progetto e che possono influenzarne le attività e i risultati, oppure esserne influenzati. Sono, ad esempio, gli utenti che useranno il prodotto, il committente che lo acquista, chi ne sostiene i costi di realizzazione e gli enti che ne verificano la qualità.])
-
-#voce([SAL], [Acronimo di #emph[Stato di Avanzamento Lavori]. momento periodico di verifica in cui si fa il punto su un progetto, confrontando quanto è stato realizzato con quanto pianificato. Serve a controllare che tempi, costi e obiettivi siano rispettati, a discutere cosa è completato, cosa è in corso e cosa potrebbe creare ostacoli, e a intervenire per tempo in caso di ritardi.])
-
-#voce([Sessione], [Intervallo di tempo delimitato durante il quale un utente interagisce con un'applicazione o un sito web. Permette al sistema di riconoscerlo tra una richiesta e l'altra senza chiedere ogni volta di autenticarsi, e termina con il logout o per inattività.])
+#voce([Stakeholder], [Persone, gruppi o organizzazioni che hanno un interesse in un progetto e che possono influenzarne le attività e i risultati, oppure esserne influenzati. Sono, ad esempio, gli utenti che useranno il prodotto, il committente che lo acquista, chi ne sostiene i costi di realizzazione e gli enti che ne verificano la qualità.])
 
 == T
 
@@ -209,9 +214,9 @@ Le voci sono organizzate in ordine alfabetico. Per ogni termine viene fornita la
 
 == V
 
-#voce([Verifica], [Attività che accerta che il prodotto e i processi di sviluppo rispettino quanto stabilito, cioè che ogni fase produca risultati conformi ai requisiti specificati e non introduca errori.])
-
 #voce([Validazione], [Attività che accerta che il prodotto realizzato corrisponda a ciò che era realmente voluto, cioè che soddisfi le esigenze degli utenti e gli usi previsti.])
+
+#voce([Verifica], [Attività che accerta che il prodotto e i processi di sviluppo rispettino quanto stabilito, cioè che ogni fase produca risultati conformi ai requisiti specificati e non introduca errori.])
 
 #voce([Versionamento], [Processo con cui si salvano e si tengono traccia dei successivi cambiamenti di un software, di un documento o di un file, conservandoli come versioni separate e identificabili. In questo modo si può consultare lo storico delle modifiche e tornare a una versione precedente quando serve, anche dopo il rilascio di versioni più recenti.])
 
