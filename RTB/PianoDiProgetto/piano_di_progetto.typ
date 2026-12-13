@@ -116,7 +116,7 @@ Le attività che il gruppo si era prefissato di concludere nel corso delle due s
 - la predisposizione della struttura del Glossario;
 - la definizione delle prime #g[milestone] di progresso;
 - la redazione dei verbali interni del 2026-11-05 e del 2026-11-12;
-- l'inizio della stesura dell'Analisi dei #g[Requisiti];
+- l'inizio della stesura del documento di _Analisi dei Requisiti_;
 - l'aggiunta della colonna *Ready for release* alla #g[dashboard] per il tracciamento delle issue;
 - la revisione dello stile grafico del Diario di Bordo;
 - la creazione di una #g[dashboard] sul sito web del gruppo per il monitoraggio del #g[preventivo], del #g[consuntivo] e delle #g[milestone].
