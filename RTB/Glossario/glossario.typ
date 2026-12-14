@@ -2,13 +2,14 @@
 
 #show: glossario.with(
   titolo: "Glossario",
-  data: "2026-12-13",
-  versione: "0.5.1",
+  data: "2026-12-14",
+  versione: "0.5.2",
   uso: "Interno",
   redattore: ("Nikola Miljanovic", "Giacomo Ravazzolo"),
   verificatore: ("Mattia Scomparin", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.5.2], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.5.1], [2026-12-13], [Giacomo Ravazzolo], [Mattia Pasquato], [
     - Correzioni minori
     - Aggiunto il termine "Case manager", sostituito "Codice OTP" con "OTP"]),
@@ -32,7 +33,7 @@ Il presente documento raccoglie e definisce in modo chiaro e formale il signific
 
 Per segnalare immediatamente la presenza di una definizione, all'interno degli altri documenti di progetto ogni termine incluso in questo glossario è contrassegnato da una lettera "*G*" posta a pedice (ad esempio: termine#sub[*G*]).
 
-La notazione a pedice viene applicata, di norma, alla prima occorrenza del termine all'interno di ciascun documento.
+La notazione a pedice viene applicata ad ogni occorrenza del termine all'interno di ciascun documento.
 
 == Struttura del documento
 
