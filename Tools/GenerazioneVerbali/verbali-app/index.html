@@ -432,7 +432,14 @@ function generate(){
   o+="  riassunto: "+q(m.riassunto)+",\n";
   const reg=sortReg(S.reg).filter(r=>r.ver||r.desc);
   if(reg.length){
-    o+="  registro_modifiche: (\n"+reg.map(r=>"    ("+[r.ver,fmtDate(r.data),r.red,r.vrf,r.desc].map(q).join(", ")+"),").join("\n")+"\n  ),\n";
+    const cell = s => "[" + inline(String(s??"").replace(/\s*\n\s*/g," ").trim()) + "]";
+    const descCell = s => {
+      const items = listItems(s, "-");
+      return "[" + (items ? items.replace(/\n/g, " ") : "") + "]";
+    };
+    o+="  registro_modifiche: (\n"+reg.map(r=>
+      "    ("+[r.ver,fmtDate(r.data),r.red,r.vrf].map(cell).join(", ")+", "+descCell(r.desc)+"),"
+    ).join("\n")+"\n  ),\n";
   }
   o+=")\n\n";
   const parts=[...S.sections.map(genSection),genNext(),genAppr()].filter(Boolean);
@@ -555,7 +562,7 @@ function render(){
     regCard.append(h("div",{class:"grid",style:"margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)"},
       field("Ver.","ver",r),field("Data","data",r,{type:"date"}),
       field("Redattore","red",r,{list:"dl-members"}),field("Verificatore","vrf",r,{list:"dl-members"}),
-      field("Descrizione","desc",r,{cls:"w2"}),
+      field("Descrizione (una voce per riga)","desc",r,{area:true,rows:2,cls:"w2",rich:true,ph:"Prima voce\nSeconda voce"}),
       h("div",{style:"display:flex;align-items:end"},h("button",{class:"btn sm danger",onclick:()=>{S.reg.splice(ri,1);render();refresh();}},"Rimuovi"))));
   });
   regCard.append(h("div",{class:"row-tools"},
