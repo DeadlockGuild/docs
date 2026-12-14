@@ -3,10 +3,10 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #7",
   data: "2026-11-18",
-  versione: "1.0.0",
+  versione: "1.0.1",
   uso: "Interno",
   redattore: "Carlo Nardin",
-  verificatore: "Nikola Miljanovic",
+  verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 1, stato di avanzamento della documentazione, proposta di automazione del flusso di versionamento e pianificazione dello Sprint 2.",
   registro_modifiche: (

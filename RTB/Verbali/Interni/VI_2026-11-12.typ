@@ -3,10 +3,10 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #6",
   data: "2026-11-12",
-  versione: "1.0.0",
+  versione: "1.0.1",
   uso: "Interno",
   redattore: "Nikola Miljanovic",
-  verificatore: "Mattia Scomparin",
+  verificatore: ("Mattia Scomparin", "Mattia Pasquato"),
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin",),
   riassunto: "Brevi considerazioni sull'andamento dello sprint. Discussione in merito a struttura dei verbali e formato delle versioni nei file. Presentazione della prima bozza del glossario e del nuovo template del diario di bordo.",
   registro_modifiche: (

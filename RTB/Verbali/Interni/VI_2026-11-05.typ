@@ -3,10 +3,10 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #5",
   data: "2026-11-05",
-  versione: "1.0.0",
+  versione: "1.0.1",
   uso: "Interno",
   redattore: "Nikola Miljanovic",
-  verificatore: "Mattia Scomparin",
+  verificatore: ("Mattia Scomparin", "Mattia Pasquato"),
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin",),
   riassunto: "Considerazioni generali a seguito dell'aggiudicazione dell'appalto. Riflessioni sulle correzioni del committente in merito alla candidatura. Discussione sulla rotazione e assegnazione dei ruoli e frequenza degli incontri.",
   registro_modifiche: (

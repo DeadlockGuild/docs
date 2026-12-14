@@ -3,10 +3,10 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #8",
   data: "2026-11-26",
-  versione: "1.0.0",
+  versione: "1.0.1",
   uso: "Interno",
   redattore: "Carlo Nardin",
-  verificatore: "Nikola Miljanovic",
+  verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Allineamento sullo stato dello Sprint 2 e della documentazione, regole di gestione del backlog e della Project Board, miglioramento del workflow GitHub e pianificazione dei prossimi incontri.",
   registro_modifiche: (
