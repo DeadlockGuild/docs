@@ -10,6 +10,7 @@
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin",),
   riassunto: "Considerazioni generali a seguito dell'aggiudicazione dell'appalto. Riflessioni sulle correzioni del committente in merito alla candidatura. Discussione sulla rotazione e assegnazione dei ruoli e frequenza degli incontri.",
   registro_modifiche: (
+    ([1.0.1], [2026-12-14], [Godwin Agbleze], [Mattia Pasquato], [- Correzioni minori]),
     ([1.0.0], [2026-11-15], [Giacomo Ravazzolo], [-], [- Approvazione del responsabile]),
     ([0.1.2], [2026-11-11], [Nikola Miljanovic], [Mattia Scomparin], [- Corretto formato della versione]),
     ([0.1.1], [2026-11-10], [Nikola Miljanovic], [Mattia Scomparin], [- Correzioni minori]),
