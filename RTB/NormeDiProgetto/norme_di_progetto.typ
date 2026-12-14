@@ -2,12 +2,13 @@
 
 #show: verbale.with(
   titolo: "Norme di Progetto",
-  data: "2026-12-12",
-  versione: "0.3.2",
+  data: "2026-12-14",
+  versione: "0.3.3",
   redattore: ("Mattia Pasquato", "Mattia Scomparin", "Carlo Nardin", "Giacomo Ravazzolo"),
   verificatore: ("Mattia Scomparin", "Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.3.3], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.3.2], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni occorrenze dei termini presenti nel glossario]),
     ([0.3.1], [2026-12-02], [Carlo Nardin], [Nikola Miljanovic], [- Correzioni minori]),
     ([0.3.0], [2026-12-01], [Carlo Nardin], [Nikola Miljanovic], [
@@ -74,7 +75,7 @@ Lo standard internazionale *ISO/IEC 12207:1995* regola i processi del #g[ciclo d
 == Fornitura
 
 === Scopo e descrizione
-Il processo di fornitura comprende le attività e i compiti con cui il gruppo fornitore (*DeadlockGuild*) instaura e mantiene un rapporto collaborativo con l'azienda proponente (*Miriade Srl*) e con i committenti (*Prof. Tullio Vardanega* e *Prof. Riccardo Cardin*). In particolare, il fornitore concorda con la proponente, tramite accordo formale, i vincoli e i #g[requisiti] del progetto, esaminando le richieste ricevute e valutandone la fattibilità. Sulla base di tale accordo, pianifica le attività: analizza e consolida i #g[requisiti], stabilisce il modello di ciclo di vita e controlla i processi di sviluppo, garantendo la qualità in relazione allo stato di avanzamento del progetto. Il processo copre l'intero arco del progetto, dalla fase preliminare di valutazione dei #g[capitolati] e presentazione dell'offerta di candidatura fino alla #g[verifica] dei risultati parziali nella revisione intermedia (#g[RTB]) e del prodotto finale in sede di revisione conclusiva (#g[PB] e collaudo).
+Il processo di fornitura comprende le attività e i compiti con cui il gruppo fornitore (*DeadlockGuild*) instaura e mantiene un rapporto collaborativo con l'azienda proponente (*Miriade Srl*) e con i committenti (*Prof. Tullio Vardanega* e *Prof. Riccardo Cardin*). In particolare, il fornitore concorda con la proponente, tramite accordo formale, i vincoli e i #g[requisiti] del progetto, esaminando le richieste ricevute e valutandone la fattibilità. Sulla base di tale accordo, pianifica le attività: analizza e consolida i #g[requisiti], stabilisce il modello di #g[ciclo di vita del software] e controlla i processi di sviluppo, garantendo la qualità in relazione allo stato di avanzamento del progetto. Il processo copre l'intero arco del progetto, dalla fase preliminare di valutazione dei #g[capitolati] e presentazione dell'offerta di candidatura fino alla #g[verifica] dei risultati parziali nella revisione intermedia (#g[RTB]) e del prodotto finale in sede di revisione conclusiva (#g[PB] e collaudo).
 
 === Comunicazioni con la proponente
 Per garantire interazioni ordinate, tempestive e tracciabili con l'azienda proponente *Miriade Srl* e gli #g[stakeholder], il gruppo adotta le seguenti modalità di comunicazione:
