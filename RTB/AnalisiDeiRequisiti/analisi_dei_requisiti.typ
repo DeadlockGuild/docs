@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-13] \
-  #text(size: 14pt)[Versione: 0.3.3]
+  #text(size: 14pt)[Data: 2026-12-14] \
+  #text(size: 14pt)[Versione: 0.3.4]
   
   #v(1.5cm)
   #grid(
@@ -67,6 +67,7 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.3.4], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori],
     [0.3.3], [2026-12-13], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni occorrenze dei termini presenti nel glossario],
     [0.3.2], [2026-12-07], [Godwin Agbleze], [Mattia Pasquato], [- Aggiornamento percorsi logo],
     [0.3.1], [2026-12-03], [Giacomo Ravazzolo], [Nikola Miljanovic], [- Correzioni minori],
@@ -102,14 +103,14 @@ Il presente documento di _Analisi dei Requisiti_ ha lo scopo di definire e strut
 
 L'obiettivo del documento è duplice:
 - fornire un punto di riferimento condiviso tra il gruppo *DeadlockGuild*, l'azienda proponente e i committenti (*Prof. Tullio Vardanega* e *Prof. Riccardo Cardin*) in merito alle capacità attese dal sistema;
-- costituire la base conoscitiva su cui fondare le successive attività di progettazione architetturale, sviluppo e validazione del prodotto fino alla revisione #g[RTB] (_Requirements and Technology Baseline_) e al collaudo finale.
+- costituire la base conoscitiva su cui fondare le successive attività di progettazione architetturale, sviluppo e #g[validazione] del prodotto fino alla revisione #g[RTB] (_Requirements and Technology Baseline_) e al collaudo finale.
 
 == Scopo del prodotto
 *RareCare Navigator* è una piattaforma digitale e multipiattaforma dotata di un assistente virtuale basato su #g[Intelligenza Artificiale], ideata per supportare la gestione quotidiana delle malattie rare e ad alta complessità assistenziale. In particolare, il progetto si concentra inizialmente sulla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III), una patologia neurodegenerativa progressiva che comporta una perdita graduale delle capacità cognitive, motorie e relazionali.
 
 Allo stato attuale (situazione _AS-IS_), le famiglie dei pazienti affrontano un forte isolamento e una marcata frammentazione dei servizi, trovandosi a dover coordinare autonomamente le comunicazioni e la documentazione tra centri clinici specialistici, pediatri, terapisti, istituti scolastici, servizi sociali ed enti amministrativi. Ciò genera un pesante carico organizzativo ed emotivo sui #g[Caregiver].
 
-Il prodotto mira a trasformare questo scenario in un percorso assistenziale coordinato e accessibile (situazione _TO-BE_), affiancando e potenziando la figura umana del *#g[Care Navigator]* (con funzioni di _case manager_). La piattaforma agisce quindi come connettore tecnologico e punto di riferimento stabile, centralizzando in sicurezza documenti, scadenze, checklist operative e comunicazioni tra tutti gli attori della rete di cura.
+Il prodotto mira a trasformare questo scenario in un percorso assistenziale coordinato e accessibile (situazione _TO-BE_), affiancando e potenziando la figura umana del *#g[Care Navigator]* (con funzioni di #g[_case manager_]). La piattaforma agisce quindi come connettore tecnologico e punto di riferimento stabile, centralizzando in sicurezza documenti, scadenze, checklist operative e comunicazioni tra tutti gli #g[attori] della rete di cura.
 
 == Glossario
 Al fine di evitare ambiguità terminologiche e incomprensioni relative a vocaboli tecnici, acronimi e concetti di dominio derivanti dall’uso del linguaggio naturale, il gruppo redige e mantiene un _Glossario_ esterno. I termini in esso definiti sono contrassegnati nel corpo del testo, a ogni loro occorrenza, con la lettera *G* posta a pedice (ad esempio: #g[Termine]).
@@ -117,7 +118,7 @@ Al fine di evitare ambiguità terminologiche e incomprensioni relative a vocabol
 == Maturità e miglioramenti del documento
 Il presente documento è soggetto a un processo di redazione incrementale e a spirale: non va quindi considerato definitivo fino al consolidamento delle relative #g[Baseline], ma evolve progressivamente con l'approfondimento del dominio applicativo e con i confronti periodici tra il gruppo *DeadlockGuild* e la proponente *Miriade Srl*.
 
-Ogni variazione, aggiunta o affinamento dei #g[_Casi d'Uso_] e dei #g[requisiti] viene tracciato tramite il sistema di #g[versionamento] e riportato nel _Registro delle modifiche_, al fine di mantenere la coerenza e la tracciabilità del documento lungo tutto il ciclo di sviluppo fino alla revisione RTB e al collaudo finale.
+Ogni variazione, aggiunta o affinamento dei #g[_Casi d'Uso_] e dei #g[requisiti] viene tracciato tramite il sistema di #g[versionamento] e riportato nel _Registro delle modifiche_, al fine di mantenere la coerenza e la tracciabilità del documento lungo tutto il ciclo di sviluppo fino alla revisione #g[RTB] e al collaudo finale.
 
 == Riferimenti
 
@@ -160,12 +161,12 @@ Il progetto *RareCare Navigator* si pone l'obiettivo di ridurre il divario infor
 
 === Macro-funzionalità del prodotto
 La piattaforma si articola nelle seguenti macro-aree funzionali:
-- *Hub di Coordinamento e Rete Integrata di Comunicazione*: ambiente collaborativo con controllo granulare dei permessi (basato su ruolo, relazione con il paziente e visibilità del singolo documento) per connettere gli attori associati al paziente e consentire lo scambio diretto di messaggi e documentazione.
-- *#g[Fascicolo Digitale] e #g[Document Repository]*: archivio cifrato per il caricamento, il versionamento, la conservazione e la condivisione controllata di referti medici, piani terapeutici (#g[PAI]), piani educativi (#g[PEI]) e certificazioni amministrative.
+- *Hub di Coordinamento e Rete Integrata di Comunicazione*: ambiente collaborativo con controllo granulare dei permessi (basato su ruolo, relazione con il paziente e visibilità del singolo documento) per connettere gli #g[attori] associati al paziente e consentire lo scambio diretto di messaggi e documentazione.
+- *#g[Fascicolo Digitale] e #g[Document Repository]*: archivio cifrato per il caricamento, il #g[versionamento], la conservazione e la condivisione controllata di referti medici, piani terapeutici (#g[PAI]), piani educativi (#g[PEI]) e certificazioni amministrative.
 - *Smart Checklist e Timeline di Cura*: rappresentazione cronologica del percorso assistenziale e generazione di liste di attività (_to-do list_) legate alla fase clinica in cui si trova il paziente, basate sui template del #g[Disease Pack] e soggette a validazione umana.
 - *Motore di #g[Workflow], Scadenze e Notifiche*: registrazione delle scadenze cliniche e burocratiche con pianificazione automatica di promemoria inviati tramite notifiche push ed e-mail, ed eventuale segnalazione al #g[Care Navigator] in caso di mancato completamento.
-- *Assistente Conversazionale RAG (_#g[Care Navigator] #g[AI] Assistant_)*: chat interattiva in linguaggio naturale che risponde a quesiti clinico-informativi e amministrativi attingendo esclusivamente alla base di conoscenza validata del #g[Disease Pack], citando le fonti utilizzate, dichiarando i propri limiti quando l'informazione non è disponibile e astenendosi da qualsiasi decisione medica.
-- *Architettura Modulare a #g[Disease Pack]*: gestione di pacchetti configurativi e documentali specifici per patologia (contenenti fasi della malattia, template di checklist e scadenze, documenti validati per il RAG, vocabolari clinici e istruzioni di contesto per l'assistente).
+- *Assistente Conversazionale #g[RAG] (_#g[Care Navigator] #g[AI] Assistant_)*: chat interattiva in linguaggio naturale che risponde a quesiti clinico-informativi e amministrativi attingendo esclusivamente alla base di conoscenza validata del #g[Disease Pack], citando le fonti utilizzate, dichiarando i propri limiti quando l'informazione non è disponibile e astenendosi da qualsiasi decisione medica.
+- *Architettura Modulare a #g[Disease Pack]*: gestione di pacchetti configurativi e documentali specifici per patologia (contenenti fasi della malattia, template di checklist e scadenze, documenti validati per il #g[RAG], vocabolari clinici e istruzioni di contesto per l'assistente).
 - *Funzionalità evolutive e opzionali*:
   - estrazione automatica di entità cliniche e scadenze da note testuali o vocali tramite tecniche #g[NLP] / #g[NER] e sintesi di checklist dai piani #g[PAI]/#g[PEI], sempre subordinate a revisione e conferma umana;
   - modulo di *mappatura geospaziale* dei centri clinici e dei servizi territoriali (primo #g[requisito] opzionale per priorità);
@@ -181,13 +182,13 @@ Lo sviluppo e il funzionamento del sistema sono soggetti ai seguenti vincoli pri
 - *Scelte tecnologiche e infrastrutturali*: le tecnologie indicate nel #g[capitolato] (stack cloud #g[AWS], #g[Flutter], #g[Amazon Bedrock], #g[Amazon Cognito]) rappresentano raccomandazioni non vincolanti da cui il gruppo può discostarsi motivando le proprie scelte. La proponente mette a disposizione account #g[AWS] con permessi controllati e limiti settimanali sul consumo di token dei modelli linguistici.
 
 == Utenti e loro caratteristiche
-Il sistema si rivolge a una rete eterogenea di attori che ruotano attorno al paziente. La definizione puntuale dei profili e la scelta tra un account unico per nucleo familiare o profili separati verranno consolidate durante il *#g[Design Sprint]*; nella fase attuale si individuano le seguenti figure di riferimento:
-- *Paziente / Famiglia (#g[Caregiver])*: è l'utente primario della piattaforma. Spesso opera in condizioni di forte stress emotivo e carico organizzativo; necessita quindi di un'interfaccia empatica, accessibile e a basso sforzo cognitivo. Gestisce il fascicolo del paziente, consulta la timeline, le checklist e l'assistente virtuale, inserisce scadenze e controlla in modo granulare quali documenti condividere con gli altri attori.
+Il sistema si rivolge a una rete eterogenea di #g[attori] che ruotano attorno al paziente. La definizione puntuale dei profili e la scelta tra un account unico per nucleo familiare o profili separati verranno consolidate durante il *#g[Design Sprint]*; nella fase attuale si individuano le seguenti figure di riferimento:
+- *Paziente / Famiglia (#g[Caregiver])*: è l'utente primario della piattaforma. Spesso opera in condizioni di forte stress emotivo e carico organizzativo; necessita quindi di un'interfaccia empatica, accessibile e a basso sforzo cognitivo. Gestisce il fascicolo del paziente, consulta la timeline, le checklist e l'assistente virtuale, inserisce scadenze e controlla in modo granulare quali documenti condividere con gli altri #g[attori].
 - *#g[Care Navigator]*: figura di riferimento umano (#g[case manager]) che accompagna e coordina la famiglia lungo il percorso assistenziale. Utilizza la piattaforma per monitorare l'avanzamento delle attività, supportare l'aggiornamento delle fasi e ricevere segnalazioni sulle scadenze non portate a termine.
 - *Professionista sanitario (es. medico, pediatra, terapista)*: consulta e carica la documentazione clinica di propria competenza relativa ai pazienti che ha in carico (quali gli esami richiesti e i referti esplicitamente condivisi dalla famiglia). Non ha facoltà di modificare il #g[Disease Pack].
 - *Struttura clinica / Centro specialistico*: ente sanitario coinvolto nella presa in carico del paziente, abilitato a validare e confermare le tappe e le checklist proposte dal sistema per le diverse fasi della patologia.
 - *Ente pubblico o scolastico (es. scuola, servizi sociali)*: #g[attore] esterno della rete di cura (come un dirigente scolastico o docente referente per il #g[PEI]) che accede in sola consultazione ai soli documenti amministrativi o educativi che la famiglia ha scelto esplicitamente di condividere.
-- *Amministratore di sistema*: figura tecnica, ricoperta durante il progetto dal gruppo di sviluppo, che carica e mantiene i Disease Pack e gli eventuali dati di configurazione della piattaforma (come l'elenco delle strutture del modulo geospaziale). È l'unico #g[attore] autorizzato a modificare i #g[Disease Pack].
+- *Amministratore di sistema*: figura tecnica, ricoperta durante il progetto dal gruppo di sviluppo, che carica e mantiene i #g[Disease Pack] e gli eventuali dati di configurazione della piattaforma (come l'elenco delle strutture del modulo geospaziale). È l'unico #g[attore] autorizzato a modificare i #g[Disease Pack].
 
 
 #pagebreak()
@@ -202,24 +203,24 @@ Questa sezione descrive i #g[casi d'uso] individuati per il progetto *RareCare N
 Ogni #g[caso d'uso] è identificato in modo univoco dalla sigla UC seguita da un numero progressivo, a cui segue un titolo che ne sintetizza lo scopo (ad esempio UC1 - Registrazione). Ogni #g[caso d'uso] è descritto attraverso le seguenti informazioni:
 
 - *#g[Attore] principale:* l'#g[attore] che avvia attivamente l'interazione con il sistema per raggiungere un proprio obiettivo, dando inizio allo scenario principale.
-- *Attori secondari:* attori (utenti o sistemi esterni) coinvolti nel #g[caso d'uso], che non ne determinano l'avvio ma forniscono input, risorse o servizi necessari al suo completamento, oppure agiscono in risposta a richieste del sistema. 
+- *#g[Attori] secondari:* #g[attori] (utenti o sistemi esterni) coinvolti nel #g[caso d'uso], che non ne determinano l'avvio ma forniscono input, risorse o servizi necessari al suo completamento, oppure agiscono in risposta a richieste del sistema. 
 - *Precondizioni:* condizioni che devono essere vere affinché il #g[caso d'uso] possa iniziare, ovvero lo stato in cui si trova il sistema prima della sua esecuzione.
 - *Postcondizioni:* stato in cui viene lasciato il sistema al termine del #g[caso d'uso], a seguito del completamento dello scenario principale.
 - *Trigger:* evento o azione specifica che dà avvio all'esecuzione del #g[caso d'uso].
-- *Scenario principale:* sequenza ordinata dei passi, eseguiti da attori e sistema, che porta dalle precondizioni alle postcondizioni quando tutto si svolge come previsto.
+- *Scenario principale:* sequenza ordinata dei passi, eseguiti da #g[attori] e sistema, che porta dalle precondizioni alle postcondizioni quando tutto si svolge come previsto.
 - *Scenari alternativi:* sequenze di passi che deviano dallo scenario principale a causa di scelte alternative dell'#g[attore], errori o condizioni particolari, e che portano il sistema in uno stato diverso da quello previsto dalle postcondizioni dello scenario principale.  
 - *Inclusioni:* riferimenti ai #g[casi d'uso] che il #g[caso d'uso] corrente richiama sempre e incondizionatamente durante il proprio scenario principale, per riutilizzare funzionalità comuni a più #g[casi d'uso].  
 - *Estensioni:* riferimenti ai #g[casi d'uso] che si aggiungono al #g[caso d'uso] corrente solo al verificarsi di una determinata condizione, in un punto preciso del suo scenario (extension point).  
-- *Generalizzazioni:* riferimenti ai #g[casi d'uso] (o agli attori) più generali da cui il #g[caso d'uso] corrente deriva, ereditandone il comportamento e aggiungendo o modificando alcuni aspetti.  
+- *Generalizzazioni:* riferimenti ai #g[casi d'uso] (o agli #g[attori]) più generali da cui il #g[caso d'uso] corrente deriva, ereditandone il comportamento e aggiungendo o modificando alcuni aspetti.  
 
 Le relazioni di generalizzazione, estensione e inclusione con altri #g[casi d'uso] sono indicate esplicitamente, tramite il relativo identificativo, nei #g[casi d'uso] interessati.
 
 == Attori
-Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
+Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Utente non registrato:* utente che non possiede ancora un account sulla piattaforma e può eseguire solo la procedura di registrazione.
 - *Utente non autenticato:* utente che possiede un account ma non ha effettuato l'accesso alla piattaforma e può eseguire solo la procedura di autenticazione.
 - *Utente autenticato:* utente che ha effettuato l'accesso alla piattaforma e può eseguire le funzionalità consentite dal proprio ruolo nella rete di cura.
-- *Servizio di autenticazione:* servizio esterno di gestione delle identità e di #g[verifica] a più fattori (Amazon Cognito), con cui il sistema interagisce per registrare e autenticare gli utenti.
+- *Servizio di autenticazione:* servizio esterno di gestione delle identità e di verifica a più fattori (#g[Amazon Cognito]), con cui il sistema interagisce per registrare e autenticare gli utenti.
 
 #text(red)[da completare]
 
@@ -232,25 +233,25 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 ) <fig_uc1>
 
 - *#g[Attore] principale:* Utente non registrato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - L'utente ha accesso all'applicazione web.
   - L'utente non possiede un account.
 - *Postcondizioni:*
   - Il sistema ha creato un account associato all'indirizzo email indicato.
-  - L'account è stato attivato tramite la #g[verifica] dell'indirizzo email.
+  - L'account è stato attivato tramite la verifica dell'indirizzo email.
 - *Trigger:* L'utente seleziona l'opzione di registrazione per creare un account.
 - *Scenario principale:*
   + Il sistema mostra il modulo di registrazione.
   + L'utente inserisce il proprio indirizzo email (#link(<uc2>)[UC2]).
   + L'utente inserisce la password (#link(<uc3>)[UC3]).
   + L'utente conferma l'invio dei dati.
-  + Il sistema #g[verifica] che i campi siano compilati e in un formato valido.
-  + Il sistema invia i dati al servizio di autenticazione, che #g[verifica] che l'indirizzo email non sia già associato a un account.
-  + Il servizio di autenticazione crea l'account in attesa di #g[verifica] e invia all'utente un'email contenente un link di conferma.
+  + Il sistema verifica che i campi siano compilati e in un formato valido.
+  + Il sistema invia i dati al servizio di autenticazione, che verifica che l'indirizzo email non sia già associato a un account.
+  + Il servizio di autenticazione crea l'account in attesa di verifica e invia all'utente un'email contenente un link di conferma.
   + Il sistema informa l'utente che l'email di conferma è stata inviata.
   + L'utente apre il link di conferma ricevuto via email.
-  + Il servizio di autenticazione #g[verifica] il link e attiva l'account.
+  + Il servizio di autenticazione verifica il link e attiva l'account.
   + Il sistema informa l'utente che la registrazione è stata completata.
 - *Scenari alternativi:*
   - Al passo 5, se l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 2 dove l'utente può correggerlo.
@@ -267,7 +268,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 
 === UC2 - Inserimento indirizzo email durante la registrazione <uc2>
 - *#g[Attore] principale:* Utente non registrato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 2.
   - Il sistema mostra all'utente il campo email nel modulo di registrazione.
@@ -279,14 +280,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non registrato inserisce il proprio indirizzo email.
   + Il sistema acquisisce il dato inserito nel campo email del modulo di registrazione.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo per l'indirizzo email vuoto o inserisce un indirizzo non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la #g[verifica] dei dati inviati.
+  - Al passo 2, se l'utente lascia il campo per l'indirizzo email vuoto o inserisce un indirizzo non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati inviati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC3 - Inserimento password durante la registrazione <uc3>
 - *#g[Attore] principale:* Utente non registrato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 3.
   - Il sistema mostra all'utente il campo password nel modulo di registrazione.
@@ -298,14 +299,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non registrato inserisce la password.
   + Il sistema acquisisce il dato inserito nel campo password del modulo di registrazione.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC4 - Registrazione fallita <uc4>
 - *#g[Attore] principale:* Utente non registrato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - #link(<uc1>)[UC1] è in esecuzione e ha raggiunto il passo 10.
   - Il link di conferma inviato all'utente è scaduto.
@@ -329,7 +330,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 ) <fig_uc2>
 
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - L'utente ha accesso all'applicazione web.
   - L'utente possiede un account attivo.
@@ -343,11 +344,11 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non autenticato inserisce il proprio indirizzo email (#link(<uc6>)[UC6]).
   + L'utente non autenticato inserisce la password (#link(<uc7>)[UC7]).
   + L'utente conferma l'invio dei dati.
-  + Il sistema #g[verifica] che i campi siano compilati e in un formato valido.
-  + Il sistema invia le credenziali al servizio di autenticazione, che #g[verifica] che corrispondano a un account esistente.
-  + Il sistema richiede all'utente il secondo fattore di #g[verifica].
-  + L'utente inserisce il secondo fattore di #g[verifica].
-  + Il servizio di autenticazione #g[verifica] il secondo fattore e conferma l'identità dell'utente.
+  + Il sistema verifica che i campi siano compilati e in un formato valido.
+  + Il sistema invia le credenziali al servizio di autenticazione, che verifica che corrispondano a un account esistente.
+  + Il sistema richiede all'utente il secondo fattore di verifica.
+  + L'utente inserisce il secondo fattore di verifica.
+  + Il servizio di autenticazione verifica il secondo fattore e conferma l'identità dell'utente.
   + Il sistema consente l'accesso e mostra l'interfaccia corrispondente al ruolo dell'utente.
 - *Scenari alternativi:* 
   - Al passo 5, se un campo è vuoto o l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 2.
@@ -363,7 +364,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 
 === UC6 - Inserimento indirizzo email durante l'autenticazione <uc6>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc5>)[UC5] è in esecuzione ed è giunto al passo 2.
   - Il sistema mostra all'utente il campo per l'indirizzo email.
@@ -375,14 +376,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non autenticato inserisce il proprio indirizzo email.
   + Il sistema acquisisce il dato inserito nel campo per l'indirizzo email.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC7 - Inserimento password durante l'autenticazione <uc7>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc5>)[UC5] è in esecuzione ed è giunto al passo 3.
   - Il sistema mostra all'utente il campo per l'inserimento della password.
@@ -394,23 +395,23 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non autenticato inserisce la password.
   + Il sistema acquisisce il dato inserito nel campo password.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC8 - Autenticazione fallita <uc8>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - #link(<uc5>)[UC5] è in esecuzione.
-  - La #g[verifica] dell'identità dell'utente non ha avuto esito positivo (credenziali non corrispondenti o secondo fattore di autenticazione non superato).
+  - La verifica dell'identità dell'utente non ha avuto esito positivo (credenziali non corrispondenti o secondo fattore di autenticazione non superato).
 - *Postcondizioni:*
   - L'utente non è stato autenticato e non ha accesso alla piattaforma.
   - Il sistema presenta il modulo di accesso.
-- *Trigger:* Il servizio di autenticazione segnala che la #g[verifica] dell'identità non ha avuto esito positivo.
+- *Trigger:* Il servizio di autenticazione segnala che la verifica dell'identità non ha avuto esito positivo.
 - *Scenario principale:*
-  + Il servizio di autenticazione comunica al sistema l'esito negativo della #g[verifica].
+  + Il servizio di autenticazione comunica al sistema l'esito negativo della verifica.
   + Il sistema mostra all'utente un messaggio di errore generico, senza indicare quale dato sia errato.
   + Il sistema ripresenta il modulo di accesso.
 - *Scenari alternativi:* -
@@ -425,7 +426,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 ) <fig_uc3>
 
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente risulta autenticato nell'applicazione.
 - *Postcondizioni:*
@@ -449,7 +450,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 ) <fig_uc4>
 
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione.
 - *Postcondizioni:*
@@ -462,9 +463,9 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente autenticato inserisce la nuova password (#link(<uc12>)[UC12]).
   + L'utente autenticato inserisce di nuovo la nuova password per confermarla (#link(<uc13>)[UC13]).
   + L'utente conferma l'invio dei dati.
-  + Il sistema #g[verifica] che i campi siano compilati, che la nuova password rispetti i criteri richiesti e che coincida con la sua conferma.
+  + Il sistema verifica che i campi siano compilati, che la nuova password rispetti i criteri richiesti e che coincida con la sua conferma.
   + Il sistema invia al servizio di autenticazione i dati inseriti dall'utente.
-  + Il servizio di autenticazione #g[verifica] che la vecchia password sia corretta e che la nuova sia diversa da essa.
+  + Il servizio di autenticazione verifica che la vecchia password sia corretta e che la nuova sia diversa da essa.
   + Il servizio di autenticazione sostituisce la password dell'account con quella nuova e comunica l'esito positivo al sistema.
   + Il sistema informa l'utente che la password è stata modificata.
 - *Scenari alternativi:* 
@@ -483,7 +484,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 
 === UC11 - Inserimento della vecchia password <uc11>
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 2.
   - Il sistema mostra all'utente il campo per inserire la vecchia password.
@@ -495,14 +496,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente autenticato inserisce la vecchia password nel campo indicato.
   + Il sistema acquisisce il dato inserito nel campo della vecchia password nel modulo di modifica della password.
 - *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto e non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto e non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC12 - Inserimento della nuova password <uc12>
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 3.
   - Il sistema mostra all'utente il campo per la nuova password.
@@ -514,14 +515,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente autenticato inserisce la nuova password.
   + Il sistema acquisisce il dato inserito nel campo della nuova password nel modulo di modifica della password. 
 - *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC13 - Conferma della nuova password <uc13>
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 4.
   - Il sistema mostra all'utente il campo per la conferma della nuova password.
@@ -533,14 +534,14 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente autenticato inserisce di nuovo la nuova password.
   + Il sistema acquisisce il dato inserito nel campo di conferma nel modulo di modifica della password. 
 - *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto o non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC14 - Vecchia password errata <uc14>
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 8.
   - La vecchia password inserita dall'utente non corrisponde a quella attuale dell'account.
@@ -559,7 +560,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 
 === UC15 - Vecchia e nuova password coincidenti <uc15>
 - *#g[Attore] principale:* Utente autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 8.
   - La nuova password inserita dall'utente coincide con quella vecchia.
@@ -583,7 +584,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 ) <fig_uc5>
 
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - L'utente è registrato ma non è autenticato.
 - *Postcondizioni:*
@@ -595,24 +596,24 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema chiede all'utente non autenticato di inserire il proprio indirizzo email.
   + L'utente inserisce il proprio indirizzo email nel campo apposito (#link(<uc17>)[UC17]).
   + L'utente conferma l'invio dei dati.
-  + Il sistema #g[verifica] che il campo sia compilato e che l'indirizzo email sia in un formato valido.
+  + Il sistema verifica che il campo sia compilato e che l'indirizzo email sia in un formato valido.
   + Il sistema invia l'indirizzo email inserito dall'utente al servizio di autenticazione.
-  + Il servizio di autenticazione #g[verifica] l'email dell'utente e invia a tale indirizzo un #g[codice OTP].
-  + Il sistema informa l'utente che riceverà un #g[codice OTP] per il recupero della password.
-  + L'utente inserisce nel campo opportuno il #g[codice OTP] ricevuto (#link(<uc18>)[UC18]).
+  + Il servizio di autenticazione verifica l'email dell'utente e invia a tale indirizzo un codice #g[OTP].
+  + Il sistema informa l'utente che riceverà un codice #g[OTP] per il recupero della password.
+  + L'utente inserisce nel campo opportuno il codice #g[OTP] ricevuto (#link(<uc18>)[UC18]).
   + L'utente inserisce nel campo opportuno la nuova password (#link(<uc19>)[UC19]).
   + L'utente conferma l'invio dei dati.
-  + Il sistema #g[verifica] che i campi siano compilati e che la nuova password rispetti i criteri richiesti.
-  + Il sistema invia al servizio di autenticazione il #g[codice OTP] e la nuova password inseriti dall'utente non autenticato.
-  + Il servizio di autenticazione #g[verifica] che il #g[codice OTP] sia valido e sostituisce la password dell'account con quella nuova.
+  + Il sistema verifica che i campi siano compilati e che la nuova password rispetti i criteri richiesti.
+  + Il sistema invia al servizio di autenticazione il codice #g[OTP] e la nuova password inseriti dall'utente non autenticato.
+  + Il servizio di autenticazione verifica che il codice #g[OTP] sia valido e sostituisce la password dell'account con quella nuova.
   + Il servizio di autenticazione comunica al sistema l'esito positivo del recupero della password.
   + Il sistema informa l'utente che la password è stata reimpostata e ripresenta il modulo di accesso.
 - *Scenari alternativi:* 
   - Al passo 5, se il campo è vuoto o l'indirizzo email non è in formato valido, il sistema segnala l'errore e si ritorna al passo 3.
   - Al passo 7, se l'indirizzo email non è associato a nessun account, il servizio di autenticazione lo comunica al sistema, che informa l'utente con un messaggio di errore generico e si torna al passo 3.
-  - Al passo 12, se il campo del #g[codice OTP] è vuoto, il sistema segnala l'errore e si torna al passo 9.
+  - Al passo 12, se il campo del codice #g[OTP] è vuoto, il sistema segnala l'errore e si torna al passo 9.
   - Al passo 12, se il campo della nuova password è vuoto o la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 10.
-  - Al passo 14, se il #g[codice OTP] non è valido (errato o scaduto), si procede con #link(<uc20>)[UC20].
+  - Al passo 14, se il codice #g[OTP] non è valido (errato o scaduto), si procede con #link(<uc20>)[UC20].
 - *Inclusioni:* 
   - #link(<uc17>)[UC17 - Inserimento indirizzo email durante il recupero password]
   - #link(<uc18>)[UC18 - Inserimento codice OTP]
@@ -623,7 +624,7 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
 
 === UC17 - Inserimento indirizzo email durante il recupero password <uc17>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 3.
   - Il sistema mostra all'utente il campo per l'inserimento dell'indirizzo email nel modulo di recupero della password.
@@ -635,34 +636,34 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non autenticato inserisce il proprio indirizzo email.
   + Il sistema acquisisce il dato inserito nel campo dedicato all'indirizzo email.
 - *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 5, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 5, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC18 - Inserimento codice OTP <uc18>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 9.
-  - Il sistema mostra all'utente il campo per il #g[codice OTP].
+  - Il sistema mostra all'utente il campo per il codice #g[OTP].
 - *Postcondizioni:*
-  - Il sistema ha acquisito il #g[codice OTP] inserito dall'utente, che verrà verificato dal servizio di autenticazione tramite #link(<uc16>)[UC16].
-- *Trigger:* #link(<uc16>)[UC16] giunge al passo 9 e richiede l'inserimento del #g[codice OTP].
+  - Il sistema ha acquisito il codice #g[OTP] inserito dall'utente, che verrà verificato dal servizio di autenticazione tramite #link(<uc16>)[UC16].
+- *Trigger:* #link(<uc16>)[UC16] giunge al passo 9 e richiede l'inserimento del codice #g[OTP].
 - *Scenario principale:*
-  + Il sistema mostra all'utente il campo per l'inserimento del #g[codice OTP] nel modulo di recupero della password.
-  + L'utente non autenticato inserisce il #g[codice OTP].
+  + Il sistema mostra all'utente il campo per l'inserimento del codice #g[OTP] nel modulo di recupero della password.
+  + L'utente non autenticato inserisce il codice #g[OTP].
   + Il sistema acquisisce il dato inserito nel campo del modulo di recupero password.
 - *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la #g[verifica] dei dati.
-  - Al passo 2, se il codice inserito non è valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 14, durante la #g[verifica] del servizio di autenticazione.
+  - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
+  - Al passo 2, se il codice inserito non è valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 14, durante la verifica del servizio di autenticazione.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC19 - Inserimento della nuova password durante il recupero <uc19>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* -
+- *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 10.
   - Il sistema mostra all'utente il campo per la nuova password.
@@ -674,21 +675,21 @@ Gli attori individuati per il progetto *RareCare Navigator* sono i seguenti:
   + L'utente non autenticato inserisce la nuova password.
   + Il sistema acquisisce il dato inserito nel campo del modulo di recupero della password.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la #g[verifica] dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC20 - Recupero password fallito <uc20>
 - *#g[Attore] principale:* Utente non autenticato
-- *Attori secondari:* Servizio di autenticazione
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 14.
-  - Il #g[codice OTP] inserito dall'utente non è valido (errato o scaduto).
+  - Il codice #g[OTP] inserito dall'utente non è valido (errato o scaduto).
 - *Postcondizioni:*
   - La password dell'account non è stata modificata e l'utente rimane non autenticato.
   - L'utente può avviare di nuovo il recupero a partire dal passo 2 di #link(<uc16>)[UC16].
-- *Trigger:* Il servizio di autenticazione comunica al sistema che il #g[codice OTP], inserito dall'utente, non è valido.
+- *Trigger:* Il servizio di autenticazione comunica al sistema che il codice #g[OTP], inserito dall'utente, non è valido.
 - *Scenario principale:*
   + Il servizio di autenticazione interrompe la procedura di recupero della password e segnala l'errore al sistema.
   + Il sistema informa l'utente, con un messaggio di errore, che il recupero password non è andato a buon fine.
@@ -765,14 +766,14 @@ Per facilitarne la consultazione, i #g[requisiti] di ciascuna tabella sono raggr
   [ROF12], [Il #g[Caregiver] deve poter modificare i dati anagrafici del paziente.], [Interno],
   [ROF13], [Il #g[Caregiver] deve poter invitare un nuovo #g[attore] nella rete di cura del paziente specificandone il ruolo (#g[Care Navigator], professionista sanitario, struttura clinica, ente pubblico o scolastico).], [#g[Capitolato] \ VE 2026-10-23],
   [ROF14], [L'#g[attore] invitato deve poter accettare o rifiutare l'invito a entrare nella rete di cura di un paziente.], [Interno],
-  [ROF15], [L'utente deve poter visualizzare l'elenco degli attori della rete di cura del paziente con il rispettivo ruolo.], [#g[Capitolato]],
+  [ROF15], [L'utente deve poter visualizzare l'elenco degli #g[attori] della rete di cura del paziente con il rispettivo ruolo.], [#g[Capitolato]],
   [ROF16], [Il #g[Caregiver] deve poter rimuovere un #g[attore] dalla rete di cura del paziente; il sistema deve revocargli immediatamente l'accesso a tutti i dati del paziente.], [Interno],
   [ROF17], [Il sistema deve consentire a ciascun #g[attore] l'accesso ai soli dati dei pazienti della cui rete di cura fa parte, limitatamente alle operazioni ammesse dal proprio ruolo e agli attributi della singola risorsa.], [#g[Capitolato]],
   [ROF18], [Il professionista sanitario deve poter accedere ai documenti relativi agli esami da lui richiesti per il paziente e a quelli che il #g[Caregiver] ha esplicitamente condiviso con lui.], [VE 2026-10-23],
   [ROF19], [L'ente pubblico o scolastico deve poter consultare, in sola lettura, esclusivamente i documenti che il #g[Caregiver] ha esplicitamente condiviso con lui.], [#g[Capitolato] \ VE 2026-10-23],
   [ROF20], [L'utente che fa parte della rete di cura di più pazienti deve poter selezionare il paziente su cui operare.], [Interno],
   [ROF21], [L'utente deve poter visualizzare una #g[dashboard] del paziente che riepiloghi, nei limiti dei propri permessi, le prossime scadenze, le attività da completare e i documenti caricati di recente.], [#g[Capitolato]],
-  [RDF2], [L'utente deve poter inviare messaggi testuali diretti agli altri attori della rete di cura del paziente.], [VE 2026-10-23],
+  [RDF2], [L'utente deve poter inviare messaggi testuali diretti agli altri #g[attori] della rete di cura del paziente.], [VE 2026-10-23],
   [RDF3], [L'utente deve poter allegare a un messaggio un documento del fascicolo, che il destinatario può aprire solo se autorizzato a visualizzarlo.], [VE 2026-10-23],
   [RFF1], [L'amministratore di sistema deve poter configurare i permessi associati ai ruoli e definire nuovi tipi di #g[attore] senza modificare il codice della piattaforma.], [VE 2026-10-23],
 
@@ -781,7 +782,7 @@ Per facilitarne la consultazione, i #g[requisiti] di ciascuna tabella sono raggr
   [ROF23], [Il sistema deve associare a ogni documento i relativi metadati: titolo, tipologia, data del documento, data di caricamento e autore del caricamento.], [Interno],
   [ROF24], [L'utente deve poter visualizzare l'elenco dei documenti del paziente a cui ha accesso, filtrandoli per tipologia e per data.], [Interno],
   [ROF25], [L'utente deve poter visualizzare e scaricare un documento a cui ha accesso.], [#g[Capitolato]],
-  [ROF26], [Il #g[Caregiver] deve poter stabilire, per ciascun documento, quali attori della rete di cura sono autorizzati a visualizzarlo, e modificare tale scelta in qualsiasi momento.], [#g[Capitolato] \ VE 2026-10-23],
+  [ROF26], [Il #g[Caregiver] deve poter stabilire, per ciascun documento, quali #g[attori] della rete di cura sono autorizzati a visualizzarlo, e modificare tale scelta in qualsiasi momento.], [#g[Capitolato] \ VE 2026-10-23],
   [ROF27], [L'utente autorizzato deve poter caricare una nuova versione di un documento; il sistema deve conservare tutte le versioni precedenti.], [#g[Capitolato]],
   [ROF28], [L'utente deve poter consultare lo storico delle versioni di un documento a cui ha accesso.], [#g[Capitolato]],
   [ROF29], [L'utente deve poter eliminare un documento da lui caricato.], [Interno],
