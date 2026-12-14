@@ -5,13 +5,14 @@
 
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
-  data: "2026-12-12",
-  versione: "0.2.0",
+  data: "2026-12-14",
+  versione: "0.2.1",
   uso: "Esterno",
   redattore: ("Godwin Agbleze", "Giacomo Ravazzolo"),
   verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild","Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
+    ([0.2.1], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.2.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [
     - Aggiunta sezione del glossario
     - Correzioni occorenze dei termini presenti nel glossario]),
@@ -39,7 +40,7 @@ Nel documento vengono approfonditi aspetti quali:
 
 Nello scenario attuale (_AS-IS_), le famiglie dei pazienti operano in una condizione di isolamento e marcata frammentazione dei servizi, dovendo coordinare autonomamente i flussi informativi e la documentazione tra centri clinici specialistici, pediatri, terapisti, istituti scolastici, servizi sociali ed enti amministrativi. Tale gestione determina un elevato carico organizzativo ed emotivo sui #g[Caregiver].
 
-Il prodotto mira a facilitare la transizione verso uno scenario _TO-BE_ basato su un percorso assistenziale integrato e accessibile, affiancando e potenziando l'operato del *#g[Care Navigator]* (con funzioni di _case manager_). La piattaforma funge quindi da connettore tecnologico e punto di riferimento unico, garantendo la gestione centralizzata e sicura di documenti, scadenze, checklist operative e comunicazioni tra tutti gli attori della rete di cura.
+Il prodotto mira a facilitare la transizione verso uno scenario _TO-BE_ basato su un percorso assistenziale integrato e accessibile, affiancando e potenziando l'operato del *#g[Care Navigator]* (con funzioni di #g[_case manager_]). La piattaforma funge quindi da connettore tecnologico e punto di riferimento unico, garantendo la gestione centralizzata e sicura di documenti, scadenze, checklist operative e comunicazioni tra tutti gli attori della rete di cura.
 
 == Glossario
 Al fine di evitare ambiguità terminologiche e incomprensioni relative a vocaboli tecnici, acronimi e concetti di dominio derivanti dall’uso del linguaggio naturale, il gruppo redige e mantiene un _Glossario_ esterno. I termini in esso definiti sono contrassegnati nel corpo del testo, a ogni loro occorrenza, con la lettera *G* posta a pedice (ad esempio: #g[Termine]).
