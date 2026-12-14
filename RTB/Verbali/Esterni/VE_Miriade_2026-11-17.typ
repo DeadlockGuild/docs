@@ -6,7 +6,7 @@
   versione: "1.0.1",
   uso: "Esterno",
   redattore: "Carlo Nardin",
-  verificatore: ("Nikola Miljanovic", "Mattia Pasquato")
+  verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   riassunto: "Allineamento post-aggiudicazione: referenti aziendali, proposta di incontro con Sanfilippo Fighters e workshop di Design Sprint, modalità di comunicazione, orientamento tecnologico e pianificazione.",
   registro_modifiche: (
