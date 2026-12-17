@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-14] \
-  #text(size: 14pt)[Versione: 0.3.4]
+  #text(size: 14pt)[Data: 2026-12-17] \
+  #text(size: 14pt)[Versione: 0.4.0]
   
   #v(1.5cm)
   #grid(
@@ -67,6 +67,8 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.4.0], [2026-12-17], [Carlo Nardin], [Mattia Pasquato], [
+    - Scrittura dei casi d'uso su profilo utente e diritti GDPR da UC21 a UC25 con relativi diagrammi],
     [0.3.4], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori],
     [0.3.3], [2026-12-13], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni occorrenze dei termini presenti nel glossario],
     [0.3.2], [2026-12-07], [Godwin Agbleze], [Mattia Pasquato], [- Aggiornamento percorsi logo],
@@ -695,6 +697,128 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema informa l'utente, con un messaggio di errore, che il recupero password non è andato a buon fine.
   + Il sistema ripresenta il modulo di recupero della password e si torna al passo 2 di #link(<uc16>)[UC16].
 - *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC21 - Visualizzazione del profilo utente <uc21>
+#figure(
+  image("/assets/use_cases/UC21-UC22.png", width: 85%),
+  caption: [Diagramma dei casi d'uso UC21 e UC22],
+) <fig_uc6>
+
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+- *Postcondizioni:*
+  - Il sistema mostra all'utente i dati anagrafici e di contatto del proprio profilo, l'indirizzo email di accesso e gli eventuali ruoli ricoperti nelle reti di cura dei pazienti a cui è collegato.
+- *Trigger:* L'utente autenticato seleziona l'opzione per visualizzare il proprio profilo personale.
+- *Scenario principale:*
+  + Il sistema recupera i dati anagrafici e di contatto del profilo, l'indirizzo email di accesso e gli eventuali ruoli associati all'utente nelle reti di cura a cui partecipa.
+  + Il sistema mostra all'utente la schermata del profilo personale.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero dei dati del profilo, il sistema mostra un messaggio di errore e lascia l'utente nella schermata precedente.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC22 - Modifica dei dati del profilo utente <uc22>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+  - L'utente si trova nella schermata del proprio profilo personale (#link(<uc21>)[UC21]).
+- *Postcondizioni:*
+  - I dati anagrafici e di contatto del profilo dell'utente sono stati aggiornati nel sistema con i nuovi valori inseriti.
+- *Trigger:* L'utente autenticato seleziona l'opzione di modifica dei dati del profilo.
+- *Scenario principale:*
+  + Il sistema mostra il modulo di modifica compilato con i dati anagrafici e di contatto eventualmente già presenti nel profilo.
+  + L'utente autenticato modifica i campi desiderati.
+  + L'utente conferma il salvataggio delle modifiche.
+  + Il sistema verifica che tutti i campi obbligatori siano compilati e in un formato valido.
+  + Il sistema salva i nuovi dati anagrafici e di contatto del profilo dell'utente.
+  + Il sistema informa l'utente che il profilo è stato aggiornato e mostra i dati aggiornati.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 4, se uno o più campi obbligatori sono vuoti o contengono valori non validi, il sistema non salva le modifiche, segnala l'errore indicando i campi da correggere e si torna al passo 2.
+  - Al passo 5, se si verifica un errore durante il salvataggio, il sistema mostra un messaggio di errore e lascia invariati i dati del profilo.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC23 - Presa visione dell'informativa e consenso al trattamento dei dati <uc23>
+#figure(
+  image("/assets/use_cases/UC23-UC25.png", width: 95%),
+  caption: [Diagramma dei casi d'uso UC23, UC24 e UC25],
+) <fig_uc7>
+
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente ha effettuato l'accesso all'applicazione.
+  - L'utente non ha ancora accettato l'informativa sulla privacy e sul trattamento dei dati prevista dal #g[GDPR] (ad esempio al primo accesso).
+- *Postcondizioni:*
+  - Il consenso dell'utente al trattamento dei dati è salvato nel sistema con data e ora di conferma.
+  - L'utente può accedere alle funzionalità dell'applicazione.
+- *Trigger:* Subito dopo l'accesso, il sistema rileva che per l'account dell'utente non è ancora registrato un consenso attivo.
+- *Scenario principale:*
+  + Il sistema mostra all'utente l'informativa sulla privacy e sul trattamento dei dati.
+  + L'utente autenticato legge l'informativa.
+  + L'utente accetta l'informativa prestando il proprio consenso e conferma la scelta.
+  + Il sistema salva il consenso associandolo all'account dell'utente con data e ora di conferma.
+  + Il sistema mostra la schermata iniziale dell'applicazione.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se l'utente rifiuta di prestare il consenso richiesto per il trattamento dei dati, il sistema non registra il consenso, informa l'utente che senza accettare l'informativa non è possibile usare l'applicazione e termina la #g[sessione], riportandolo alla schermata di accesso.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC24 - Richiesta di esportazione dei dati personali <uc24>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+- *Postcondizioni:*
+  - Il sistema ha creato un file con i dati personali del proprio profilo e lo ha reso disponibile per lo scaricamento.
+- *Trigger:* L'utente autenticato seleziona l'opzione per esportare i propri dati personali dalle impostazioni dell'account.
+- *Scenario principale:*
+  + Il sistema mostra un riepilogo dell'operazione di esportazione dei dati personali del profilo e chiede conferma all'utente.
+  + L'utente autenticato conferma la richiesta.
+  + Il sistema raccoglie i dati personali del profilo dell'utente e li salva in un file scaricabile.
+  + Il sistema rende disponibile il file e ne avvia lo scaricamento sul dispositivo dell'utente.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se si verifica un errore durante la creazione del file, il sistema informa l'utente che l'esportazione non è andata a buon fine e gli permette di riprovare.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC25 - Richiesta di cancellazione dell'account e dei dati personali <uc25>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* Servizio di autenticazione
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+- *Postcondizioni:*
+  - L'account dell'utente è stato eliminato dal servizio di autenticazione e i dati personali del proprio profilo sono stati cancellati dal sistema.
+  - La #g[sessione] dell'utente è terminata e non è più possibile accedere con le credenziali dell'account eliminato.
+- *Trigger:* L'utente autenticato seleziona l'opzione di cancellazione del proprio account dalle impostazioni.
+- *Scenario principale:*
+  + Il sistema avvisa l'utente che l'operazione è irreversibile e chiede di inserire la propria password per confermare.
+  + L'utente autenticato inserisce la password e conferma la richiesta di cancellazione.
+  + Il sistema verifica che il campo della password sia compilato.
+  + Il sistema invia la password al servizio di autenticazione per verificarla.
+  + Il servizio di autenticazione conferma che la password è corretta.
+  + Il sistema cancella i dati personali del profilo dell'utente e chiede al servizio di autenticazione di eliminare l'account.
+  + Il servizio di autenticazione elimina l'account e comunica l'esito positivo al sistema.
+  + Il sistema termina la #g[sessione] attiva, informa l'utente che l'account è stato cancellato e mostra la schermata di accesso.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se il campo della password è vuoto, il sistema segnala l'errore e si torna al passo 2.
+  - Al passo 5, se la password inserita non è corretta, il servizio di autenticazione comunica l'esito negativo al sistema, che mostra un messaggio di errore senza cancellare l'account.
+  - Al passo 6 o al passo 7, se si verifica un errore durante la cancellazione dei dati del profilo o l'eliminazione dell'account, il sistema interrompe l'operazione e informa l'utente con un messaggio di errore.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
