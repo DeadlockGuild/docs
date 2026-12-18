@@ -2,12 +2,13 @@
 
 #show: verbale.with(
   titolo: "Norme di Progetto",
-  data: "2026-12-14",
-  versione: "0.3.3",
-  redattore: ("Mattia Pasquato", "Mattia Scomparin", "Carlo Nardin", "Giacomo Ravazzolo"),
+  data: "2026-12-17",
+  versione: "0.4.0",
+  redattore: ("Mattia Pasquato", "Mattia Scomparin", "Carlo Nardin", "Giacomo Ravazzolo", "Godwin Agbleze"),
   verificatore: ("Mattia Scomparin", "Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.4.0], [2026-12-17], [Godwin Agbleze], [Mattia Pasquato], [- Aggiunta sezione filtro per ruolo]),
     ([0.3.3], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.3.2], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni occorrenze dei termini presenti nel glossario]),
     ([0.3.1], [2026-12-02], [Carlo Nardin], [Nikola Miljanovic], [- Correzioni minori]),
@@ -196,6 +197,7 @@ Il coordinamento operativo di tutte le task avviene tramite *#g[GitHub] Issues* 
   1. *Tutte le issue*: panoramica completa delle attività di progetto;
   2. *Issue per singolo utente*: vista filtrata sui carichi assegnati a ciascun componente;
   3. *Roadmap di progetto*: disposizione temporale delle attività lungo gli #g[sprint]\;
+  4. *Issue per singolo ruolo*: vista filtrata sui carichi assegnati a ciascun ruolo;
 - *Colonne e stati di avanzamento*: il flusso di una issue sulla #g[Project Board] attraversa sei colonne:
   - #g[`Backlog`]: deposito delle attività future o individuate in corso d'opera ma non ancora assegnate allo #g[sprint] attivo;
   - `Todo`: attività pianificate e assegnate per lo #g[sprint] corrente, non ancora iniziate;
