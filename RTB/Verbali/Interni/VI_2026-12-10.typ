@@ -2,7 +2,7 @@
 
 #show: verbale.with(
   titolo: "Verbale Incontro #10",
-  data: "2026-12-17",
+  data: "2026-12-10",
   versione: "0.1.0",
   uso: "Interno",
   redattore: "Godwin Agbleze",
