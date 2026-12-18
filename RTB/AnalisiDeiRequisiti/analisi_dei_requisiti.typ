@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-17] \
-  #text(size: 14pt)[Versione: 0.4.0]
+  #text(size: 14pt)[Data: 2026-12-18] \
+  #text(size: 14pt)[Versione: 0.4.1]
   
   #v(1.5cm)
   #grid(
@@ -67,6 +67,9 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.4.1], [2026-12-18], [Carlo Nardin], [Mattia Pasquato], [
+    - Aggiornamento della sezione 3.1 con l'introduzione degli scenari di errore
+    - Correzioni ai casi d'uso da UC21 a UC25],
     [0.4.0], [2026-12-17], [Carlo Nardin], [Mattia Pasquato], [
     - Scrittura dei casi d'uso su profilo utente e diritti GDPR da UC21 a UC25 con relativi diagrammi],
     [0.3.4], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori],
@@ -210,7 +213,8 @@ Ogni #g[caso d'uso] è identificato in modo univoco dalla sigla UC seguita da un
 - *Postcondizioni:* stato in cui viene lasciato il sistema al termine del #g[caso d'uso], a seguito del completamento dello scenario principale.
 - *Trigger:* evento o azione specifica che dà avvio all'esecuzione del #g[caso d'uso].
 - *Scenario principale:* sequenza ordinata dei passi, eseguiti da #g[attori] e sistema, che porta dalle precondizioni alle postcondizioni quando tutto si svolge come previsto.
-- *Scenari alternativi:* sequenze di passi che deviano dallo scenario principale a causa di scelte alternative dell'#g[attore], errori o condizioni particolari, e che portano il sistema in uno stato diverso da quello previsto dalle postcondizioni dello scenario principale.  
+- *Scenari alternativi:* sequenze di passi che deviano dallo scenario principale per scelte opzionali dell'#g[attore] o condizioni particolari, riportando comunque il sistema al raggiungimento delle postcondizioni dello scenario principale.
+- *Scenari di errore:* sequenze di passi che si verificano in presenza di errori o condizioni che impediscono il completamento dello scenario principale, lasciando il sistema in uno stato diverso da quello previsto dalle postcondizioni.
 - *Inclusioni:* riferimenti ai #g[casi d'uso] che il #g[caso d'uso] corrente richiama sempre e incondizionatamente durante il proprio scenario principale, per riutilizzare funzionalità comuni a più #g[casi d'uso].  
 - *Estensioni:* riferimenti ai #g[casi d'uso] che si aggiungono al #g[caso d'uso] corrente solo al verificarsi di una determinata condizione, in un punto preciso del suo scenario (extension point).  
 - *Generalizzazioni:* riferimenti ai #g[casi d'uso] (o agli #g[attori]) più generali da cui il #g[caso d'uso] corrente deriva, ereditandone il comportamento e aggiungendo o modificando alcuni aspetti.  
@@ -704,7 +708,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 === UC21 - Visualizzazione del profilo utente <uc21>
 #figure(
   image("/assets/use_cases/UC21-UC22.png", width: 85%),
-  caption: [Diagramma dei casi d'uso UC21 e UC22],
+  caption: [Diagramma dei #g[casi d'uso] UC21 e UC22],
 ) <fig_uc6>
 
 - *#g[Attore] principale:* Utente autenticato
@@ -751,7 +755,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 === UC23 - Presa visione dell'informativa e consenso al trattamento dei dati <uc23>
 #figure(
   image("/assets/use_cases/UC23-UC25.png", width: 95%),
-  caption: [Diagramma dei casi d'uso UC23, UC24 e UC25],
+  caption: [Diagramma dei #g[casi d'uso] UC23, UC24 e UC25],
 ) <fig_uc7>
 
 - *#g[Attore] principale:* Utente autenticato
@@ -765,13 +769,12 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Trigger:* Subito dopo l'accesso, il sistema rileva che per l'account dell'utente non è ancora registrato un consenso attivo.
 - *Scenario principale:*
   + Il sistema mostra all'utente l'informativa sulla privacy e sul trattamento dei dati.
-  + L'utente autenticato legge l'informativa.
-  + L'utente accetta l'informativa prestando il proprio consenso e conferma la scelta.
+  + L'utente autenticato accetta l'informativa prestando il proprio consenso e conferma la scelta.
   + Il sistema salva il consenso associandolo all'account dell'utente con data e ora di conferma.
   + Il sistema mostra la schermata iniziale dell'applicazione.
 - *Scenari alternativi:* -
 - *Scenari di errore:*
-  - Al passo 3, se l'utente rifiuta di prestare il consenso richiesto per il trattamento dei dati, il sistema non registra il consenso, informa l'utente che senza accettare l'informativa non è possibile usare l'applicazione e termina la #g[sessione], riportandolo alla schermata di accesso.
+  - Al passo 2, se l'utente rifiuta di prestare il consenso richiesto per il trattamento dei dati, il sistema non registra il consenso, informa l'utente che senza accettare l'informativa non è possibile usare l'applicazione e termina la #g[sessione], riportandolo alla schermata di accesso.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -811,14 +814,15 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema verifica che il campo della password sia compilato.
   + Il sistema invia la password al servizio di autenticazione per verificarla.
   + Il servizio di autenticazione conferma che la password è corretta.
-  + Il sistema cancella i dati personali del profilo dell'utente e chiede al servizio di autenticazione di eliminare l'account.
+  + Il sistema richiede al servizio di autenticazione di eliminare l'account dell'utente.
   + Il servizio di autenticazione elimina l'account e comunica l'esito positivo al sistema.
-  + Il sistema termina la #g[sessione] attiva, informa l'utente che l'account è stato cancellato e mostra la schermata di accesso.
+  + Il sistema cancella i dati personali del profilo dell'utente, termina la #g[sessione] attiva, informa l'utente che l'account è stato cancellato e mostra la schermata di accesso.
 - *Scenari alternativi:* -
 - *Scenari di errore:*
   - Al passo 3, se il campo della password è vuoto, il sistema segnala l'errore e si torna al passo 2.
-  - Al passo 5, se la password inserita non è corretta, il servizio di autenticazione comunica l'esito negativo al sistema, che mostra un messaggio di errore senza cancellare l'account.
-  - Al passo 6 o al passo 7, se si verifica un errore durante la cancellazione dei dati del profilo o l'eliminazione dell'account, il sistema interrompe l'operazione e informa l'utente con un messaggio di errore.
+  - Al passo 5, se la password inserita non è corretta, il servizio di autenticazione comunica l'esito negativo al sistema, che mostra un messaggio di errore senza cancellare l'account e si torna al passo 2.
+  - Al passo 7, se si verifica un errore durante l'eliminazione dell'account presso il servizio di autenticazione, il sistema interrompe l'operazione lasciando invariati sia l'account sia i dati del profilo e informa l'utente con un messaggio di errore.
+  - Al passo 8, se si verifica un errore durante la cancellazione dei dati del profilo dopo l'eliminazione dell'account, il sistema termina comunque la #g[sessione] attiva (poiché l'account non esiste più), prende in carico il completamento della rimozione dei dati del profilo e mostra la schermata di accesso informando l'utente.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
