@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-18] \
-  #text(size: 14pt)[Versione: 0.4.1]
+  #text(size: 14pt)[Data: 2026-12-19] \
+  #text(size: 14pt)[Versione: 0.5.1]
   
   #v(1.5cm)
   #grid(
@@ -67,6 +67,10 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.5.1], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
+    - Correzioni ai casi d'uso da UC26 a UC40],
+    [0.5.0], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
+    - Scrittura dei casi d'uso del Fascicolo Digitale da UC26 a UC40 con relativi diagrammi],
     [0.4.1], [2026-12-18], [Carlo Nardin], [Mattia Pasquato], [
     - Aggiornamento della sezione 3.1 con l'introduzione degli scenari di errore
     - Correzioni ai casi d'uso da UC21 a UC25],
@@ -823,6 +827,312 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 5, se la password inserita non è corretta, il servizio di autenticazione comunica l'esito negativo al sistema, che mostra un messaggio di errore senza cancellare l'account e si torna al passo 2.
   - Al passo 7, se si verifica un errore durante l'eliminazione dell'account presso il servizio di autenticazione, il sistema interrompe l'operazione lasciando invariati sia l'account sia i dati del profilo e informa l'utente con un messaggio di errore.
   - Al passo 8, se si verifica un errore durante la cancellazione dei dati del profilo dopo l'eliminazione dell'account, il sistema termina comunque la #g[sessione] attiva (poiché l'account non esiste più), prende in carico il completamento della rimozione dei dati del profilo e mostra la schermata di accesso informando l'utente.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC26 - Visualizzazione dell'elenco dei documenti del paziente <uc26>
+#figure(
+  image("/assets/use_cases/UC26-UC31.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UC26, UC27, UC28, UC29, UC30 e UC31],
+) <fig_uc8>
+
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e fa parte della rete di cura del paziente selezionato.
+- *Postcondizioni:*
+  - Il sistema mostra all'utente la vista dell'elenco del #g[Fascicolo Digitale] del paziente, contenente i soli documenti per i quali l'utente ha permessi di lettura.
+- *Trigger:* L'utente autenticato apre la sezione del #g[Fascicolo Digitale] del paziente.
+- *Scenario principale:*
+  + Il sistema recupera i documenti del paziente presenti nel #g[Fascicolo Digitale] per i quali l'utente ha permessi di lettura.
+  + Per ogni documento recuperato, il sistema mostra i dati principali nella lista (#link(<uc27>)[UC27]).
+- *Scenari alternativi:*
+  - Al passo 1, se non ci sono documenti visibili all'utente nel #g[Fascicolo Digitale], il sistema mostra la vista dell'elenco vuota con un messaggio informativo, senza proseguire al passo 2.
+  - Al passo 2, l'utente può cercare dei documenti tramite parola chiave (#link(<uc28>)[UC28]).
+  - Al passo 2, l'utente può filtrare l'elenco dei documenti per categoria (#link(<uc29>)[UC29]).
+  - Al passo 2, l'utente può filtrare l'elenco dei documenti per intervallo di date (#link(<uc30>)[UC30]).
+  - Al passo 2, l'utente può filtrare l'elenco per vedere solo i documenti segnati come preferiti (#link(<uc31>)[UC31]).
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero dei documenti dal #g[Fascicolo Digitale], il sistema mostra un messaggio di errore senza caricare l'elenco.
+- *Inclusioni:*
+  - #link(<uc27>)[UC27 - Visualizzazione dei dati principali di un documento in elenco]
+- *Estensioni:*
+  - #link(<uc28>)[UC28 - Ricerca di documenti per parola chiave]
+  - #link(<uc29>)[UC29 - Filtraggio dei documenti per categoria]
+  - #link(<uc30>)[UC30 - Filtraggio dei documenti per data]
+  - #link(<uc31>)[UC31 - Filtraggio dei soli documenti preferiti]
+- *Generalizzazioni:* -
+
+=== UC27 - Visualizzazione dei dati principali di un documento in elenco <uc27>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc26>)[UC26] è in esecuzione ed è presente almeno un documento visibile all'utente nel #g[Fascicolo Digitale] del paziente.
+- *Postcondizioni:*
+  - L'utente visualizza la riga riepilogativa del documento nell'elenco, senza aprirne il file.
+- *Trigger:* #link(<uc26>)[UC26] giunge al passo 2 e richiede di mostrare ciascun documento nell'elenco.
+- *Scenario principale:*
+  + Il sistema mostra le informazioni principali che identificano il documento nella lista.
+  + Il sistema indica se il documento è segnato tra i preferiti dell'utente.
+- *Scenari alternativi:* -
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC28 - Ricerca di documenti per parola chiave <uc28>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+- *Postcondizioni:*
+  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente che corrispondono alla parola chiave cercata.
+- *Trigger:* L'utente autenticato avvia una ricerca per parola chiave nell'elenco dei documenti del #g[Fascicolo Digitale].
+- *Scenario principale:*
+  + L'utente autenticato inserisce il testo da cercare nella barra di ricerca e conferma.
+  + Il sistema individua tra i documenti visibili all'utente quelli che corrispondono alla parola chiave inserita e aggiorna l'elenco.
+- *Scenari alternativi:*
+  - Al passo 2, se nessun documento visibile all'utente corrisponde alla parola chiave cercata, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC29 - Filtraggio dei documenti per categoria <uc29>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+- *Postcondizioni:*
+  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente che appartengono alla categoria scelta.
+- *Trigger:* L'utente autenticato applica un filtro per categoria sull'elenco dei documenti.
+- *Scenario principale:*
+  + L'utente autenticato sceglie una delle categorie disponibili nel filtro.
+  + Il sistema filtra i documenti visibili all'utente in base alla categoria scelta e aggiorna l'elenco.
+- *Scenari alternativi:*
+  - Al passo 2, se nessun documento visibile all'utente appartiene alla categoria scelta, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC30 - Filtraggio dei documenti per data <uc30>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+- *Postcondizioni:*
+  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente compresi nell'intervallo di date scelto.
+- *Trigger:* L'utente autenticato applica un filtro per intervallo di date sull'elenco dei documenti.
+- *Scenario principale:*
+  + L'utente autenticato seleziona la data di inizio e la data di fine dell'intervallo e conferma il filtro.
+  + Il sistema controlla che l'intervallo di date sia valido, filtra i documenti visibili all'utente e aggiorna l'elenco.
+- *Scenari alternativi:*
+  - Al passo 2, se nessun documento visibile all'utente rientra nell'intervallo di date scelto, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
+- *Scenari di errore:*
+  - Al passo 2, se la data di inizio è successiva alla data di fine, il sistema segnala l'errore senza applicare il filtro e si torna al passo 1.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC31 - Filtraggio dei soli documenti preferiti <uc31>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+- *Postcondizioni:*
+  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente segnati come preferiti.
+- *Trigger:* L'utente autenticato attiva il filtro rapido dei documenti preferiti.
+- *Scenario principale:*
+  + Il sistema seleziona tra i documenti visibili all'utente quelli segnati come preferiti.
+  + Il sistema aggiorna l'elenco mostrando solo i documenti preferiti.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente non ha alcun documento visibile segnato come preferito, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC32 - Caricamento di un documento nel Fascicolo Digitale <uc32>
+#figure(
+  image("/assets/use_cases/UC32-UC37.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UC32, UC33, UC34, UC35, UC36 e UC37],
+) <fig_uc9>
+
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione, fa parte della rete di cura del paziente selezionato e ha i permessi per caricare documenti nel #g[Fascicolo Digitale].
+- *Postcondizioni:*
+  - Il nuovo documento e le informazioni inserite sono salvati nel #g[Fascicolo Digitale] del paziente e sono inizialmente visibili solo all'utente che lo ha caricato e al #g[Caregiver] del paziente (#g[Privacy by Default]).
+- *Trigger:* L'utente autenticato seleziona l'opzione per caricare un nuovo documento nel #g[Fascicolo Digitale] del paziente.
+- *Scenario principale:*
+  + Il sistema mostra il modulo di caricamento del documento.
+  + L'utente autenticato allega il file, inserisce le informazioni richieste sul documento ed eventuali note aggiuntive e conferma il caricamento.
+  + Il sistema verifica che il file rispetti i formati e la dimensione massima ammessi e che i campi obbligatori siano compilati.
+  + Il sistema salva il documento e le informazioni associate nel #g[Fascicolo Digitale] del paziente, rendendolo inizialmente visibile solo all'utente che lo ha caricato e al #g[Caregiver] del paziente.
+  + Il sistema informa l'utente che il documento è stato caricato e mostra l'elenco aggiornato dei documenti.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se manca il file, il formato non è supportato, il file supera la dimensione massima consentita oppure mancano dei campi obbligatori, il sistema non carica il documento, segnala l'errore e si torna al passo 2.
+  - Al passo 4, se si verifica un errore durante il salvataggio del file, il sistema informa l'utente che il caricamento non è andato a buon fine e gli permette di riprovare.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC33 - Apertura e consultazione di un documento <uc33>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e visualizza a schermo il riferimento a un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
+- *Postcondizioni:*
+  - Il sistema apre il documento selezionato mostrandone il contenuto e tutte le informazioni associate.
+- *Trigger:* L'utente autenticato seleziona il documento per aprirlo.
+- *Scenario principale:*
+  + Il sistema recupera dal #g[Fascicolo Digitale] il file del documento e tutte le informazioni associate.
+  + Il sistema apre e mostra a schermo il contenuto del documento insieme ai relativi dettagli.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1 o al passo 2, se si verifica un errore nel recupero o nell'apertura del file, il sistema mostra un messaggio di errore e riporta l'utente alla schermata precedente.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC34 - Scaricamento di un documento <uc34>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
+- *Postcondizioni:*
+  - Il sistema ha reso disponibile il file del documento selezionato e ne ha avviato lo scaricamento sul dispositivo dell'utente.
+- *Trigger:* L'utente autenticato seleziona l'opzione per scaricare il documento.
+- *Scenario principale:*
+  + Il sistema recupera il file dal #g[Fascicolo Digitale], lo rende disponibile e ne avvia lo scaricamento sul dispositivo dell'utente.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero del file o nell'avvio dello scaricamento, il sistema segnala l'errore all'utente permettendogli di riprovare.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC35 - Aggiunta di un documento ai preferiti <uc35>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
+  - Il documento non è già segnato come preferito dall'utente.
+- *Postcondizioni:*
+  - Il documento è segnato tra i preferiti dell'utente ed è ritrovabile tramite il filtro rapido dei documenti preferiti (#link(<uc31>)[UC31]).
+- *Trigger:* L'utente autenticato seleziona l'opzione per aggiungere il documento ai preferiti.
+- *Scenario principale:*
+  + Il sistema aggiunge il documento all'elenco dei preferiti dell'utente per quel paziente.
+  + Il sistema aggiorna l'icona del documento per indicare che è tra i preferiti.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel salvataggio della preferenza, il sistema mostra un messaggio di errore e lascia invariato lo stato del documento.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC36 - Rimozione di un documento dai preferiti <uc36>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
+  - Il documento è segnato come preferito dall'utente.
+- *Postcondizioni:*
+  - Il documento non è più tra i preferiti dell'utente, ma resta salvato nel #g[Fascicolo Digitale].
+- *Trigger:* L'utente autenticato seleziona l'opzione per rimuovere il documento dai preferiti.
+- *Scenario principale:*
+  + Il sistema rimuove il documento dall'elenco dei preferiti dell'utente per quel paziente.
+  + Il sistema aggiorna l'icona del documento per indicare che non è più tra i preferiti.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore durante l'aggiornamento, il sistema mostra un messaggio di errore e mantiene il documento tra i preferiti.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC37 - Gestione della condivisione e visibilità di un documento <uc37>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e ha selezionato un documento presente nel #g[Fascicolo Digitale] del paziente.
+  - L'utente ha i permessi per modificare la visibilità del documento (come #g[Caregiver] del paziente oppure come utente che lo ha caricato, nei limiti previsti dal proprio ruolo).
+- *Postcondizioni:*
+  - I permessi di visibilità del documento sono aggiornati nel sistema, attivando o revocando subito l'accesso per i membri della rete di cura selezionati.
+- *Trigger:* L'utente autenticato seleziona l'opzione di condivisione e gestione della visibilità del documento.
+- *Scenario principale:*
+  + Il sistema mostra l'elenco dei membri della rete di cura del paziente per i quali l'utente può gestire la condivisione, indicando per ciascuno il ruolo e se ha accesso al documento.
+  + L'utente autenticato abilita o rimuove la visibilità del documento per i membri desiderati.
+  + L'utente conferma le modifiche.
+  + Il sistema salva i nuovi permessi di visibilità sul documento, rendendoli subito attivi, e informa l'utente che la modifica è stata salvata.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se nella rete di cura del paziente non ci sono altri membri per i quali modificare la visibilità del documento, il sistema mostra un messaggio informativo e interrompe l'operazione senza apportare modifiche.
+  - Al passo 4, se si verifica un errore durante il salvataggio dei permessi, il sistema mostra un messaggio di errore e mantiene le impostazioni di visibilità precedenti.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC38 - Caricamento di una nuova versione di un documento <uc38>
+#figure(
+  image("/assets/use_cases/UC38-UC40.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UC38, UC39 e UC40],
+) <fig_uc10>
+
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e ha i permessi per aggiornare il documento selezionato nel #g[Fascicolo Digitale].
+- *Postcondizioni:*
+  - Il nuovo file è salvato come versione attuale del documento, mentre le versioni precedenti restano conservate nello storico.
+- *Trigger:* L'utente autenticato seleziona l'opzione per caricare una nuova versione di un documento esistente.
+- *Scenario principale:*
+  + Il sistema mostra il modulo per caricare una nuova versione del documento selezionato.
+  + L'utente autenticato allega il nuovo file, aggiunge eventuali note sull'aggiornamento e conferma il caricamento.
+  + Il sistema verifica che il file rispetti i formati e la dimensione massima consentiti.
+  + Il sistema sposta la versione precedente nello storico, salva il nuovo file come versione attuale insieme ai dati del caricamento e informa l'utente che il documento è stato aggiornato.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se manca il file, il formato non è supportato o il file supera la dimensione massima consentita, il sistema non aggiorna il documento, segnala l'errore e si torna al passo 2.
+  - Al passo 4, se si verifica un errore durante il salvataggio della nuova versione, il sistema mostra un messaggio di errore e mantiene invariata la versione attuale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC39 - Consultazione dello storico delle versioni di un documento <uc39>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
+- *Postcondizioni:*
+  - Il sistema mostra all'utente l'elenco ordinato per data di tutte le versioni salvate per il documento selezionato.
+- *Trigger:* L'utente autenticato seleziona l'opzione per vedere lo storico delle versioni del documento.
+- *Scenario principale:*
+  + Il sistema recupera l'elenco delle versioni salvate per il documento selezionato, ordinandole per data di caricamento.
+  + Per ciascuna versione presente nello storico, il sistema ne mostra le informazioni principali (#link(<uc40>)[UC40]).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero dello storico delle versioni, il sistema mostra un messaggio di errore senza caricare l'elenco.
+- *Inclusioni:*
+  - #link(<uc40>)[UC40 - Visualizzazione della singola versione nello storico]
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC40 - Visualizzazione della singola versione nello storico <uc40>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc39>)[UC39] è in esecuzione ed è presente almeno una versione salvata per il documento selezionato.
+- *Postcondizioni:*
+  - L'utente visualizza le informazioni della singola versione all'interno dello storico.
+- *Trigger:* #link(<uc39>)[UC39] giunge al passo 2 e richiede di mostrare ciascuna versione presente nello storico.
+- *Scenario principale:*
+  + Il sistema mostra il numero della versione e le informazioni relative al suo caricamento.
+- *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
