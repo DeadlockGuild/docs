@@ -10,7 +10,7 @@
   uso: "Esterno",
   redattore: ("Godwin Agbleze", "Nikola Miljanovic"),
   verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
-  destinatari: ("Gruppo DeadlockGuild","Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
+  destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
     ([0.3.0], [2026-12-18], [Nikola Miljanovic], [Mattia Pasquato], [
       - Modifiche alla struttura e allo stile
@@ -79,14 +79,10 @@ Lo scopo dell'analisi dei rischi è individuare, valutare e assegnare una priori
 
 Ogni rischio riportato successivamente è caratterizzato da:
 
-- *ID rischio*: identificativo univoco del rischio.
-
-- *Descrizione*: breve descrizione delle cause e degli effetti del rischio.
-
-- *Probabilità*: stima della probabilità che il rischio si verifichi.
-
-- *Impatto negativo*: quantifica l'intensità del danno che il rischio può arrecare allo sviluppo del prodotto.
-
+- *ID rischio*: identificativo univoco del rischio;
+- *Descrizione*: breve descrizione delle cause e degli effetti del rischio;
+- *Probabilità*: stima della probabilità che il rischio si verifichi;
+- *Impatto negativo*: quantifica l'intensità del danno che il rischio può arrecare allo sviluppo del prodotto;
 - *Piano di mitigazione*: descrive le azioni che il gruppo intende adottare per prevenire il rischio o contenerne gli effetti dannosi.
 
 Ogni ID rischio adotta la seguente convenzione strutturale:
@@ -107,8 +103,8 @@ e *[Y]* indica un numero progressivo distinto per tipologia di rischio.
 
 Per facilitare la classificazione e il monitoraggio, i rischi sono suddivisi in tre categorie principali, ciascuna identificata dalla propria iniziale (*X*) nel codice `R[X]-[Y]`:
 
-- *Organizzativo (`O`)*: riguarda le difficoltà legate al coordinamento del team, al rispetto delle scadenze e alla stima dei tempi, includendo eventuali sovrapposizioni con esami o altri impegni universitari.
-- *Tecnologico (`T`)*: comprende gli imprevisti legati alla curva di apprendimento di nuovi linguaggi o framework, alla configurazione degli ambienti di sviluppo, all'integrazione dei componenti e a possibili bug in librerie esterne.
+- *Organizzativo (`O`)*: riguarda le difficoltà legate al coordinamento del team, al rispetto delle scadenze e alla stima dei tempi, includendo eventuali sovrapposizioni con esami o altri impegni universitari;
+- *Tecnologico (`T`)*: comprende gli imprevisti legati alla curva di apprendimento di nuovi linguaggi o framework, alla configurazione degli ambienti di sviluppo, all'integrazione dei componenti e a possibili bug in librerie esterne;
 - *Economico (`E`)*: concerne lo sforamento del monte ore o del budget preventivato.
 
 #pagebreak()
@@ -117,12 +113,9 @@ Per facilitare la classificazione e il monitoraggio, i rischi sono suddivisi in 
 
 L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fasi applicate in modo continuo durante tutto il ciclo di vita del progetto:
 
-- *Identificazione*: vengono identificati i rischi analizzando gli strumenti, le tecnologie adottate, il dominio del progetto e le dinamiche interne del gruppo. Lo scopo di questa fase è generare una lista di potenziali rischi.
-
-- *Analisi*: ogni rischio viene valutato in modo approfondito per determinarne la probabilità di occorrenza e l'impatto negativo sul progetto.
-
-- *Trattamento dei rischi*: in questa fase vengono messe in atto misure preventive e correttive rispetto ai rischi individuati per limitarne i danni.
-
+- *Identificazione*: vengono identificati i rischi analizzando gli strumenti, le tecnologie adottate, il dominio del progetto e le dinamiche interne del gruppo. Lo scopo di questa fase è generare una lista di potenziali rischi;
+- *Analisi*: ogni rischio viene valutato in modo approfondito per determinarne la probabilità di occorrenza e l'impatto negativo sul progetto;
+- *Trattamento dei rischi*: in questa fase vengono messe in atto misure preventive e correttive rispetto ai rischi individuati per limitarne i danni;
 - *Monitoraggio e controllo*: vengono eseguite verifiche periodiche sull'#g[efficacia] delle soluzioni adottate e sulla possibile insorgenza di nuovi rischi. Questa fase garantisce che la gestione si adatti all'evoluzione del progetto.
 
 == Rischi organizzativi
@@ -251,7 +244,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Basso - Medio
   ],
   mitigazione: [
-    L'utilizzo di #g[AWS] e Docker consente di standardizzare l'ambiente di esecuzione, eliminando le discrepanze legate alle singole macchine.
+    Il gruppo concorda nella necessità di standardizzare l'ambiente di esecuzione, attraverso apposite tecnologie, eliminando le discrepanze legate alle singole macchine.
   ],
 )<RT-2>
 
@@ -287,7 +280,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Medio
   ],
   mitigazione: [
-    Il gruppo adotta una strategia di branching definita e documentata nelle Norme di Progetto, imponendo l'uso di Pull Request con revisione obbligatoria prima del merge sul ramo `main`.
+    Il gruppo adotta una strategia di branching definita e documentata nelle _Norme di Progetto_, imponendo l'uso di Pull Request con revisione obbligatoria prima del merge sul ramo `main`.
   ],
 )<RT-4>
 
@@ -305,7 +298,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Alto
   ],
   mitigazione: [
-    Ogni membro effettua commit e push frequenti sul #g[repository] remoto, evitando di mantenere modifiche rilevanti solo in locale.
+    Ogni membro effettua commit e push frequenti sulla #g[repository] remota, evitando di mantenere modifiche rilevanti solo in locale.
   ],
 )<RT-5>
 
@@ -337,7 +330,7 @@ Per la realizzazione del progetto, ciascuno dei membri del gruppo si impegna a d
 
 Il #g[preventivo] economico ammonta a *11.220,00 €* ed è stato calcolato distribuendo le ore in modo equo tra i componenti, tenendo conto del costo orario associato a ciascun ruolo. La quota maggiore di lavoro è concentrata sulle attività tecniche di programmazione (24,2%), #g[verifica] (20,9%) e progettazione (19,8%), seguite dall'analisi (16,5%) e dai ruoli gestionali di responsabile (9,9%) e amministratore (8,8%).
 
-Per una visione più dettagliata si fornisce di seguito un estratto in forma tabellare dei contenuti del documento Preventivo Costi e Dichiarazione Impegni.
+Per una visione più dettagliata si fornisce di seguito un estratto in forma tabellare dei contenuti del documento _Preventivo Costi e Dichiarazione Impegni_.
 
 #figure(
   kind: table,
@@ -377,7 +370,7 @@ Per una visione più dettagliata si fornisce di seguito un estratto in forma tab
 
 = Modello di sviluppo
 
-Per lo svolgimento del progetto, il gruppo adotta un modello di sviluppo *Agile* ispirato al framework *Scrum*, basato su iterazioni incrementali (#g[sprint]) della durata standard di *due settimane*. Tale durata è comunque flessibile e può essere estesa qualora la natura di specifiche task lo richieda o per rispondere a particolari esigenze organizzative del team.
+Per lo svolgimento del progetto, il gruppo adotta un modello di sviluppo *Agile* ispirato al framework *Scrum*, basato su iterazioni incrementali (#g[sprint]) della durata fissa di *due settimane*. 
 
 La scelta di questo approccio deriva dai principali vantaggi offerti dai metodi Agile:
 - la flessibilità nella gestione dei #g[requisiti];
@@ -398,20 +391,59 @@ Ogni #g[sprint] è documentato secondo una struttura standard che comprende:
 - *Inizio*: data di avvio dello #g[sprint];
 - *Fine*: data di conclusione dello #g[sprint];
 - *Rischi attesi*: individuazione dei rischi ritenuti più probabili nel periodo considerato;
-- *Attività dello sprint*: elenco delle task previste;
+- *Attività dello #g[sprint]*: elenco delle task previste;
 - *Preventivo*: stima delle ore assegnate a ciascun ruolo;
 - *Consuntivo*: rendicontazione delle ore effettivamente svolte;
 - *Costi sostenuti*: riepilogo dei costi sostenuti per ruolo;
 - *Retrospettiva*: analisi dell'andamento dello #g[sprint], delle criticità riscontrate e delle eventuali azioni migliorative.
 
+Per migliorare la leggibilità delle tabelle di #g[preventivo] e #g[consuntivo] riportate per ciascuno #g[sprint], i ruoli di progetto sono indicati in forma abbreviata secondo la legenda seguente:
+
+#figure(
+  kind: table,
+  caption: [Legenda delle abbreviazioni dei ruoli],
+  block(
+    breakable: false,
+    radius: 5pt,
+    clip: true,
+    stroke: 0.7pt + luma(220),
+    width: 100%,
+  )[
+    #table(
+      columns: (18%, 32%, 18%, 32%),
+      inset: (x: 10pt, y: 7pt),
+      align: (left, left, left, left),
+      fill: (x, y) => if y == 0 { rgb("#c85815") } else if calc.even(x) { luma(247) } else { white },
+      stroke: (x, y) => (
+        bottom: if y < 3 { 0.5pt + luma(220) } else { none },
+        right: if x == 1 and y > 0 { 0.7pt + luma(220) } else { none },
+      ),
+      table.header(
+        text(fill: white, weight: "bold")[Sigla],
+        text(fill: white, weight: "bold")[Ruolo],
+        text(fill: white, weight: "bold")[Sigla],
+        text(fill: white, weight: "bold")[Ruolo],
+      ),
+      text(fill: rgb("#c85815"), weight: "bold")[Resp.],  [Responsabile],
+      text(fill: rgb("#c85815"), weight: "bold")[Amm.],   [Amministratore],
+      text(fill: rgb("#c85815"), weight: "bold")[Ana.],   [Analista],
+      text(fill: rgb("#c85815"), weight: "bold")[Proge.], [Progettista],
+      text(fill: rgb("#c85815"), weight: "bold")[Progr.], [Programmatore],
+      text(fill: rgb("#c85815"), weight: "bold")[Ver.],   [Verificatore],
+    )
+  ],
+)
+
 == Milestone
 
 Oltre alle due #g[milestone] principali richieste dal progetto — #g[*RTB*] (Requirements and Technology Baseline) e #g[*PB*] (Product Baseline) — il gruppo si impone il raggiungimento di ulteriori traguardi intermedi per scandire in modo più preciso l'avanzamento delle attività.
 
-Si riporta un estratto degli impegni temporali del gruppo, consultabili in maniera più dettagliata attraverso la #link("[https://deadlockguild.github.io/docs/Tools/DashboardProgetto/](https://deadlockguild.github.io/docs/Tools/DashboardProgetto/)")[#g[dashboard] di progetto]
+Si riporta un estratto degli impegni temporali del gruppo, consultabili in maniera più dettagliata attraverso la #g[#link("https://deadlockguild.github.io/docs/Tools/DashboardProgetto/")[dashboard]] di progetto.
 
-
+#scale(95%, reflow: true)[
 #figure(
+  kind: "grafico",
+  supplement: [Grafico],
   caption: [Linea temporale delle milestone di progetto],
   align(left)[
     #timeline((
@@ -445,6 +477,7 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
     ))
   ],
 )
+]
 
 #pagebreak()
 
@@ -467,12 +500,12 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
 
 ==== Attività dello sprint
 
-- predisposizione della struttura del Glossario;
+- predisposizione della struttura del _Glossario_;
 - definizione delle prime #g[milestone] di progresso;
 - aggiornamento della struttura dei verbali;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-11-05 e del 2026-11-12;
-- inizio della stesura dell'Analisi dei Requisiti;
-- inizio della stesura delle Norme di Progetto;
+- inizio della stesura dell'_Analisi dei #g[Requisiti]_;
+- inizio della stesura delle _Norme di Progetto_;
 - ristrutturazione della #g[dashboard] per il tracciamento delle issue;
 - revisione dello stile grafico del Diario di Bordo;
 - creazione di una #g[dashboard] sul sito web del gruppo per il monitoraggio del #g[preventivo], del #g[consuntivo] e delle #g[milestone].
@@ -585,10 +618,10 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
 ==== Attività dello sprint
 
 - aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[Sprint] 1;
-- inizio della stesura del Piano di Progetto;
+- inizio della stesura del _Piano di Progetto_;
 - partecipazione alla riunione esterna con Sanfilippo Fighters del 2026-12-01;
-- continuazione della stesura delle Norme di Progetto;
-- aggiornamento dell'Analisi dei Requisiti;
+- continuazione della stesura delle _Norme di Progetto_;
+- aggiornamento dell'_Analisi dei #g[Requisiti]_;
 - creazione di un documento interno per l'approfondimento delle tecnologie #g[AWS] citate nel #g[capitolato];
 - stesura e approvazione del verbale della riunione esterna con Miriade Srl del 2026-11-17;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-11-18 e del 2026-11-26.
@@ -676,7 +709,7 @@ Il secondo #g[_sprint_] si è concluso con un bilancio positivo, mostrando un ch
 
 Un punto molto positivo è stato il rapporto con l'azienda proponente: il dialogo è risultato efficace e la costante disponibilità, unita alla rapidità nelle risposte, ha permesso al gruppo di sciogliere subito i dubbi emersi.
 
-Anche sul fronte documentale i progressi sono stati più che soddisfacenti, consentendo di portare avanti il lavoro già impostato e di avviare la stesura del Piano di Progetto. Infine, il primo studio preliminare su #g[AWS], facilitato dalla documentazione interna preparata dagli Analisti, si è dimostrato molto utile per avvicinare tutto il gruppo alle tecnologie che verranno utilizzate nello sviluppo.
+Anche sul fronte documentale i progressi sono stati più che soddisfacenti, consentendo di portare avanti il lavoro già impostato e di avviare la stesura del _Piano di Progetto_. Infine, il primo studio preliminare su #g[AWS], facilitato dalla documentazione interna preparata dagli Analisti, si è dimostrato molto utile per avvicinare tutto il gruppo alle tecnologie che verranno utilizzate nello sviluppo.
 
 #pagebreak()
 
@@ -697,13 +730,17 @@ Anche sul fronte documentale i progressi sono stati più che soddisfacenti, cons
 ==== Attività dello sprint
 
 - aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[Sprint] 2;
-- partecipazione alla prima #g[sessione] di formazione #g[AWS] con Miriade Srl;
-- pianificazione e partecipazione alla seconda #g[sessione] di formazione #g[AWS] con Miriade Srl;
+- partecipazione alla prima sessione di formazione #g[AWS] con Miriade Srl;
+- pianificazione e partecipazione alla seconda sessione di formazione #g[AWS] con Miriade Srl;
 - partecipazione all'incontro di #g[Design Sprint] assieme a Miriade Srl e Sanfilippo Fighters;
+- continuazione della stesura delle _Norme di Progetto_;
+- aggiornamento del tool per la stesura dei verbali in modo da correggere la sintassi typst generata;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-12-03 e del 2026-12-10;
-- integrazione dell'Analisi dei Requisiti con nuovi #g[casi d'uso];
-- aggiornamento del Piano di Progetto con i dettagli dello #g[Sprint] 2 e i dati a #g[preventivo] dello #g[Sprint] 3;
-- integrazione del Glossario con nuove definizioni.
+- pubblicazione del verbale approvato riferito alla riunione esterna con Miriade Srl del 2026-11-17;
+- integrazione dell'_Analisi dei #g[Requisiti]_ con nuovi #g[casi d'uso];
+- aggiornamento del _Piano di Progetto_ con i dettagli dello #g[Sprint] 2 e i dati a #g[preventivo] dello #g[Sprint] 3;
+- aggiornamento della convenzione di marcatura dei termini nel _Glossario_ e adattamento degli altri documenti di progetto;
+- integrazione del _Glossario_ con nuove definizioni.
 
 ==== Preventivo
 
