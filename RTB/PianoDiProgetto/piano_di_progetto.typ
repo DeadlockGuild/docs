@@ -5,13 +5,17 @@
 
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
-  data: "2026-12-03",
-  versione: "0.3.0",
+  data: "2026-12-19",
+  versione: "0.3.1",
   uso: "Esterno",
   redattore: ("Godwin Agbleze", "Nikola Miljanovic"),
   verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
+    ([0.3.1], [2026-12-19], [Nikola Miljanovic], [Mattia Pasquato], [
+      - Modifiche minori di forma e struttura
+      - Integrazioni Sprint 3
+    ]),
     ([0.3.0], [2026-12-18], [Nikola Miljanovic], [Mattia Pasquato], [
       - Modifiche alla struttura e allo stile
       - Inserite schede rischi "RO-1", "RO-2", "RO-3", "RO-4", "RO-5", "RT-1", "RT-2", "RT-3", "RT-4", "RT-5", "RE-1"
@@ -125,7 +129,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
 #scheda-rischio(
   id: "RO-1",
   descrizione: [
-    L'indisponibilità temporanea di uno o più membri del gruppo dovuta a impegni personali, lavorativi o accademici concomitanti può causare assenze alle riunioni interne, la necessità di riprogrammare i meeting o l'impossibilità di fissare la riunione di chiusura dello #g[sprint] nei tempi previsti.
+    L'indisponibilità temporanea di uno o più membri del gruppo dovuta a impegni personali, lavorativi o accademici concomitanti può causare assenze alle riunioni interne, la necessità di riprogrammare i meeting o l'impossibilità di fissare la riunione di chiusura dello #g[_sprint_] nei tempi previsti.
   ],
   probabilita: [
     Bassa
@@ -179,7 +183,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
 #scheda-rischio(
   id: "RO-4",
   descrizione: [
-    Una stima eccessiva del tempo necessario allo svolgimento delle singole attività può portare al completamento anticipato delle task rispetto a quanto pianificato, lasciando temporaneamente risorse inutilizzate all'interno dello #g[sprint].
+    Una stima eccessiva del tempo necessario allo svolgimento delle singole attività può portare al completamento anticipato delle _task_ rispetto a quanto pianificato, lasciando temporaneamente risorse inutilizzate all'interno dello #g[_sprint_].
   ],
   probabilita: [
     Bassa
@@ -188,7 +192,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Basso
   ],
   mitigazione: [
-    I membri che completano le proprie attività in anticipo rispetto alla scadenza pianificata prendono in carico nuove task dal #g[backlog], ottimizzando l'impiego del tempo residuo nello #g[sprint].
+    I membri che completano le proprie attività in anticipo rispetto alla scadenza pianificata prendono in carico nuove _task_ dal #g[backlog], ottimizzando l'impiego del tempo residuo nello #g[_sprint_].
   ],
 )<RO-4>
 
@@ -197,7 +201,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
 #scheda-rischio(
   id: "RO-5",
   descrizione: [
-    La sottostima del tempo necessario allo svolgimento di un'attività può causare ritardi nel completamento della task e compromettere il rispetto delle scadenze dello #g[sprint].
+    La sottostima del tempo necessario allo svolgimento di un'attività può causare ritardi nel completamento della _task_ e compromettere il rispetto delle scadenze dello #g[_sprint_].
   ],
   probabilita: [
     Media
@@ -206,7 +210,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Medio
   ],
   mitigazione: [
-    Il gruppo cerca di migliorare progressivamente le stime temporali basandosi sull'esperienza delle attività precedenti. Qualora un'attività risulti comunque sottostimata, possono essere allocate ulteriori risorse se il completamento entro lo #g[sprint] corrente è vincolante; in caso contrario, l'attività viene presa in carico dal membro con il medesimo ruolo nello #g[sprint] successivo.
+    Il gruppo cerca di migliorare progressivamente le stime temporali basandosi sull'esperienza delle attività precedenti. Qualora un'attività risulti comunque sottostimata, possono essere allocate ulteriori risorse se il completamento entro lo #g[_sprint_] corrente è vincolante; in caso contrario, l'attività viene presa in carico dal membro con il medesimo ruolo nello #g[_sprint_] successivo.
   ]
 )<RO-5>
 
@@ -244,7 +248,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Basso - Medio
   ],
   mitigazione: [
-    Il gruppo concorda nella necessità di standardizzare l'ambiente di esecuzione, attraverso apposite tecnologie, eliminando le discrepanze legate alle singole macchine.
+    Il gruppo concorda sulla necessità di standardizzare l'ambiente di esecuzione attraverso apposite tecnologie, eliminando le discrepanze legate alle singole macchine.
   ],
 )<RT-2>
 
@@ -318,7 +322,7 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Alto
   ],
   mitigazione: [
-    Il gruppo monitora regolarmente il #g[consuntivo] orario al termine di ogni #g[sprint], confrontandolo con il #g[preventivo] iniziale. In caso di scostamenti significativi, le attività vengono ripianificate dando priorità ai #g[requisiti] obbligatori e ottimizzando il carico di lavoro residuo.
+    Il gruppo monitora regolarmente il #g[consuntivo] orario al termine di ogni #g[_sprint_], confrontandolo con il #g[preventivo] iniziale. In caso di scostamenti significativi, le attività vengono ripianificate dando priorità ai #g[requisiti] obbligatori e ottimizzando il carico di lavoro residuo.
   ],
 )<RE-1>
 
@@ -370,7 +374,7 @@ Per una visione più dettagliata si fornisce di seguito un estratto in forma tab
 
 = Modello di sviluppo
 
-Per lo svolgimento del progetto, il gruppo adotta un modello di sviluppo *Agile* ispirato al framework *Scrum*, basato su iterazioni incrementali (#g[sprint]) della durata fissa di *due settimane*. 
+Per lo svolgimento del progetto, il gruppo adotta un modello di sviluppo *Agile* ispirato al framework *Scrum*, basato su iterazioni incrementali (#g[_sprint_]) della durata standard di *due settimane*. 
 
 La scelta di questo approccio deriva dai principali vantaggi offerti dai metodi Agile:
 - la flessibilità nella gestione dei #g[requisiti];
@@ -384,20 +388,21 @@ Questa struttura iterativa permette inoltre di venire incontro alle esigenze di 
 
 = Pianificazione
 
-A metà di ogni #g[sprint] è previsto un incontro interno di allineamento per verificare lo stato di avanzamento dei lavori. Al termine delle due settimane si svolge invece una retrospettiva con l'obiettivo di chiarire eventuali dubbi o difficoltà, raccogliere criticità e aspetti positivi emersi e definire le attività per lo #g[sprint] successivo, ferma restando la possibilità di aggiungere ulteriori task in corso d'opera.
+A metà di ogni #g[_sprint_] è previsto un incontro interno di allineamento per verificare lo stato di avanzamento dei lavori. Al termine delle due settimane si svolge invece una retrospettiva con l'obiettivo di chiarire eventuali dubbi o difficoltà, raccogliere criticità e aspetti positivi emersi e definire le attività per lo #g[_sprint_] successivo, ferma restando la possibilità di aggiungere ulteriori _task_ in corso d'opera.
 
-Ogni #g[sprint] è documentato secondo una struttura standard che comprende:
+Ogni #g[_sprint_] è documentato secondo una struttura standard che comprende:
 
-- *Inizio*: data di avvio dello #g[sprint];
-- *Fine*: data di conclusione dello #g[sprint];
+- *Inizio*: data di avvio dello #g[_sprint_];
+- *Fine*: data di conclusione dello #g[_sprint_];
 - *Rischi attesi*: individuazione dei rischi ritenuti più probabili nel periodo considerato;
-- *Attività dello #g[sprint]*: elenco delle task previste;
+- *Attività dello #g[_sprint_]*: elenco delle _task_ previste;
 - *Preventivo*: stima delle ore assegnate a ciascun ruolo;
 - *Consuntivo*: rendicontazione delle ore effettivamente svolte;
 - *Costi sostenuti*: riepilogo dei costi sostenuti per ruolo;
-- *Retrospettiva*: analisi dell'andamento dello #g[sprint], delle criticità riscontrate e delle eventuali azioni migliorative.
+- *Rischi riscontrati*: individuazione dei rischi che si sono effettivamente verificati nel corso dello #g[_sprint_];
+- *Retrospettiva*: analisi dell'andamento dello #g[_sprint_], delle criticità riscontrate e delle eventuali azioni migliorative.
 
-Per migliorare la leggibilità delle tabelle di #g[preventivo] e #g[consuntivo] riportate per ciascuno #g[sprint], i ruoli di progetto sono indicati in forma abbreviata secondo la legenda seguente:
+Per migliorare la leggibilità delle tabelle di #g[preventivo] e #g[consuntivo] riportate per ciascuno #g[_sprint_], i ruoli di progetto sono indicati in forma abbreviata secondo la legenda seguente:
 
 #figure(
   kind: table,
@@ -440,7 +445,7 @@ Oltre alle due #g[milestone] principali richieste dal progetto — #g[*RTB*] (Re
 
 Si riporta un estratto degli impegni temporali del gruppo, consultabili in maniera più dettagliata attraverso la #g[#link("https://deadlockguild.github.io/docs/Tools/DashboardProgetto/")[dashboard]] di progetto.
 
-#scale(95%, reflow: true)[
+#scale(83%, reflow: true)[
 #figure(
   kind: "grafico",
   supplement: [Grafico],
@@ -506,7 +511,7 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-11-05 e del 2026-11-12;
 - inizio della stesura dell'_Analisi dei #g[Requisiti]_;
 - inizio della stesura delle _Norme di Progetto_;
-- ristrutturazione della #g[dashboard] per il tracciamento delle issue;
+- ristrutturazione della #g[dashboard] per il tracciamento delle _issue_;
 - revisione dello stile grafico del Diario di Bordo;
 - creazione di una #g[dashboard] sul sito web del gruppo per il monitoraggio del #g[preventivo], del #g[consuntivo] e delle #g[milestone].
 
@@ -587,12 +592,18 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
   caption: [Costi sostenuti nello Sprint 1]
 )
 
+==== Rischi riscontrati
+
+#lista-rischi(
+  badge-rischio("RO-3"),
+  badge-rischio("RO-5"),
+)
 
 ==== Retrospettiva
 
-Il primo #g[sprint] si è concluso con un bilancio non del tutto positivo, dato il mancato completamento di alcune attività pianificate.
+Il primo #g[_sprint_] si è concluso con un bilancio non del tutto positivo, dato il mancato completamento di alcune attività pianificate.
 
-Il gruppo ha infatti riscontrato alcune difficoltà organizzative e operative. In particolare, è emerso uno sbilanciamento nella distribuzione dei carichi di lavoro: gran parte delle attività iniziali è ricaduta sul ruolo di Amministratore, ricoperto in questo primo periodo da due studenti lavoratori. Per i prossimi #g[sprint], il gruppo ha quindi stabilito di distribuire in modo più equilibrato l'assegnazione dei ruoli, evitando di concentrare il medesimo incarico su membri con impegni lavorativi.
+Il gruppo ha infatti riscontrato alcune difficoltà organizzative e operative. In particolare, è emerso uno sbilanciamento nella distribuzione dei carichi di lavoro: gran parte delle attività iniziali è ricaduta sul ruolo di Amministratore, ricoperto in questo primo periodo da due studenti lavoratori. Per i prossimi #g[_sprint_], il gruppo ha quindi stabilito di distribuire in modo più equilibrato l'assegnazione dei ruoli, evitando di concentrare il medesimo incarico su membri con impegni lavorativi.
 
 A questo si è aggiunta una scarsa tempestività nella comunicazione degli impedimenti incontrati. Il gruppo riconosce la necessità di segnalare prontamente sui canali interni eventuali ritardi o criticità rispetto alle scadenze fissate, così da permettere al Responsabile di riorganizzare le priorità o di ridistribuire i compiti tra i membri con il medesimo ruolo.
 
@@ -617,7 +628,7 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
 
 ==== Attività dello sprint
 
-- aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[Sprint] 1;
+- aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[_Sprint_] 1;
 - inizio della stesura del _Piano di Progetto_;
 - partecipazione alla riunione esterna con Sanfilippo Fighters del 2026-12-01;
 - continuazione della stesura delle _Norme di Progetto_;
@@ -703,9 +714,19 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
   caption: [Costi sostenuti nello Sprint 2]
 )
 
+==== Rischi riscontrati
+
+#lista-rischi(
+  badge-rischio("RO-4"),
+)
+
 ==== Retrospettiva
 
-Il secondo #g[_sprint_] si è concluso con un bilancio positivo, mostrando un chiaro miglioramento nel numero di _task_ completate rispetto allo #g[_sprint_] precedente. Restano comunque alcuni aspetti su cui lavorare per i prossimi cicli, in particolare rendere più costante la comunicazione interna e migliorare l'organizzazione generale delle attività.
+Il secondo #g[_sprint_] si è concluso con un bilancio positivo, mostrando un chiaro miglioramento nel numero di _task_ completate rispetto allo #g[_sprint_] precedente.
+
+La durata di alcune _task_ assegnate ai ruoli di Responsabile, Amministratore e Analista è risultata leggermente sovrastimata, determinando uno scarto complessivo di 3 ore in meno rispetto al #g[preventivo] (25 ore svolte su 28 stimate).
+
+Restano inoltre alcuni aspetti su cui lavorare per i prossimi cicli, in particolare rendere più costante la comunicazione interna e migliorare l'organizzazione generale delle attività.
 
 Un punto molto positivo è stato il rapporto con l'azienda proponente: il dialogo è risultato efficace e la costante disponibilità, unita alla rapidità nelle risposte, ha permesso al gruppo di sciogliere subito i dubbi emersi.
 
@@ -729,17 +750,17 @@ Anche sul fronte documentale i progressi sono stati più che soddisfacenti, cons
 
 ==== Attività dello sprint
 
-- aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[Sprint] 2;
+- aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[_Sprint_] 2;
 - partecipazione alla prima sessione di formazione #g[AWS] con Miriade Srl;
 - pianificazione e partecipazione alla seconda sessione di formazione #g[AWS] con Miriade Srl;
 - partecipazione all'incontro di #g[Design Sprint] assieme a Miriade Srl e Sanfilippo Fighters;
 - continuazione della stesura delle _Norme di Progetto_;
-- aggiornamento del tool per la stesura dei verbali in modo da correggere la sintassi typst generata;
+- aggiornamento del _tool_ per la stesura dei verbali in modo da correggere la sintassi #g[Typst] generata;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-12-03 e del 2026-12-10;
 - pubblicazione del verbale approvato riferito alla riunione esterna con Miriade Srl del 2026-11-17;
 - integrazione dell'_Analisi dei #g[Requisiti]_ con nuovi #g[casi d'uso];
-- aggiornamento del _Piano di Progetto_ con i dettagli dello #g[Sprint] 2 e i dati a #g[preventivo] dello #g[Sprint] 3;
-- aggiornamento della convenzione di marcatura dei termini nel _Glossario_ e adattamento degli altri documenti di progetto;
+- aggiornamento del _Piano di Progetto_ con i dettagli dello #g[_Sprint_] 2 e i dati a #g[preventivo] dello #g[_Sprint_] 3;
+- aggiornamento della convenzione di marcatura dei termini del _Glossario_ e adattamento degli altri documenti di progetto;
 - integrazione del _Glossario_ con nuove definizioni.
 
 ==== Preventivo
@@ -766,5 +787,9 @@ Anche sul fronte documentale i progressi sono stati più che soddisfacenti, cons
 )
 
 ==== Consuntivo
+
+==== Costi sostenuti
+
+==== Rischi riscontrati
 
 ==== Retrospettiva
