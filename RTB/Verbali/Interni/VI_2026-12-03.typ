@@ -3,13 +3,14 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #9",
   data: "2026-12-03",
-  versione: "0.1.1",
+  versione: "0.1.2",
   uso: "Interno",
   redattore: "Giacomo Ravazzolo",
   verificatore: "Mattia Pasquato",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 2, verifica dello stato di avanzamento della documentazione e analisi delle proposte emerse dall'incontro con l'associazione Sanfilippo Fighters, pianificazione per lo Sprint 3.",
   registro_modifiche: (
+    ([0.1.2], [2026-12-19], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.1.1], [2026-12-18], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.1.0], [2026-12-16], [Giacomo Ravazzolo], [Mattia Pasquato], [- Prima stesura]),
   ),
@@ -84,7 +85,7 @@ A seguito dell'incontro con l'associazione Sanfilippo Fighters, il gruppo ha dis
 
 - *Ruolo del Care Navigator*: dalla lettura del capitolato il gruppo aveva compreso che la figura del Care Navigator fosse più diffusa e che il problema principale riguardasse solo la complessità organizzativa. È emerso invece che si tratta di una figura rara, di cui pochissimi caregiver dispongono. Di conseguenza, il carico organizzativo ricade quasi interamente sulle famiglie, rendendo fondamentale che l'applicazione funga da vera e propria guida per orientare i caregiver e metterli facilmente in contatto con i servizi di cui hanno bisogno semplificando la loro quotidianità.
 
-- *Spazio di condivisione delle informazioni sul paziente*: è stata proposta un'area condivisa tra le diverse figure che ruotano attorno al paziente (come insegnanti, terapisti, babysitter) per scambiare informazioni utili alla sua gestione quotidiana, ad esempio brani musicali che lo aiutano a rilassarsi o con i quale comunica, abitudini.
+- *Spazio di condivisione delle informazioni sul paziente*: è stata proposta un'area condivisa tra le diverse figure che ruotano attorno al paziente (come insegnanti, terapisti, babysitter) per scambiare informazioni utili alla sua gestione quotidiana, ad esempio brani musicali che lo aiutano a rilassarsi o con i quali comunica, abitudini.
 
 - *Diario giornaliero condiviso*: è emersa l'idea di un diario consultabile e aggiornabile dai vari attori per registrare le attività svolte dal paziente (come quanto fatto a scuola o i farmaci assunti), così da tenere traccia degli eventi ed evitare di doversi affidare solo alla memoria
 
