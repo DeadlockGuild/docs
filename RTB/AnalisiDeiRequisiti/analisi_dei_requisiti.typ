@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-18] \
-  #text(size: 14pt)[Versione: 0.5.0]
+  #text(size: 14pt)[Data: 2026-12-19] \
+  #text(size: 14pt)[Versione: 0.5.1]
   
   #v(1.5cm)
   #grid(
@@ -67,7 +67,9 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
-    [0.5.0], [2026-12-18], [Carlo Nardin], [Mattia Pasquato], [
+    [0.5.1], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
+    - Correzioni ai casi d'uso da UC26 a UC40],
+    [0.5.0], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
     - Scrittura dei casi d'uso del Fascicolo Digitale da UC26 a UC40 con relativi diagrammi],
     [0.4.1], [2026-12-18], [Carlo Nardin], [Mattia Pasquato], [
     - Aggiornamento della sezione 3.1 con l'introduzione degli scenari di errore
@@ -840,17 +842,17 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e fa parte della rete di cura del paziente selezionato.
 - *Postcondizioni:*
-  - Il sistema mostra all'utente l'elenco dei documenti del paziente presenti nel #g[Fascicolo Digitale] che l'utente ha il permesso di vedere.
+  - Il sistema mostra all'utente la vista dell'elenco del #g[Fascicolo Digitale] del paziente, contenente i soli documenti per i quali l'utente ha permessi di lettura.
 - *Trigger:* L'utente autenticato apre la sezione del #g[Fascicolo Digitale] del paziente.
 - *Scenario principale:*
-  + Il sistema recupera l'elenco dei documenti del paziente per i quali l'utente ha permessi di lettura.
-  + Per ogni documento dell'elenco, il sistema mostra i dati principali nella lista (#link(<uc27>)[UC27]).
+  + Il sistema recupera i documenti del paziente presenti nel #g[Fascicolo Digitale] per i quali l'utente ha permessi di lettura.
+  + Per ogni documento recuperato, il sistema mostra i dati principali nella lista (#link(<uc27>)[UC27]).
 - *Scenari alternativi:*
+  - Al passo 1, se non ci sono documenti visibili all'utente nel #g[Fascicolo Digitale], il sistema mostra la vista dell'elenco vuota con un messaggio informativo, senza proseguire al passo 2.
   - Al passo 2, l'utente può cercare dei documenti tramite parola chiave (#link(<uc28>)[UC28]).
   - Al passo 2, l'utente può filtrare l'elenco dei documenti per categoria (#link(<uc29>)[UC29]).
   - Al passo 2, l'utente può filtrare l'elenco dei documenti per intervallo di date (#link(<uc30>)[UC30]).
   - Al passo 2, l'utente può filtrare l'elenco per vedere solo i documenti segnati come preferiti (#link(<uc31>)[UC31]).
-  - Al passo 2, se non ci sono documenti visibili all'utente nel #g[Fascicolo Digitale], il sistema mostra un messaggio che indica che l'elenco è vuoto.
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero dei documenti dal #g[Fascicolo Digitale], il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:*
@@ -963,13 +965,13 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione, fa parte della rete di cura del paziente selezionato e ha i permessi per caricare documenti nel #g[Fascicolo Digitale].
 - *Postcondizioni:*
-  - Il nuovo documento e le informazioni inserite sono salvati nel #g[Fascicolo Digitale] del paziente.
+  - Il nuovo documento e le informazioni inserite sono salvati nel #g[Fascicolo Digitale] del paziente e sono inizialmente visibili solo all'utente che lo ha caricato e al #g[Caregiver] del paziente (#g[Privacy by Default]).
 - *Trigger:* L'utente autenticato seleziona l'opzione per caricare un nuovo documento nel #g[Fascicolo Digitale] del paziente.
 - *Scenario principale:*
   + Il sistema mostra il modulo di caricamento del documento.
   + L'utente autenticato allega il file, inserisce le informazioni richieste sul documento ed eventuali note aggiuntive e conferma il caricamento.
   + Il sistema verifica che il file rispetti i formati e la dimensione massima ammessi e che i campi obbligatori siano compilati.
-  + Il sistema salva il documento e le informazioni associate nel #g[Fascicolo Digitale] del paziente.
+  + Il sistema salva il documento e le informazioni associate nel #g[Fascicolo Digitale] del paziente, rendendolo inizialmente visibile solo all'utente che lo ha caricato e al #g[Caregiver] del paziente.
   + Il sistema informa l'utente che il documento è stato caricato e mostra l'elenco aggiornato dei documenti.
 - *Scenari alternativi:* -
 - *Scenari di errore:*
@@ -983,16 +985,16 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
+  - L'utente è autenticato nell'applicazione e visualizza a schermo il riferimento a un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
 - *Postcondizioni:*
   - Il sistema apre il documento selezionato mostrandone il contenuto e tutte le informazioni associate.
-- *Trigger:* L'utente autenticato seleziona un documento del #g[Fascicolo Digitale] per aprirlo.
+- *Trigger:* L'utente autenticato seleziona il documento per aprirlo.
 - *Scenario principale:*
   + Il sistema recupera dal #g[Fascicolo Digitale] il file del documento e tutte le informazioni associate.
   + Il sistema apre e mostra a schermo il contenuto del documento insieme ai relativi dettagli.
 - *Scenari alternativi:* -
 - *Scenari di errore:*
-  - Al passo 1, se si verifica un errore nel recupero o nell'apertura del file, il sistema mostra un messaggio di errore e riporta l'utente alla schermata precedente.
+  - Al passo 1 o al passo 2, se si verifica un errore nel recupero o nell'apertura del file, il sistema mostra un messaggio di errore e riporta l'utente alla schermata precedente.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -1003,14 +1005,13 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
 - *Postcondizioni:*
-  - Una copia del file del documento selezionato è stata scaricata sul dispositivo dell'utente.
+  - Il sistema ha reso disponibile il file del documento selezionato e ne ha avviato lo scaricamento sul dispositivo dell'utente.
 - *Trigger:* L'utente autenticato seleziona l'opzione per scaricare il documento.
 - *Scenario principale:*
-  + Il sistema recupera il file dal #g[Fascicolo Digitale] e ne avvia lo scaricamento verso il dispositivo dell'utente.
-  + Il dispositivo dell'utente riceve e salva il file in locale.
+  + Il sistema recupera il file dal #g[Fascicolo Digitale], lo rende disponibile e ne avvia lo scaricamento sul dispositivo dell'utente.
 - *Scenari alternativi:* -
 - *Scenari di errore:*
-  - Al passo 1, se si verifica un errore durante lo scaricamento del file, il sistema segnala l'errore all'utente permettendogli di riprovare.
+  - Al passo 1, se si verifica un errore nel recupero del file o nell'avvio dello scaricamento, il sistema segnala l'errore all'utente permettendogli di riprovare.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -1022,7 +1023,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
   - Il documento non è già segnato come preferito dall'utente.
 - *Postcondizioni:*
-  - Il documento è segnato tra i preferiti dell'utente ed è ritrovabile tramite il filtro rapido dei documenti di uso frequente.
+  - Il documento è segnato tra i preferiti dell'utente ed è ritrovabile tramite il filtro rapido dei documenti preferiti (#link(<uc31>)[UC31]).
 - *Trigger:* L'utente autenticato seleziona l'opzione per aggiungere il documento ai preferiti.
 - *Scenario principale:*
   + Il sistema aggiunge il documento all'elenco dei preferiti dell'utente per quel paziente.
@@ -1110,7 +1111,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Il sistema mostra all'utente l'elenco ordinato per data di tutte le versioni salvate per il documento selezionato.
 - *Trigger:* L'utente autenticato seleziona l'opzione per vedere lo storico delle versioni del documento.
 - *Scenario principale:*
-  + Il sistema recupera l'elenco delle versioni salvate per il documento selezionato.
+  + Il sistema recupera l'elenco delle versioni salvate per il documento selezionato, ordinandole per data di caricamento.
   + Per ciascuna versione presente nello storico, il sistema ne mostra le informazioni principali (#link(<uc40>)[UC40]).
 - *Scenari alternativi:* -
 - *Scenari di errore:*
