@@ -10,6 +10,8 @@
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Allineamento sullo stato dello Sprint 3 e dei documenti in lavorazione, adozione della denominazione «RareCare», impostazione del Piano di Qualifica, riorganizzazione dei template documentali e proroga della chiusura dello sprint.",
   registro_modifiche: (
+    ([1.0.1], [2026-12-21], [Nikola Miljanovic], [Carlo Nardin], [- Correzioni minori]),
+    ([1.0.0], [2026-12-21], [Nikola Miljanovic], [-], [- Approvazione del responsabile]),
     ([0.1.1], [2026-12-19], [Godwin Agbleze], [Mattia Pasquato], [- Correzioni minori]),
     ([0.1.0], [2026-12-17], [Godwin Agbleze], [Mattia Pasquato], [- Prima stesura]),
   ),

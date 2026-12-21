@@ -12,7 +12,7 @@
   registro_modifiche: (
     ([1.0.1], [2026-12-14], [Godwin Agbleze], [Mattia Pasquato], [- Correzioni minori]),
     ([1.0.0], [2026-12-02], [Godwin Agbleze], [-], [- Approvazione del responsabile]),
-    ([0.1.2], [2026-12-02], [Carlo Nardin], [Nikola Miljanovic], [- Aggiunta approvazione delle proponente]),
+    ([0.1.2], [2026-12-02], [Carlo Nardin], [Nikola Miljanovic], [- Aggiunta approvazione della proponente]),
     ([0.1.1], [2026-11-22], [Carlo Nardin], [Nikola Miljanovic], [- Correzioni minori]),
     ([0.1.0], [2026-11-22], [Carlo Nardin], [Nikola Miljanovic], [- Prima stesura del verbale]),
   ),
