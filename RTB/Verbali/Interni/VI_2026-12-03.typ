@@ -3,15 +3,15 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #9",
   data: "2026-12-03",
-  versione: "0.1.2",
+  versione: "1.0.1",
   uso: "Interno",
   redattore: "Giacomo Ravazzolo",
   verificatore: "Mattia Pasquato",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 2, verifica dello stato di avanzamento della documentazione e analisi delle proposte emerse dall'incontro con l'associazione Sanfilippo Fighters, pianificazione per lo Sprint 3.",
   registro_modifiche: (
-    ([1.0.1], [2026-12-21], [Nikola Miljanovic], [Carlo Nardin], [- Correzioni minori]),
-    ([1.0.0], [2026-12-21], [Nikola Miljanovic], [-], [- Approvazione del responsabile]),
+    ([1.0.1], [2026-12-22], [Nikola Miljanovic], [Carlo Nardin], [- Correzioni minori]),
+    ([1.0.0], [2026-12-19], [Nikola Miljanovic], [-], [- Approvazione del responsabile]),
     ([0.1.2], [2026-12-19], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.1.1], [2026-12-18], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.1.0], [2026-12-16], [Giacomo Ravazzolo], [Mattia Pasquato], [- Prima stesura]),
