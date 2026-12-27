@@ -155,7 +155,7 @@ Il responsabile entrate Mattia Pasquato, d'accordo con il gruppo, decide di cont
     (azione: [Aggiungere la sezione introduttiva del glossario], issue: [#issue(91)], stato: [Completato]),
   )),
   (id: [D20], azioni: (
-    (azione: [Uniformare le sezioni comuni presenti nei documenti], issue: [#issue(133)], stato: [Priorità Bassa]),
+    (azione: [Uniformare le sezioni comuni presenti nei documenti], issue: [#issue(133)], stato: [Da fare - Priorità bassa]),
   )),
   (id: [D21], azioni: (
     (azione: [Adottare la denominazione RareCare nei documenti], issue: [#issue(147)], stato: [In Corso]),
