@@ -5,13 +5,19 @@
 
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
-  data: "2026-12-19",
-  versione: "0.3.1",
+  data: "2026-12-27",
+  versione: "0.4.0",
   uso: "Esterno",
-  redattore: ("Godwin Agbleze", "Nikola Miljanovic"),
-  verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
+  redattore: ("Godwin Agbleze", "Nikola Miljanovic", "Mattia Pasquato"),
+  verificatore: ("Nikola Miljanovic", "Mattia Pasquato", "Carlo Nardin"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
+    ([0.4.0], [2026-12-27], [Mattia Pasquato], [Carlo Nardin], [
+      - Consuntivo, costi sostenuti, rischi riscontrati e retrospettiva Sprint 3
+      - Rischi attesi, attività e Preventivo Sprint 4
+      - Aggiornate le date delle milestone
+      - Inserita scheda rischio "RO-6"
+    ]),
     ([0.3.1], [2026-12-19], [Nikola Miljanovic], [Mattia Pasquato], [
       - Modifiche minori di forma e struttura
       - Integrazioni Sprint 3
@@ -213,6 +219,24 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
     Il gruppo cerca di migliorare progressivamente le stime temporali basandosi sull'esperienza delle attività precedenti. Qualora un'attività risulti comunque sottostimata, possono essere allocate ulteriori risorse se il completamento entro lo #g[_sprint_] corrente è vincolante; in caso contrario, l'attività viene presa in carico dal membro con il medesimo ruolo nello #g[_sprint_] successivo.
   ]
 )<RO-5>
+
+=== Concentrazione delle verifiche a fine sprint
+
+#scheda-rischio(
+  id: "RO-6",
+  descrizione: [
+    Una distribuzione poco efficace delle attività nel corso dello #g[_sprint_] può portare al completamento di gran parte delle _task_ solo a ridosso della scadenza. In questo caso il Verificatore non può diluire il proprio lavoro nel tempo, ma è costretto a concentrarlo negli ultimi giorni, con il rischio di #g[verifiche] meno accurate e di ritardi nella chiusura delle attività.
+  ],
+  probabilita: [
+    Media
+  ],
+  impatto: [
+    Medio
+  ],
+  mitigazione: [
+    Il gruppo assegna alle singole _task_ scadenze distribuite lungo l'intero #g[_sprint_], evitando di farle coincidere con la sua chiusura, e suddivide le _issue_ più corpose in attività più contenute, così da rilasciare sezioni più piccole. Ciascun membro sottopone il proprio lavoro a #g[verifica] non appena concluso, mentre l'incontro interno di metà #g[_sprint_] consente di controllare l'avanzamento e di riorganizzare le priorità qualora le #g[verifiche] si stiano accumulando.
+  ]
+)<RO-6>
 
 == Rischi tecnologici
 
@@ -453,12 +477,12 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
   align(left)[
     #timeline((
       (
-        data: "18 Dic 2026",
+        data: "08 Gen 2027",
         titolo: "Primi requisiti",
         descrizione: "Presentazione del primo lotto di requisiti alla proponente.",
       ),
       (
-        data: "15 Gen 2027",
+        data: "21 Gen 2027",
         titolo: "Verifica dei requisiti",
         descrizione: "Presentazione alla proponente di tutti i requisiti completati.",
       ),
@@ -784,6 +808,133 @@ Anche sul fronte documentale i progressi sono stati più che soddisfacenti, cons
   [*Totale per ruolo*],  [#focus_ore_totali(3)], [#focus_ore_totali(10)], [#focus_ore_totali(8)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(25)],
   ),
   caption: [Preventivo delle ore per membro e ruolo nello Sprint 3]
+)
+
+==== Consuntivo
+
+#figure(
+  table(
+  columns: 8,
+  table.header[*Membro*][*Resp.*][*Amm.*][*Ana.*][*Proge.*][*Progr.*][*Ver.*][*Totale*],
+  [Godwin Agbleze], [0], [#focus_ore(2)], [0], [0], [0], [0], [#focus_ore_totali(2)],
+  
+  [Nikola Miljanovic], [#focus_ore(2)], [0], [0], [0], [0], [0], [#focus_ore_totali(2)],
+  
+  [Carlo Nardin], [0], [0], [#focus_ore(4)], [0], [0], [0], [#focus_ore_totali(4)],
+  
+  [Mattia Pasquato], [0], [0], [0], [0], [0], [#focus_ore(4)], [#focus_ore_totali(4)],
+  
+  [Giacomo Ravazzolo], [0], [#focus_ore(5)], [0], [0], [0], [0], [#focus_ore_totali(5)],
+  
+  [Mattia Scomparin], [0], [0], [#focus_ore(1)], [0], [0], [0], [#focus_ore_totali(1)],
+
+  [*Totale per ruolo*],  [#focus_ore_totali(2)], [#focus_ore_totali(7)], [#focus_ore_totali(5)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(18)],
+  ),
+  caption: [Consuntivo delle ore per membro e ruolo nello Sprint 3]
+)
+
+#grafico-torta(
+  id_sprint: 3,
+  ciambella: true,
+  (
+    (ruolo: "Responsabile",   ore: 2, colore: rgb("2b83ba")),
+    (ruolo: "Amministratore", ore: 7, colore: rgb("1b9e77")),
+    (ruolo: "Analista",       ore: 5, colore: rgb("e6ab02")),
+    (ruolo: "Progettista",    ore: 0, colore: rgb("f28e2b")),
+    (ruolo: "Programmatore",  ore: 0, colore: rgb("c85815")),
+    (ruolo: "Verificatore",   ore: 4, colore: rgb("5e4fa2")),
+  ),
+)
+
+==== Costi sostenuti
+
+#figure(
+  table(
+    columns: 2,
+    table.header[*Ruolo*][*Costo*],
+    [Responsabile], [60 €],
+    [Amministratore], [140 €],
+    [Analista], [125 €],
+    [Progettista], [0 €],
+    [Programmatore], [0 €],
+    [Verificatore], [60 €],
+    [*Totale*], [*385 €*],
+  ),
+  caption: [Costi sostenuti nello Sprint 3]
+)
+
+==== Rischi riscontrati
+
+#lista-rischi(
+  badge-rischio("RO-5"),
+  badge-rischio("RO-6"),
+)
+
+==== Retrospettiva
+
+Il terzo #g[_sprint_] si è concluso con un bilancio complessivamente positivo per quanto riguarda l'avanzamento della documentazione, pur facendo emergere alcune difficoltà nella distribuzione del lavoro nel tempo.
+
+Le ore svolte sono state 18 sulle 25 stimate, con uno scarto di 7 ore in meno rispetto al #g[preventivo] che ha interessato i ruoli di Responsabile, Amministratore e Analista. Il minor numero di ore non si è tuttavia tradotto in tempi più brevi: la durata effettiva di alcune attività è stata sottostimata e la chiusura dello #g[_sprint_] è stata posticipata al 2026-12-20, anche per agevolare la gestione degli impegni lavorativi all'interno del gruppo.
+
+La criticità principale ha riguardato le #g[verifiche], che si sono concentrate negli ultimi giorni dello #g[_sprint_]. L'attesa dell'incontro di #g[Design Sprint], necessario per confermare le ipotesi alla base dell'_Analisi dei #g[Requisiti]_, ha contribuito a far concludere molte attività a ridosso della scadenza, sovraccaricando il Verificatore e impedendogli di diluire il lavoro nel corso delle settimane.
+
+Per i prossimi #g[_sprint_], il gruppo ha quindi previsto di rilasciare sezioni più piccole dei documenti, suddividendo ove necessario le _issue_ in attività più contenute, così da permettere al Verificatore di dilazionare meglio i controlli. L'incontro interno di metà #g[_sprint_] sarà inoltre l'occasione per verificare che le attività vengano sottoposte a #g[verifica] con regolarità e, in caso contrario, riorganizzare le priorità.
+
+Come nello #g[_sprint_] precedente, il rapporto con l'azienda proponente si è confermato un punto di forza: le due sessioni di formazione su #g[AWS] e l'incontro di #g[Design Sprint], svolto assieme a Miriade Srl e Sanfilippo Fighters, hanno permesso di approfondire le tecnologie da utilizzare e di definire i ruoli degli utenti e le loro interazioni.
+
+Anche sul fronte documentale i progressi sono stati soddisfacenti, con l'avanzamento dell'_Analisi dei #g[Requisiti]_, delle _Norme di Progetto_, del _Piano di Progetto_ e del _Glossario_.
+
+#pagebreak()
+
+=== Sprint 4
+
+- *Inizio*: 2026-12-21
+- *Fine*: 2027-01-07
+
+==== Rischi attesi
+
+#lista-rischi(
+  badge-rischio("RO-1"),
+  badge-rischio("RO-5"),
+  badge-rischio("RO-6"),
+  badge-rischio("RT-3"),
+)
+
+==== Attività dello sprint
+
+- continuazione della stesura dell'_Analisi dei #g[Requisiti]_;
+- revisione dell'_Analisi dei #g[Requisiti]_ secondo le nuove indicazioni del committente, che comprende:
+  - la revisione degli utenti del sistema e della parte descrittiva di "Smart Checklist e Timeline di Cura";
+  - la modifica delle schede dei #g[casi d'uso] UC1-UC20;
+  - la modifica dei diagrammi dei #g[casi d'uso] UC1-UC20;
+- redazione e impostazione del _Piano di Qualifica_;
+- aggiornamento del _Piano di Progetto_ con i dati a #g[consuntivo] dello #g[_Sprint_] 3 e i dati a #g[preventivo] dello #g[_Sprint_] 4;
+- revisione del flusso di #g[versionamento] dei documenti;
+- miglioramento della struttura dei template dei documenti;
+- modifica della denominazione del prodotto da "RareCare Navigator" a "RareCare" nei documenti;
+- stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-12-20, del 2026-12-22, del 2026-12-27 e del 2027-01-03.
+
+==== Preventivo
+
+#figure(
+  table(
+  columns: 8,
+  table.header[*Membro*][*Resp.*][*Amm.*][*Ana.*][*Proge.*][*Progr.*][*Ver.*][*Totale*],
+  [Godwin Agbleze], [0], [0], [#focus_ore(7)], [0], [0], [0], [#focus_ore_totali(7)],
+  
+  [Nikola Miljanovic], [0], [0], [#focus_ore(7)], [0], [0], [0], [#focus_ore_totali(7)],
+  
+  [Carlo Nardin], [0], [0], [0], [0], [0], [#focus_ore(10)], [#focus_ore_totali(10)],
+  
+  [Mattia Pasquato], [#focus_ore(2)], [0], [0], [0], [0], [0], [#focus_ore_totali(2)],
+  
+  [Giacomo Ravazzolo], [0], [0], [#focus_ore(6)], [0], [0], [0], [#focus_ore_totali(6)],
+  
+  [Mattia Scomparin], [0], [#focus_ore(5)], [0], [0], [0], [0], [#focus_ore_totali(5)],
+
+  [*Totale per ruolo*],  [#focus_ore_totali(2)], [#focus_ore_totali(5)], [#focus_ore_totali(20)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(10)], [#focus_ore_totali(37)],
+  ),
+  caption: [Preventivo delle ore per membro e ruolo nello Sprint 4]
 )
 
 ==== Consuntivo
