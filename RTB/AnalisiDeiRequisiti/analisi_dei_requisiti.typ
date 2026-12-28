@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-19] \
-  #text(size: 14pt)[Versione: 0.5.1]
+  #text(size: 14pt)[Data: 2026-12-28] \
+  #text(size: 14pt)[Versione: 0.6.0]
   
   #v(1.5cm)
   #grid(
@@ -35,7 +35,7 @@
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
     text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
-    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato],
+    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato \ Carlo Nardin],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
   
@@ -67,6 +67,7 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.6.0], [2026-12-28], [Godwin Agbleze], [Carlo Nardin], [- Aggiunta campo scenari d'errore a casi d'uso da UC1 a UC20 e correzione testuale scenari alternativi],
     [0.5.1], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
     - Correzioni ai casi d'uso da UC26 a UC40],
     [0.5.0], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
