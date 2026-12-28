@@ -1,5 +1,8 @@
 // template.typ
 
+// Funzione di utilità per indicare i termini presenti nel Glossario
+#let g(term) = [#term#sub[*G*]]
+
 #let piano_progetto(
   titolo: "",
   data: "",
@@ -294,7 +297,7 @@
   figure(
     kind: "grafico",
     supplement: [Grafico],
-    caption: [Ripartizione delle ore svolte per ruolo nello Sprint #id_sprint],
+    caption: [Ripartizione delle ore svolte per ruolo nello #g[Sprint] #id_sprint],
     // Grafico + Legenda affiancati
     grid(
       columns: (auto, auto),
