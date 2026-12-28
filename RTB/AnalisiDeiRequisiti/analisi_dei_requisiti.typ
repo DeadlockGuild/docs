@@ -269,6 +269,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 5, se ci sono campi obbligatori mancanti, il sistema segnala l'errore e si torna al passo 2.
   - Al passo 6, se l'indirizzo email è già associato a un account, il sistema informa l'utente e il #g[caso d'uso] termina.
   - Al passo 10, se l'utente apre un link di conferma scaduto, l'account resta non attivo e si procede con #link(<uc4>)[UC4].
+- *Scenari di errore:* -
 - *Inclusioni:* 
   - #link(<uc2>)[UC2 - Inserimento indirizzo email durante la registrazione]
   - #link(<uc3>)[UC3 - Inserimento password durante la registrazione]
@@ -291,6 +292,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo email del modulo di registrazione.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo per l'indirizzo email vuoto o inserisce un indirizzo non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati inviati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -310,6 +312,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo password del modulo di registrazione.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -329,6 +332,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema informa l'utente, con un messaggio di errore, che la registrazione non è stata completata.
   + Il sistema offre all'utente la possibilità di avviare una nuova registrazione.
 - *Scenari alternativi:* - 
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* - 
 - *Generalizzazioni:* -
@@ -365,6 +369,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 5, se la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 3.
   - Al passo 6, se le credenziali non corrispondono a nessun account, l'accesso viene negato e si procede con #link(<uc8>)[UC8].
   - Al passo 9, se il secondo fattore è errato o scaduto, l'accesso viene negato e si procede con #link(<uc8>)[UC8].
+- *Scenari di errore:* -
 - *Inclusioni:* 
   - #link(<uc6>)[UC6 - Inserimento indirizzo email durante l'autenticazione]
   - #link(<uc7>)[UC7 - Inserimento password durante l'autenticazione]
@@ -387,6 +392,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo per l'indirizzo email.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -406,6 +412,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo password.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -425,6 +432,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema mostra all'utente un messaggio di errore generico, senza indicare quale dato sia errato.
   + Il sistema ripresenta il modulo di accesso.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -449,6 +457,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema ripresenta il modulo di accesso per effettuare il login.
 - *Scenari alternativi:* 
   - Al passo 1, se la #g[sessione] risulta già scaduta o non più valida, il sistema informa l'utente che la #g[sessione] era già terminata e mostra il modulo di accesso. 
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -483,6 +492,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 6, se la nuova password non rispetta i criteri richiesti o non coincide con la sua conferma, il sistema segnala l'errore e si torna al passo 3.
   - Al passo 8, se la vecchia password inserita dall'utente non è corretta, si procede con #link(<uc14>)[UC14].
   - Al passo 8, se la nuova password coincide con la vecchia, si procede con #link(<uc15>)[UC15].
+- *Scenari di errore:* -
 - *Inclusioni:* 
   - #link(<uc11>)[UC11 - Inserimento della vecchia password]
   - #link(<uc12>)[UC12 - Inserimento della nuova password]
@@ -507,6 +517,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo della vecchia password nel modulo di modifica della password.
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto e non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -526,6 +537,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo della nuova password nel modulo di modifica della password. 
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -545,6 +557,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo di conferma nel modulo di modifica della password. 
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto o non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -564,6 +577,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema informa l'utente, con un messaggio di errore, che la vecchia password non è corretta.
   + Il sistema ripresenta il modulo di modifica della password e si torna al passo 2 di #link(<uc10>)[UC10].
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -583,6 +597,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema informa l'utente, con un messaggio di errore, che la nuova password deve essere diversa da quella vecchia.
   + Il sistema ripresenta il modulo di modifica della password e si torna al passo 3 di #link(<uc10>)[UC10].
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -624,6 +639,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   - Al passo 12, se il campo del codice #g[OTP] è vuoto, il sistema segnala l'errore e si torna al passo 9.
   - Al passo 12, se il campo della nuova password è vuoto o la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 10.
   - Al passo 14, se il codice #g[OTP] non è valido (errato o scaduto), si procede con #link(<uc20>)[UC20].
+- *Scenari di errore:* -
 - *Inclusioni:* 
   - #link(<uc17>)[UC17 - Inserimento indirizzo email durante il recupero password]
   - #link(<uc18>)[UC18 - Inserimento codice OTP]
@@ -647,6 +663,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo dedicato all'indirizzo email.
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -667,6 +684,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Scenari alternativi:* 
   - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
   - Al passo 2, se il codice inserito non è valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 14, durante la verifica del servizio di autenticazione.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -686,6 +704,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema acquisisce il dato inserito nel campo del modulo di recupero della password.
 - *Scenari alternativi:*
   - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -705,6 +724,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
   + Il sistema informa l'utente, con un messaggio di errore, che il recupero password non è andato a buon fine.
   + Il sistema ripresenta il modulo di recupero della password e si torna al passo 2 di #link(<uc16>)[UC16].
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
