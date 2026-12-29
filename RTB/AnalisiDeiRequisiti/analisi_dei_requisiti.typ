@@ -1137,6 +1137,87 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
+=== UCXX - Aggiunta di una persona alla rete
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+- *Postcondizioni:*
+  - Un invito per entrare nella rete di cura del paziente è stato inviato alla persona indicata ed è in attesa di accettazione o rifiuto.
+- *Trigger:* Il Caregiver seleziona l'opzione per aggiungere una persona alla rete di cura del paziente.
+- *Scenario principale:*
+  + Il sistema mostra il modulo per invitare una persona e specificarne il ruolo nella rete di cura.
+  + Il Caregiver inserisce l'indirizzo email della persona, seleziona il ruolo e conferma l'invio dell'invito.
+  + Il sistema verifica i dati inseriti e invia l'invito alla persona indicata.
+  + Il sistema informa il Caregiver che l'invito è stato inviato.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se l'indirizzo email non è valido o la persona fa già parte della rete di cura del paziente, il sistema segnala l'errore e non invia l'invito.
+  - Al passo 3, se si verifica un errore durante l'invio dell'invito, il sistema mostra un messaggio di errore e non registra l'invito come inviato.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Eliminazione di una persona collegata alla rete
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+  - È presente almeno una persona nella rete di cura del paziente.
+- *Postcondizioni:*
+  - La persona selezionata non fa più parte della rete di cura del paziente e il suo accesso ai dati del paziente è revocato immediatamente.
+- *Trigger:* Il Caregiver seleziona l'opzione per rimuovere una persona dalla rete di cura del paziente.
+- *Scenario principale:*
+  + Il sistema mostra le persone collegate alla rete di cura del paziente.
+  + Il Caregiver seleziona la persona da rimuovere e conferma l'operazione.
+  + Il sistema rimuove la persona dalla rete di cura, revoca il suo accesso ai dati del paziente e conferma l'avvenuta rimozione.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se si verifica un errore durante la rimozione, il sistema mostra un messaggio di errore e mantiene invariati l'appartenenza alla rete e i relativi permessi.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Modifica dei permessi di una persona
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+  - È presente nella rete di cura del paziente la persona di cui modificare i permessi.
+- *Postcondizioni:*
+  - Il ruolo e i relativi permessi della persona selezionata sono aggiornati nella rete di cura del paziente.
+- *Trigger:* Il Caregiver seleziona l'opzione per modificare i permessi di una persona collegata alla rete.
+- *Scenario principale:*
+  + Il sistema mostra le persone collegate alla rete di cura e i rispettivi ruoli.
+  + Il Caregiver seleziona una persona e sceglie il nuovo ruolo o i permessi da assegnarle.
+  + Il Caregiver conferma le modifiche.
+  + Il sistema aggiorna i permessi della persona in base alle scelte effettuate e informa il Caregiver dell'avvenuto aggiornamento.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 4, se si verifica un errore durante l'aggiornamento, il sistema mostra un messaggio di errore e mantiene i permessi precedenti.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Visualizzazione degli attori collegati
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+- *Postcondizioni:*
+  - Il Caregiver visualizza l'elenco degli attori collegati alla rete di cura del paziente e i rispettivi ruoli.
+- *Trigger:* Il Caregiver seleziona l'opzione per visualizzare gli attori collegati alla rete di cura del paziente.
+- *Scenario principale:*
+  + Il sistema recupera gli attori della rete di cura del paziente e i rispettivi ruoli.
+  + Il sistema mostra al Caregiver l'elenco degli attori collegati e i relativi ruoli.
+- *Scenari alternativi:*
+  - Al passo 1, se non ci sono altri attori collegati, il sistema mostra un messaggio informativo e un elenco vuoto.
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero degli attori, il sistema mostra un messaggio di errore senza caricare l'elenco.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
 #pagebreak()
 
 #set list(marker: [•])
