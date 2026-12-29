@@ -46,7 +46,7 @@
 
 == Gestione del lavoro durante la pausa natalizia
 
-Il gruppo ha iniziato concordando di continuare il lavoro sul progetto durante il periodo di pausa dalle lezioni, escludendo i giorni 24, 25 e 26 dicembre e il giorno 1 gennaio, ponendo l'obiettivo di arrivare al rientro con una proposta di requisiti da sottoporre al referente per Miriade Srl Emanuele Righetto per un confronto.
+Il gruppo ha iniziato concordando di continuare il lavoro sul progetto durante il periodo di pausa dalle lezioni, escludendo i giorni 24, 25 e 26 dicembre e il giorno 1 gennaio, ponendo l'obiettivo di arrivare al rientro con una proposta di requisiti da sottoporre a Emanuele Righetto, referente per Miriade Srl, per un confronto.
 
 == Retrospettiva dello Sprint 3 e analisi delle criticità emerse
 
