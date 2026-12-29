@@ -120,7 +120,6 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
   )),
   (id: [D28], azioni: (
     (azione: [Continuare il Piano di Progetto], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2027-01-06]),
-    (azione: [Aggiungere alle Norme di Progetto i modi di impiego degli strumenti di Intelligenza Artificiale], issue: [Da definire], ass: [da definire], ver: [Da definire], scad: [Da definire]),
   )),
   (id: [D29], azioni: (
     (azione: [Inviare e-mail a Miriade Srl per organizzare i prossimi incontri], issue: [#issue(154)], ass: [Mattia Pasquato], ver: [-], scad: [2026-12-21]),
