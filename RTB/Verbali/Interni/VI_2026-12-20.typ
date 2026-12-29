@@ -103,7 +103,7 @@ Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base
 
 == Definizione dei prossimi impegni del gruppo con la proponente Miriade Srl
 
-Il responsabile entrate Mattia Pasquato, d'accordo con il gruppo, decide di contattare Miriade Srl già il giorno successivo (2026-12-21) per richiedere un colloquio di confronto sui requisiti prodotti durante il periodo natalizio, puntando ad ottenerlo il prima possibile, idealmente il 2027-01-07 o il 2027-01-08 appena la proponente rientra dalle ferie natalizie. Viene anche preventivato un incontro coincidente con la seconda milestone di presentazione dei requisiti (2027-01-21), a seguito di: una raffinazione dei requisiti già presentati, un confronto con il prof. Cardin riguardo la conformità dei requisiti analizzati e il completamento dell'Analisi dei Requisiti tenendo da conto i due riscontri precedenti.
+Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di contattare Miriade Srl già il giorno successivo (2026-12-21) per richiedere un colloquio di confronto sui requisiti prodotti durante il periodo natalizio, puntando ad ottenerlo il prima possibile, idealmente il 2027-01-07 o il 2027-01-08 appena la proponente rientra dalle ferie natalizie. Viene anche preventivato un incontro coincidente con la seconda milestone di presentazione dei requisiti (2027-01-21), a seguito di un'affinazione dei requisiti già presentati. A questi riscontri, seguirà un confronto con il prof. Cardin riguardo la conformità dei requisiti analizzati.
 
 #fonte_decisione(
   [D30], [Mandare e-mail a Miriade Srl per pianificare l'incontro di confronto sui requisiti analizzati.]
