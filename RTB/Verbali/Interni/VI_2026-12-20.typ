@@ -96,9 +96,6 @@ Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base
 #fonte_decisione(
   [D28], [Proseguire con la stesura di Glossario, Norme di Progetto e Piano di Progetto se e quando necessario.]
 )
-#fonte_decisione(
-  [D29], [Iniziare il documento Piano di Qualifica.]
-)
 
 
 == Definizione dei prossimi impegni del gruppo con la proponente Miriade Srl
@@ -106,7 +103,7 @@ Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base
 Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di contattare Miriade Srl già il giorno successivo (2026-12-21) per richiedere un colloquio di confronto sui requisiti prodotti durante il periodo natalizio, puntando ad ottenerlo il prima possibile, idealmente il 2027-01-07 o il 2027-01-08 appena la proponente rientra dalle ferie natalizie. Viene anche preventivato un incontro coincidente con la seconda milestone di presentazione dei requisiti (2027-01-21), a seguito di un'affinazione dei requisiti già presentati. A questi riscontri, seguirà un confronto con il prof. Cardin riguardo la conformità dei requisiti analizzati.
 
 #fonte_decisione(
-  [D30], [Mandare e-mail a Miriade Srl per pianificare l'incontro di confronto sui requisiti analizzati.]
+  [D29], [Mandare e-mail a Miriade Srl per pianificare l'incontro di confronto sui requisiti analizzati.]
 )
 
 = Tracciamento Azioni
@@ -126,9 +123,6 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
     (azione: [Aggiungere alle Norme di Progetto i modi di impiego degli strumenti di Intelligenza Artificiale], issue: [Da definire], ass: [da definire], ver: [Da definire], scad: [Da definire]),
   )),
   (id: [D29], azioni: (
-    (azione: [Redazione e impostazione Piano di Qualifica], issue: [#issue(144)], ass: [Da definire], ver: [Da definire], scad: [2027-01-06]),
-  )),
-  (id: [D30], azioni: (
     (azione: [Inviare e-mail a Miriade Srl per organizzare i prossimi incontri], issue: [#issue(154)], ass: [Mattia Pasquato], ver: [-], scad: [2026-12-21]),
   )),
 )
