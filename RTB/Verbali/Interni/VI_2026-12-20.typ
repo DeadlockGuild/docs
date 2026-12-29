@@ -149,16 +149,16 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
     (azione: [Aggiungere la sezione introduttiva del glossario], issue: [#issue(91)], stato: [Completato]),
   )),
   (id: [D20], azioni: (
-    (azione: [Uniformare le sezioni comuni presenti nei documenti], issue: [#issue(133)], stato: [Da fare - Priorità bassa]),
+    (azione: [Uniformare le sezioni comuni presenti nei documenti], issue: [#issue(133)], stato: [In Attesa]),
   )),
   (id: [D21], azioni: (
-    (azione: [Adottare la denominazione RareCare nei documenti], issue: [#issue(147)], stato: [In Corso]),
+    (azione: [Adottare la denominazione RareCare nei documenti], issue: [#issue(147)], stato: [In Attesa]),
   )),
   (id: [D22], azioni: (
     (azione: [Redazione e impostazione del Piano di Qualifica], issue: [#issue(144)], stato: [In Corso]),
   )),
   (id: [D23], azioni: (
-    (azione: [Riorganizzare e uniformare i template documentali nella repository], issue: [#issue(131)], stato: [In Corso]),
+    (azione: [Riorganizzare e uniformare i template documentali nella repository], issue: [#issue(131)], stato: [In Attesa]),
   )),
   (id: [D24], azioni: (
     (azione: [Aggiornare la dashboard a seguito dell’estensione dello Sprint 3], issue: [#issue(148)], stato: [In Corso]),
