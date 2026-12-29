@@ -1137,7 +1137,12 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UCXX - Aggiunta di una persona alla rete
+#figure(
+  image("/assets/use_cases/UC-gestione-rete.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UCXX, UCXX, UCXX e UCXX],
+) <fig_ucxx>
+
+=== UCXX - Aggiunta di una persona alla rete <ucxx>
 - *#g[Attore] principale:* Caregiver
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1158,7 +1163,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UCXX - Eliminazione di una persona collegata alla rete
+=== UCXX - Eliminazione di una persona collegata alla rete <ucxx>
 - *#g[Attore] principale:* Caregiver
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1178,7 +1183,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UCXX - Modifica dei permessi di una persona
+=== UCXX - Modifica dei permessi di una persona <ucxx>
 - *#g[Attore] principale:* Caregiver
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1199,7 +1204,7 @@ Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UCXX - Visualizzazione degli attori collegati
+=== UCXX - Visualizzazione degli attori collegati <ucxx>
 - *#g[Attore] principale:* Caregiver
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
