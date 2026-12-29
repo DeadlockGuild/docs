@@ -113,7 +113,7 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
 
 #tabella_decisioni(
   (id: [D25], azioni: (
-    (azione: [Proseguire con la redazione del Piano di Progetto], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [Da definire]),
+    (azione: [Aggiornare il Piano di Progetto con i nuovi rischi emersi in retrospettiva], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2027-01-06]),
   )),
   (id: [D26], azioni: (
     (azione: [Proseguire con la stesura dell'Analisi dei Requisiti], issue: [#issue(155)], ass: [Da definire], ver: [Carlo Nardin], scad: [2027-01-06]),
