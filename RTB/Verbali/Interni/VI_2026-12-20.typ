@@ -131,6 +131,8 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
   )),
 )
 
+#pagebreak()
+
 = Tracciamento Decisioni Precedenti
 
 #tabella_decisioni_precedenti(
