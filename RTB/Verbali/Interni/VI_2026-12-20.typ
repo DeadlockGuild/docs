@@ -67,7 +67,7 @@ L'incontro prosegue con l'aggiornamento della dashboard, registrando il consunti
 - *Responsabile* (Nikola Miljanovic): 3 ore stimate, 2 ore effettive;
 - *Amministratori* (Godwin Agbleze, Giacomo Ravazzolo): 10 ore stimate complessive, 2 ore effettive per Godwin Agbleze e 5 ore effettive per Giacomo Ravazzolo (7 totali);
 - *Analisti* (Carlo Nardin, Mattia Scomparin): 8 ore stimate complessive, 4 ore effettive per Carlo Nardin, 1 ora effettiva per Mattia Scomparin (5 totali);
-- *Verificatore* (Mattia Pasquato): 4 ore stimate, 4 ore effettive
+- *Verificatore* (Mattia Pasquato): 4 ore stimate, 4 ore effettive.
 
 Nel complesso, lo Sprint 3 totalizza 18 ore effettive a fronte di 25 ore stimate. La stima si è rivelata eccessiva: il Design Sprint ha avuto un impatto frenante sulle attività, soprattutto di analisi, per il timore di fare del lavoro che sarebbe stato scartato a valle di nuovi sviluppi dal confronto con la proponente, e ha causato una sovrastima della mole di lavoro realizzabile prima dello stesso. L'aver allungato lo Sprint, chiudendolo il 2026-12-20 anziché il 2026-12-17, ha permesso di elaborare gli argomenti emersi nel Design Sprint, anche se non completamente, lasciando comunque il gruppo disallineato sulla direzione del progetto, e la mancata comunicazione tra analisti ha causato uno scostamento sostanziale del monte ore. Per quanto riguarda gli amministratori, una suddivisione apparentemente equa delle task si è rivelata più onerosa per uno rispetto che per l'altro, causando la discrepanza nella rendicontazione.
 
@@ -80,9 +80,9 @@ A fronte dei rallentamenti causati dal Design Sprint, il gruppo ha deciso di riv
 Con la chiusura, Sprint 3 lascia il posto allo Sprint 4, pianificato dal 2026-12-21 al 2027-01-07. Applicando la rotazione dei ruoli e i correttivi emersi nella retrospettiva, il gruppo ha definito la seguente assegnazione e stima oraria (per un totale di 37 ore complessive):
 
 - *Responsabile*: Mattia Pasquato (2 ore stimate);
-- *Amministratori*: Mattia Scomparin (5 ore stimate)
-- *Analisti*: Godwin Agbleze, Nikola Miljanovic e Giacomo Ravazzolo (20 ore stimate complessive)
-- *Verificatore*: Carlo Nardin (10 ore stimate)
+- *Amministratore*: Mattia Scomparin (5 ore stimate);
+- *Analisti*: Godwin Agbleze, Nikola Miljanovic e Giacomo Ravazzolo (20 ore stimate complessive);
+- *Verificatore*: Carlo Nardin (10 ore stimate);
 - *Progettista* e *Programmatore*: non assegnati in questo Sprint (0 ore).
 
 Le attività si concentreranno nell'espandere l'Analisi dei Requisiti in base a ciò che verrà deciso nell'incontro interno pianificato per il *2026-12-22*, con lo scopo di discutere i punti emersi dal Design Sprint e allineare i membri del gruppo sulla direzione del progetto. Inoltre, sarà necessario rivedere i Casi d'Uso già redatti per applicare correzioni in base alla variazione delle specifiche segnalata dal prof. Cardin. Ovviamente, non verranno tralasciati i documenti di progetto, quali Glossario, Norme di Progetto e Piano di Progetto, che continueranno a venire aggiornati. Verrà, infine, avviato il documento Piano di Qualifica, a carico dei verificatori.
