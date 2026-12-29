@@ -116,7 +116,7 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
     (azione: [Proseguire con la stesura dell'Analisi dei Requisiti], issue: [#issue(155)], ass: [Da definire], ver: [Carlo Nardin], scad: [2027-01-06]),
   )),
   (id: [D27], azioni: (
-    (azione: [Revisionare l'Analisi dei Requisiti tenendo di conto delle nuove specifiche riguardo i Casi d'Uso], issue: [Da definire], ass: [Da definire], ver: [Carlo Nardin], scad: [2027-01-06]),
+    (azione: [Revisionare l'Analisi dei Requisiti tenendo di conto delle nuove specifiche sui Casi d'Uso], issue: [#issue(163)], ass: [Godwin Agbleze, Nikola Miljanovic], ver: [Carlo Nardin], scad: [2027-01-06]),
   )),
   (id: [D28], azioni: (
     (azione: [Continuare il Piano di Progetto], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2027-01-06]),
