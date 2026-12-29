@@ -94,7 +94,7 @@ Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base
   [D27], [Correggere Casi d'Uso in base alle nuove specifiche.]
 )
 #fonte_decisione(
-  [D28], [Proseguire con la stesura di Glossario, Norme di Progetto e Piano di Progetto se e quando necessario.]
+  [D28], [Proseguire con la stesura di Glossario, Norme di Progetto e Piano di Progetto.]
 )
 
 
