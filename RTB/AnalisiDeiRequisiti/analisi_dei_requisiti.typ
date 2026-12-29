@@ -24,8 +24,8 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-28] \
-  #text(size: 14pt)[Versione: 0.6.0]
+  #text(size: 14pt)[Data: 2026-12-29] \
+  #text(size: 14pt)[Versione: 0.5.3]
   
   #v(1.5cm)
   #grid(
@@ -67,10 +67,12 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
-    [0.6.0], [2026-12-28], [Giacomo Ravazzolo], [Carlo Nardin], [
-    - Correzione della sezione 3.2
+    [0.5.3], [2026-12-29], [Giacomo Ravazzolo], [Carlo Nardin], [
+    - Correzioni minori],
+    [0.5.2], [2026-12-28], [Giacomo Ravazzolo], [Carlo Nardin], [
+    - Correzione della sezione 2.2.1
     - Correzione della sezione 2.3
-    - Correzione della sezione 2.2.1],
+    - Correzione della sezione 3.2],
     [0.5.1], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
     - Correzioni ai casi d'uso da UC26 a UC40],
     [0.5.0], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
@@ -166,7 +168,7 @@ Ogni variazione, aggiunta o affinamento dei #g[_Casi d'Uso_] e dei #g[requisiti]
 Il progetto *RareCare Navigator* si pone l'obiettivo di ridurre il divario informativo e organizzativo che grava sulle famiglie colpite da patologie rare, perseguendo cinque finalità principali:
 1. *Orientamento continuo e affidabile*: guidare familiari e operatori nella comprensione dei protocolli sanitari, delle pratiche burocratiche e dei diritti/benefici di legge, rendendo accessibili informazioni complesse.
 2. *Coordinamento sicuro della rete di cura*: mettere in comunicazione strutturata la famiglia, il #g[Care Navigator], i professionisti sanitari e gli enti coinvolti, garantendo che ciascun soggetto acceda esclusivamente ai dati pertinenti al proprio ruolo e autorizzati per lo specifico paziente.
-3. *Gestione proattiva di attività e scadenze*: accompagnare il percorso assistenziale attraverso una timeline clinica e checklist dinamiche adattate alla fase della patologia, prevenendo dimenticanze su visite, esami, terapie e rinnovi amministrativi o scolastici (#g[PAI], #g[PEI], invalidità).
+3. *Gestione proattiva di attività e scadenze*: accompagnare il percorso assistenziale attraverso checklist dinamiche e personalizzabili, configurabili in base alle esigenze del paziente, per monitorare in modo ordinato gli impegni e prevenire dimenticanze su visite, esami, terapie e rinnovi amministrativi o scolastici (#g[PAI], #g[PEI], invalidità).
 4. *Supporto decisionale basato su fonti verificate*: impiegare modelli di #g[LLM] e architetture #g[RAG] per estrarre informazioni da documentazione clinica e normativa già validata, mantenendo sempre il controllo e la conferma finale in capo all'essere umano.
 5. *Riusabilità ed estendibilità del sistema*: disaccoppiare il nucleo applicativo della piattaforma dalle specificità della singola malattia rara attraverso un modello a plugin (#g[Disease Pack]), così da permettere l'adozione futura della piattaforma per altre patologie senza intervenire sul codice del _core_.
 
@@ -195,9 +197,9 @@ Lo sviluppo e il funzionamento del sistema sono soggetti ai seguenti vincoli pri
 - *Scelte tecnologiche e infrastrutturali*: le tecnologie indicate nel #g[capitolato] (stack cloud #g[AWS], #g[Flutter], #g[Amazon Bedrock], #g[Amazon Cognito]) rappresentano raccomandazioni non vincolanti da cui il gruppo può discostarsi motivando le proprie scelte. La proponente mette a disposizione account #g[AWS] con permessi controllati e limiti settimanali sul consumo di token dei modelli linguistici.
 
 == Utenti e loro caratteristiche
-Il sistema si rivolge a una rete eterogenea di #g[attori] che ruotano attorno al paziente. Prima del #g[Design Sprint] ne era stata delineata un’ipotesi iniziale, che comprendeva #g[Caregiver], #g[Care Navigator], Professionista sanitario, Struttura clinica, Ente pubblico o scolastico e Amministratore di sistema. Il confronto avvenuto durante il *#g[Design Sprint]* e il successivo *incontro interno del 2026-12-22* hanno permesso di comprendere meglio le esigenze del contesto e di definire con maggiore precisione le figure coinvolte e i rispettivi ruoli, descritte di seguito:
-- *#g[Caregiver] (Famiglia/Tutore)*: è l'utente primario della piattaforma e il titolare dell'account. Crea il profilo del paziente, costruisce la rete di cura e gestisce i permessi dei diversi #g[attori] coinvolti. Poiché spesso opera in condizioni di forte stress emotivo e carico organizzativo, ha bisogno di un'interfaccia empatica, accessibile e a basso sforzo cognitivo. Gestisce il fascicolo del paziente, organizza le attività quotidiane tramite checklist e scadenze, consulta l'assistente virtuale e decide in modo granulare quali documenti condividere.
-- #g[*Care Navigator*]: figura di riferimento umana (con funzione di #g[case manager]) che accompagna e coordina la famiglia lungo il percorso assistenziale. Quando presente, monitora l'avanzamento delle attività e riceve segnalazioni sulle scadenze non completate; quando manca, la piattaforma supporta direttamente il #g[caregiver] nell'organizzazione del percorso.
+Il sistema si rivolge a una rete eterogenea di #g[attori] che ruotano attorno al paziente. A seguito del *#g[Design Sprint]*, che ha permesso di comprendere meglio il contesto e definire con maggiore precisione i ruoli, le figure di riferimento sono le seguenti:
+- *#g[Caregiver] (Famiglia/Tutore)*: è l'utente primario della piattaforma. Crea il profilo del paziente, costruisce e gestisce la rete di cura, definendo i permessi dei diversi #g[attori] coinvolti. Poiché spesso opera in condizioni di forte stress emotivo e carico organizzativo, ha bisogno di un'interfaccia empatica, accessibile e a basso sforzo cognitivo. Gestisce il fascicolo del paziente, organizza le attività quotidiane tramite checklist e scadenze, consulta l'assistente virtuale e decide in modo granulare quali documenti condividere.
+- *#g[Care Navigator]*: figura di riferimento umana (con funzione di #g[case manager]) che accompagna e coordina la famiglia lungo il percorso assistenziale. Quando presente, monitora l'avanzamento delle attività e riceve segnalazioni sulle scadenze non completate; quando manca, la piattaforma supporta direttamente il #g[caregiver] nell'organizzazione del percorso.
 - *Professionista sanitario*: consulta e carica la documentazione clinica di propria competenza relativa ai pazienti che ha in carico (quali gli esami richiesti e i referti esplicitamente condivisi dalla famiglia). Non ha facoltà di modificare il #g[Disease Pack]. Include:
   - *Medico*: segue il paziente in visite e controlli periodici, valuta esami e referti e indica le azioni cliniche da intraprendere.
   - *Terapista*: affianca con continuità il paziente nei percorsi riabilitativi e terapeutici nella quotidianità.
@@ -238,12 +240,11 @@ Le relazioni di generalizzazione, estensione e inclusione con altri #g[casi d'us
 Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
 - *Utente*: utente non ancora riconosciuto dal sistema, con o senza un account, che può registrarsi o autenticarsi.
 - *Utente autenticato*: qualunque utente che abbia effettuato l'accesso alla piattaforma. È la generalizzazione di Membro della rete di cura e Amministratore di sistema.
-  - *Amministratore di sistema*: utente autenticato responsabile della gestione dei #g[Disease Pack]. Eredita da Utente autenticato.
-  - *Membro della rete di cura*: utente autenticato che fa parte della rete di cura di uno o più pazienti, come il #g[Care Navigator], il medico, il terapeuta, l'infermiere, la babysitter o l'insegnante. È la generalizzazione di #g[Caregiver].
+  - *Amministratore di sistema*: utente autenticato responsabile della gestione dei #g[Disease Pack]. Specializza Utente autenticato.
+  - *Membro della rete di cura*: utente autenticato che fa parte della rete di cura di uno o più pazienti, come il #g[Care Navigator], il medico, il terapista, l'infermiere, la babysitter o l'insegnante. È la generalizzazione di #g[Caregiver] e specializza Utente autenticato.
     - *#g[Caregiver]*: familiare o tutore che ha la responsabilità del paziente e ne gestisce la rete di cura. Eredita da Membro della rete di cura.
-- *Servizio di autenticazione:* servizio esterno di gestione delle identità e di verifica a più fattori (#g[Amazon Cognito]), con cui il sistema interagisce per registrare e autenticare gli utenti.
+- *Servizio di autenticazione:* servizio esterno di gestione delle identità e di verifica a più fattori, con cui il sistema interagisce per registrare e autenticare gli utenti.
 
-#text(red)[da completare]
 
 == Elenco dei Casi d'uso
 === UC1 - Registrazione dell'utente <uc1>
