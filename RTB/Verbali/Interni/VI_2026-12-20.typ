@@ -3,14 +3,19 @@
 #show: verbale.with(
   titolo: "Verbale Incontro #11",
   data: "2026-12-20",
-  versione: "0.1.0",
+  versione: "0.2.0",
   uso: "Interno",
   redattore: "Mattia Scomparin",
   verificatore: "Carlo Nardin",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 3, revisione di scadenze e milestone a valle degli incontri con la proponente, pianificazione di Sprint 4 e incontri futuri con la proponente.",
   registro_modifiche: (
-    ([0.1.0], [2026-12-27], [Scomparin Mattia], [Carlo Nardin], [- Prima stesura]),
+    ([0.2.0], [2026-12-29], [Mattia Scomparin], [Carlo Nardin], [
+      - Rielaborazione di alcuni paragrafi
+      - Correzione di refusi e errori di battitura
+      - Rimozione decisioni non fattuali
+      - Correzioni su diciture e dettagli di decisioni
+    ]),
     ([0.1.0], [2026-12-27], [Mattia Scomparin], [Carlo Nardin], [- Prima stesura]),
   ),
 )
