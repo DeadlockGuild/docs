@@ -166,4 +166,4 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
   ))
 )
 
-*Prossimo incontro:* 2026-12-22 alle 09:30 su Google Meet.
+*Prossimo incontro:* 2026-12-22 alle 18:00 su Google Meet.
