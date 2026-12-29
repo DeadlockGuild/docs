@@ -73,7 +73,7 @@ Nel complesso, lo Sprint 3 totalizza 18 ore effettive a fronte di 25 ore stimate
 
 == Revisione milestone di progetto
 
-A fronte dei rallentamenti causati dal Design Sprint, il gruppo ha deciso di rivedere le milestone di progetto, in quanto incompatibili con le tempistiche necessarie a soddisfarle. Le milestone di presentazione e confronto con la proponente dei requisiti sono state spostate a gennaio: la presentazione del primo lotto di requisiti è scalata al 2027-01-08 (era 2026-12-18), mentre la presentazione dei requisiti completi al 2027-01-21 (era 2027-01-15). Le milestone successive sono rimaste invariate, però il gruppo si riserva di valutare ulteriori cambiamenti in base all'andamento dello Sprint.
+A fronte dei rallentamenti causati dal Design Sprint, il gruppo ha deciso di rivedere le milestone di progetto, in quanto incompatibili con le tempistiche necessarie a soddisfarle. Le milestone di presentazione dei requisiti alla proponente sono state spostate a gennaio: la presentazione del primo lotto di requisiti è scalata al 2027-01-08 (era 2026-12-18), mentre la presentazione dei requisiti completi al 2027-01-21 (era 2027-01-15). Le milestone successive sono rimaste invariate, ma il gruppo si riserva di valutare ulteriori cambiamenti in base all'andamento dello Sprint.
 
 == Pianificazione dello Sprint 4 e definizione delle attività
 
