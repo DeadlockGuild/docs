@@ -85,7 +85,7 @@ Con la chiusura, Sprint 3 lascia il posto allo Sprint 4, pianificato dal 2026-12
 - *Verificatore*: Carlo Nardin (10 ore stimate);
 - *Progettista* e *Programmatore*: non assegnati in questo Sprint (0 ore).
 
-Le attività si concentreranno nell'espandere l'Analisi dei Requisiti in base a ciò che verrà deciso nell'incontro interno pianificato per il *2026-12-22*, con lo scopo di discutere i punti emersi dal Design Sprint e allineare i membri del gruppo sulla direzione del progetto. Inoltre, sarà necessario rivedere i Casi d'Uso già redatti per applicare correzioni in base alla variazione delle specifiche segnalata dal prof. Cardin. Ovviamente, non verranno tralasciati i documenti di progetto, quali Glossario, Norme di Progetto e Piano di Progetto, che continueranno a venire aggiornati. Verrà, infine, avviato il documento Piano di Qualifica, a carico dei verificatori.
+Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base di quanto deciso nell'incontro del 2026-12-22, organizzato per costruire la versione definitiva del prodotto a partire dalle varie opzioni presentate e analizzate nel Design Sprint, in coerenza con il capitolato. Sarà inoltre necessario rivedere i Casi d'Uso già redatti a fronte delle nuove indicazioni del prof. Cardin. Proseguirà, infine, l'aggiornamento di Glossario, Norme di Progetto e Piano di Progetto, e verrà avviata la stesura del Piano di Qualifica, a carico del verificatore.
 
 #fonte_decisione(
   [D26], [Proseguire con l'Analisi dei Requisiti.]
