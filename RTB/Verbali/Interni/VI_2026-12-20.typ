@@ -1,7 +1,7 @@
 #import "../template.typ": *
 
 #show: verbale.with(
-  titolo: "Verbale interno",
+  titolo: "Verbale Incontro #11",
   data: "2026-12-20",
   versione: "0.1.0",
   uso: "Interno",
