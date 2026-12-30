@@ -9,7 +9,7 @@
   verificatore: ("Nikola Miljanovic", "Mattia Pasquato", "Carlo Nardin"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
-    ([0.4.2], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Corretto nome del progetto])
+    ([0.4.2], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Corretto nome del progetto]),
     ([0.4.1], [2026-12-28], [Mattia Pasquato], [Carlo Nardin], [
       - Integrate le attività e corretti rischi attesi e Preventivo Sprint 4
       - Corretti rischi riscontrati e retrospettiva Sprint 3
