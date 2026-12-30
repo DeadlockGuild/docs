@@ -25,7 +25,7 @@
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
   #text(size: 14pt)[Data: 2026-12-29] \
-  #text(size: 14pt)[Versione: 0.5.3]
+  #text(size: 14pt)[Versione: 0.5.4]
   
   #v(1.5cm)
   #grid(
@@ -34,7 +34,7 @@
     inset: (x: 10pt, y: 5pt),
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
-    text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
+    text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo \ Mattia Scomparin],
     text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato \ Carlo Nardin],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
@@ -67,6 +67,7 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
+    [0.5.4], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Corretto nome del progetto],
     [0.5.3], [2026-12-29], [Giacomo Ravazzolo], [Carlo Nardin], [
     - Correzioni minori],
     [0.5.2], [2026-12-28], [Giacomo Ravazzolo], [Carlo Nardin], [
@@ -114,14 +115,14 @@
 = Introduzione
 
 == Scopo del documento
-Il presente documento di _Analisi dei Requisiti_ ha lo scopo di definire e strutturare i bisogni espressi dalla proponente *Miriade Srl* per il progetto *RareCare Navigator* (#g[Capitolato] C5), traducendoli in #g[requisiti] software chiari, classificati e tracciabili.
+Il presente documento di _Analisi dei Requisiti_ ha lo scopo di definire e strutturare i bisogni espressi dalla proponente *Miriade Srl* per il progetto *RareCare* (#g[Capitolato] C5), traducendoli in #g[requisiti] software chiari, classificati e tracciabili.
 
 L'obiettivo del documento è duplice:
 - fornire un punto di riferimento condiviso tra il gruppo *DeadlockGuild*, l'azienda proponente e i committenti (*Prof. Tullio Vardanega* e *Prof. Riccardo Cardin*) in merito alle capacità attese dal sistema;
 - costituire la base conoscitiva su cui fondare le successive attività di progettazione architetturale, sviluppo e #g[validazione] del prodotto fino alla revisione #g[RTB] (_Requirements and Technology Baseline_) e al collaudo finale.
 
 == Scopo del prodotto
-*RareCare Navigator* è una piattaforma digitale e multipiattaforma dotata di un assistente virtuale basato su #g[Intelligenza Artificiale], ideata per supportare la gestione quotidiana delle malattie rare e ad alta complessità assistenziale. In particolare, il progetto si concentra inizialmente sulla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III), una patologia neurodegenerativa progressiva che comporta una perdita graduale delle capacità cognitive, motorie e relazionali.
+*RareCare* è una piattaforma digitale e multipiattaforma dotata di un assistente virtuale basato su #g[Intelligenza Artificiale], ideata per supportare la gestione quotidiana delle malattie rare e ad alta complessità assistenziale. In particolare, il progetto si concentra inizialmente sulla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III), una patologia neurodegenerativa progressiva che comporta una perdita graduale delle capacità cognitive, motorie e relazionali.
 
 Allo stato attuale (situazione _AS-IS_), le famiglie dei pazienti affrontano un forte isolamento e una marcata frammentazione dei servizi, trovandosi a dover coordinare autonomamente le comunicazioni e la documentazione tra centri clinici specialistici, pediatri, terapisti, istituti scolastici, servizi sociali ed enti amministrativi. Ciò genera un pesante carico organizzativo ed emotivo sui #g[Caregiver].
 
@@ -165,7 +166,7 @@ Ogni variazione, aggiunta o affinamento dei #g[_Casi d'Uso_] e dei #g[requisiti]
 = Descrizione del prodotto
 
 == Obiettivi del prodotto
-Il progetto *RareCare Navigator* si pone l'obiettivo di ridurre il divario informativo e organizzativo che grava sulle famiglie colpite da patologie rare, perseguendo cinque finalità principali:
+Il progetto *RareCare* si pone l'obiettivo di ridurre il divario informativo e organizzativo che grava sulle famiglie colpite da patologie rare, perseguendo cinque finalità principali:
 1. *Orientamento continuo e affidabile*: guidare familiari e operatori nella comprensione dei protocolli sanitari, delle pratiche burocratiche e dei diritti/benefici di legge, rendendo accessibili informazioni complesse.
 2. *Coordinamento sicuro della rete di cura*: mettere in comunicazione strutturata la famiglia, il #g[Care Navigator], i professionisti sanitari e gli enti coinvolti, garantendo che ciascun soggetto acceda esclusivamente ai dati pertinenti al proprio ruolo e autorizzati per lo specifico paziente.
 3. *Gestione proattiva di attività e scadenze*: accompagnare il percorso assistenziale attraverso checklist dinamiche e personalizzabili, configurabili in base alle esigenze del paziente, per monitorare in modo ordinato gli impegni e prevenire dimenticanze su visite, esami, terapie e rinnovi amministrativi o scolastici (#g[PAI], #g[PEI], invalidità).
@@ -213,7 +214,7 @@ Il sistema si rivolge a una rete eterogenea di #g[attori] che ruotano attorno al
 
 = Casi d'Uso
 == Introduzione
-Questa sezione descrive i #g[casi d'uso] individuati per il progetto *RareCare Navigator* dal gruppo *DeadlockGuild*. Le fonti da cui sono stati ricavati sono:
+Questa sezione descrive i #g[casi d'uso] individuati per il progetto *RareCare* dal gruppo *DeadlockGuild*. Le fonti da cui sono stati ricavati sono:
 - il #g[capitolato] d'appalto proposto da *Miriade Srl*;
 - il workshop con la proponente e con l'associazione *Sanfilippo Fighters*;
 - le riunioni sostenute con la proponente.
@@ -237,7 +238,7 @@ Le relazioni di generalizzazione, estensione e inclusione con altri #g[casi d'us
 == Attori
 #set list(marker: ([•], [◦], [-]))
 
-Gli #g[attori] individuati per il progetto *RareCare Navigator* sono i seguenti:
+Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Utente*: utente non ancora riconosciuto dal sistema, con o senza un account, che può registrarsi o autenticarsi.
 - *Utente autenticato*: qualunque utente che abbia effettuato l'accesso alla piattaforma. È la generalizzazione di Membro della rete di cura e Amministratore di sistema.
   - *Amministratore di sistema*: utente autenticato responsabile della gestione dei #g[Disease Pack]. Specializza Utente autenticato.

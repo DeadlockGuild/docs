@@ -3,12 +3,13 @@
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
   data: "2026-12-28",
-  versione: "0.4.1",
+  versione: "0.4.2",
   uso: "Esterno",
-  redattore: ("Godwin Agbleze", "Giacomo Ravazzolo", "Nikola Miljanovic", "Mattia Pasquato"),
+  redattore: ("Godwin Agbleze", "Giacomo Ravazzolo", "Nikola Miljanovic", "Mattia Pasquato", "Mattia Scomparin"),
   verificatore: ("Nikola Miljanovic", "Mattia Pasquato", "Carlo Nardin"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
+    ([0.4.2], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Corretto nome del progetto]),
     ([0.4.1], [2026-12-28], [Mattia Pasquato], [Carlo Nardin], [
       - Integrate le attività e corretti rischi attesi e Preventivo Sprint 4
       - Corretti rischi riscontrati e retrospettiva Sprint 3
@@ -58,7 +59,7 @@ Nel documento vengono approfonditi aspetti quali:
 
 == Scopo del prodotto
 
-*RareCare Navigator* è una soluzione software multipiattaforma dotata di un assistente virtuale basato su #g[Intelligenza Artificiale], progettata per supportare la gestione quotidiana delle malattie rare ad alta complessità assistenziale. Nella sua fase iniziale, il prodotto si focalizzerà sulla #g[*Sindrome di Sanfilippo*] (Mucopolisaccaridosi di tipo III), una patologia neurodegenerativa progressiva caratterizzata dalla perdita graduale delle capacità cognitive, motorie e relazionali.
+*RareCare* è una soluzione software multipiattaforma dotata di un assistente virtuale basato su #g[Intelligenza Artificiale], progettata per supportare la gestione quotidiana delle malattie rare ad alta complessità assistenziale. Nella sua fase iniziale, il prodotto si focalizzerà sulla #g[*Sindrome di Sanfilippo*] (Mucopolisaccaridosi di tipo III), una patologia neurodegenerativa progressiva caratterizzata dalla perdita graduale delle capacità cognitive, motorie e relazionali.
 
 Nello scenario attuale (_AS-IS_), le famiglie dei pazienti operano in una condizione di isolamento e marcata frammentazione dei servizi, dovendo coordinare autonomamente i flussi informativi e la documentazione tra centri clinici specialistici, pediatri, terapisti, istituti scolastici, servizi sociali ed enti amministrativi. Tale gestione determina un elevato carico organizzativo ed emotivo sui #g[Caregiver].
 
