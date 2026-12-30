@@ -1,17 +1,27 @@
 #import "template_piano_progetto.typ": *
 
-// Funzione di utilità per indicare i termini presenti nel Glossario
-#let g(term) = [#term#sub[*G*]]
-
 #show: piano_progetto.with(
   titolo: "Piano di Progetto",
-  data: "2026-12-19",
-  versione: "0.3.1",
+  data: "2026-12-28",
+  versione: "0.4.1",
   uso: "Esterno",
-  redattore: ("Godwin Agbleze", "Nikola Miljanovic"),
-  verificatore: ("Nikola Miljanovic", "Mattia Pasquato"),
+  redattore: ("Godwin Agbleze", "Giacomo Ravazzolo", "Nikola Miljanovic", "Mattia Pasquato"),
+  verificatore: ("Nikola Miljanovic", "Mattia Pasquato", "Carlo Nardin"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin", "Miriade Srl"),
   registro_modifiche: (
+    ([0.4.1], [2026-12-28], [Mattia Pasquato], [Carlo Nardin], [
+      - Integrate le attività e corretti rischi attesi e Preventivo Sprint 4
+      - Corretti rischi riscontrati e retrospettiva Sprint 3
+      - Chiarita la mitigazione del rischio "RO-6"
+      - Ripristinate le voci 0.2.0 e 0.2.1 del registro delle modifiche
+      - Correzioni di forma e della marcatura dei termini del glossario
+    ]),
+    ([0.4.0], [2026-12-27], [Mattia Pasquato], [Carlo Nardin], [
+      - Consuntivo, costi sostenuti, rischi riscontrati e retrospettiva Sprint 3
+      - Rischi attesi, attività e Preventivo Sprint 4
+      - Aggiornate le date delle milestone
+      - Inserita scheda rischio "RO-6"
+    ]),
     ([0.3.1], [2026-12-19], [Nikola Miljanovic], [Mattia Pasquato], [
       - Modifiche minori di forma e struttura
       - Integrazioni Sprint 3
@@ -22,7 +32,12 @@
       - Preventivo e Consuntivo Sprint 2
       - Preventivo Sprint 3
     ]),
-    ([0.2.0], [2026-12-03], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
+    ([0.2.1], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
+    ([0.2.0], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [
+      - Aggiunta sezione del glossario
+      - Correzioni occorrenze dei termini presenti nel glossario
+    ]),
+    ([0.1.1], [2026-12-03], [Godwin Agbleze], [Nikola Miljanovic], [- Correzioni minori]),
     ([0.1.0], [2026-11-21], [Godwin Agbleze], [Nikola Miljanovic], [
       - Prima stesura
       - Preventivo e Consuntivo Sprint 1
@@ -214,6 +229,24 @@ L'approccio adottato dal gruppo per la gestione dei rischi è articolato in 4 fa
   ]
 )<RO-5>
 
+=== Concentrazione delle verifiche a fine sprint
+
+#scheda-rischio(
+  id: "RO-6",
+  descrizione: [
+    Una distribuzione poco efficace delle attività nel corso dello #g[_sprint_] può portare al completamento di gran parte delle _task_ solo a ridosso della scadenza. In questo caso il Verificatore non può diluire il proprio lavoro nel tempo, ma è costretto a concentrarlo negli ultimi giorni, con il rischio di #g[verifiche] meno accurate e di ritardi nella chiusura delle attività.
+  ],
+  probabilita: [
+    Media
+  ],
+  impatto: [
+    Medio
+  ],
+  mitigazione: [
+    Il gruppo assegna alle singole _task_ scadenze distribuite lungo l'intero #g[_sprint_], evitando di farle coincidere con la sua chiusura, e suddivide le _issue_ più corpose in attività più contenute, così da rilasciare sezioni più piccole. Appena completata una _task_, il membro incaricato richiede subito la #g[verifica] al Verificatore, senza attendere la fine dello #g[_sprint_]. L'incontro interno di metà #g[_sprint_] consente di controllare l'avanzamento e di riorganizzare le priorità qualora le #g[verifiche] si stiano accumulando.
+  ]
+)<RO-6>
+
 == Rischi tecnologici
 
 === Apprendimento dei linguaggi e delle tecnologie
@@ -377,7 +410,7 @@ Per una visione più dettagliata si fornisce di seguito un estratto in forma tab
 Per lo svolgimento del progetto, il gruppo adotta un modello di sviluppo *Agile* ispirato al framework *Scrum*, basato su iterazioni incrementali (#g[_sprint_]) della durata standard di *due settimane*. 
 
 La scelta di questo approccio deriva dai principali vantaggi offerti dai metodi Agile:
-- la flessibilità nella gestione dei #g[requisiti];
+- la flessibilità nella gestione dei #g[requisiti]\;
 - il rilascio progressivo di incrementi verificabili;
 - il monitoraggio costante dell'avanzamento;
 - la possibilità di individuare e correggere tempestivamente eventuali criticità.
@@ -392,14 +425,14 @@ A metà di ogni #g[_sprint_] è previsto un incontro interno di allineamento per
 
 Ogni #g[_sprint_] è documentato secondo una struttura standard che comprende:
 
-- *Inizio*: data di avvio dello #g[_sprint_];
-- *Fine*: data di conclusione dello #g[_sprint_];
+- *Inizio*: data di avvio dello #g[_sprint_]\;
+- *Fine*: data di conclusione dello #g[_sprint_]\;
 - *Rischi attesi*: individuazione dei rischi ritenuti più probabili nel periodo considerato;
 - *Attività dello #g[_sprint_]*: elenco delle _task_ previste;
-- *Preventivo*: stima delle ore assegnate a ciascun ruolo;
-- *Consuntivo*: rendicontazione delle ore effettivamente svolte;
+- #g[*Preventivo*]: stima delle ore assegnate a ciascun ruolo;
+- #g[*Consuntivo*]: rendicontazione delle ore effettivamente svolte;
 - *Costi sostenuti*: riepilogo dei costi sostenuti per ruolo;
-- *Rischi riscontrati*: individuazione dei rischi che si sono effettivamente verificati nel corso dello #g[_sprint_];
+- *Rischi riscontrati*: individuazione dei rischi che si sono effettivamente verificati nel corso dello #g[_sprint_]\;
 - *Retrospettiva*: analisi dell'andamento dello #g[_sprint_], delle criticità riscontrate e delle eventuali azioni migliorative.
 
 Per migliorare la leggibilità delle tabelle di #g[preventivo] e #g[consuntivo] riportate per ciascuno #g[_sprint_], i ruoli di progetto sono indicati in forma abbreviata secondo la legenda seguente:
@@ -441,7 +474,7 @@ Per migliorare la leggibilità delle tabelle di #g[preventivo] e #g[consuntivo] 
 
 == Milestone
 
-Oltre alle due #g[milestone] principali richieste dal progetto — #g[*RTB*] (Requirements and Technology Baseline) e #g[*PB*] (Product Baseline) — il gruppo si impone il raggiungimento di ulteriori traguardi intermedi per scandire in modo più preciso l'avanzamento delle attività.
+Oltre alle due #g[milestone] principali richieste dal progetto — #g[*RTB*] (Requirements and Technology #g[Baseline]) e #g[*PB*] (Product #g[Baseline]) — il gruppo si impone il raggiungimento di ulteriori traguardi intermedi per scandire in modo più preciso l'avanzamento delle attività.
 
 Si riporta un estratto degli impegni temporali del gruppo, consultabili in maniera più dettagliata attraverso la #g[#link("https://deadlockguild.github.io/docs/Tools/DashboardProgetto/")[dashboard]] di progetto.
 
@@ -449,34 +482,34 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
 #figure(
   kind: "grafico",
   supplement: [Grafico],
-  caption: [Linea temporale delle milestone di progetto],
+  caption: [Linea temporale delle #g[milestone] di progetto],
   align(left)[
     #timeline((
       (
-        data: "18 Dic 2026",
-        titolo: "Primi requisiti",
-        descrizione: "Presentazione del primo lotto di requisiti alla proponente.",
+        data: "08 Gen 2027",
+        titolo: [Primi #g[requisiti]],
+        descrizione: [Presentazione del primo lotto di #g[requisiti] alla proponente.],
       ),
       (
-        data: "15 Gen 2027",
-        titolo: "Verifica dei requisiti",
-        descrizione: "Presentazione alla proponente di tutti i requisiti completati.",
+        data: "21 Gen 2027",
+        titolo: [#g[Verifica] dei #g[requisiti]],
+        descrizione: [Presentazione alla proponente di tutti i #g[requisiti] completati.],
       ),
       (
         data: "29 Gen 2027",
-        titolo: "RTB",
-        descrizione: "Requirements and Technology Baseline.",
+        titolo: [#g[RTB]],
+        descrizione: [Requirements and Technology #g[Baseline].],
         principale: true,
       ),
       (
         data: "26 Mar 2027",
-        titolo: "Completamento MVP",
+        titolo: [Completamento #g[MVP]],
         descrizione: "Completamento delle funzionalità previste e chiusura dello sviluppo.",
       ),
       (
         data: "09 Apr 2027",
-        titolo: "PB",
-        descrizione: "Product Baseline e consegna finale del prodotto.",
+        titolo: [#g[PB]],
+        descrizione: [Product #g[Baseline] e consegna finale del prodotto.],
         principale: true,
       ),
     ))
@@ -535,7 +568,7 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
 
   [*Totale per ruolo*],  [#focus_ore_totali(3)], [#focus_ore_totali(8)], [#focus_ore_totali(8)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(23)],
   ), 
-  caption: [Preventivo delle ore per membro e ruolo nello Sprint 1]
+  caption: [#g[Preventivo] delle ore per membro e ruolo nello #g[Sprint] 1]
 )
 
 ==== Consuntivo
@@ -559,7 +592,7 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
   [*Totale per ruolo*],  [#focus_ore_totali(2)], [#focus_ore_totali(10)], [#focus_ore_totali(6)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(2)], [#focus_ore_totali(20)],
   ),
   
-  caption: [Consuntivo delle ore per membro e ruolo nello Sprint 1]
+  caption: [#g[Consuntivo] delle ore per membro e ruolo nello #g[Sprint] 1]
 )
 
 #grafico-torta(
@@ -589,7 +622,7 @@ Si riporta un estratto degli impegni temporali del gruppo, consultabili in manie
     [Verificatore], [30 €],
     [*Totale*], [*440 €*],
   ),
-  caption: [Costi sostenuti nello Sprint 1]
+  caption: [Costi sostenuti nello #g[Sprint] 1]
 )
 
 ==== Rischi riscontrati
@@ -633,7 +666,7 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
 - partecipazione alla riunione esterna con Sanfilippo Fighters del 2026-12-01;
 - continuazione della stesura delle _Norme di Progetto_;
 - aggiornamento dell'_Analisi dei #g[Requisiti]_;
-- creazione di un documento interno per l'approfondimento delle tecnologie #g[AWS] citate nel #g[capitolato];
+- creazione di un documento interno per l'approfondimento delle tecnologie #g[AWS] citate nel #g[capitolato]\;
 - stesura e approvazione del verbale della riunione esterna con Miriade Srl del 2026-11-17;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-11-18 e del 2026-11-26.
 
@@ -657,7 +690,7 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
 
   [*Totale per ruolo*],  [#focus_ore_totali(4)], [#focus_ore_totali(10)], [#focus_ore_totali(10)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(28)],
   ),
-  caption: [Preventivo delle ore per membro e ruolo nello Sprint 2]
+  caption: [#g[Preventivo] delle ore per membro e ruolo nello #g[Sprint] 2]
 )
 
 ==== Consuntivo
@@ -681,7 +714,7 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
 
   [*Totale per ruolo*],  [#focus_ore_totali(3)], [#focus_ore_totali(9)], [#focus_ore_totali(9)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(25)],
   ),
-  caption: [Consuntivo delle ore per membro e ruolo nello Sprint 2]
+  caption: [#g[Consuntivo] delle ore per membro e ruolo nello #g[Sprint] 2]
 )
 
 #grafico-torta(
@@ -711,7 +744,7 @@ Per ovviare a questo problema, il gruppo ha deciso di redigere descrizioni più 
     [Verificatore], [60 €],
     [*Totale*], [*555 €*],
   ),
-  caption: [Costi sostenuti nello Sprint 2]
+  caption: [Costi sostenuti nello #g[Sprint] 2]
 )
 
 ==== Rischi riscontrati
@@ -758,7 +791,7 @@ Anche sul fronte documentale i progressi sono stati più che soddisfacenti, cons
 - aggiornamento del _tool_ per la stesura dei verbali in modo da correggere la sintassi #g[Typst] generata;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-12-03 e del 2026-12-10;
 - pubblicazione del verbale approvato riferito alla riunione esterna con Miriade Srl del 2026-11-17;
-- integrazione dell'_Analisi dei #g[Requisiti]_ con nuovi #g[casi d'uso];
+- integrazione dell'_Analisi dei #g[Requisiti]_ con nuovi #g[casi d'uso]\;
 - aggiornamento del _Piano di Progetto_ con i dettagli dello #g[_Sprint_] 2 e i dati a #g[preventivo] dello #g[_Sprint_] 3;
 - aggiornamento della convenzione di marcatura dei termini del _Glossario_ e adattamento degli altri documenti di progetto;
 - integrazione del _Glossario_ con nuove definizioni.
@@ -783,7 +816,144 @@ Anche sul fronte documentale i progressi sono stati più che soddisfacenti, cons
 
   [*Totale per ruolo*],  [#focus_ore_totali(3)], [#focus_ore_totali(10)], [#focus_ore_totali(8)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(25)],
   ),
-  caption: [Preventivo delle ore per membro e ruolo nello Sprint 3]
+  caption: [#g[Preventivo] delle ore per membro e ruolo nello #g[Sprint] 3]
+)
+
+==== Consuntivo
+
+#figure(
+  table(
+  columns: 8,
+  table.header[*Membro*][*Resp.*][*Amm.*][*Ana.*][*Proge.*][*Progr.*][*Ver.*][*Totale*],
+  [Godwin Agbleze], [0], [#focus_ore(2)], [0], [0], [0], [0], [#focus_ore_totali(2)],
+  
+  [Nikola Miljanovic], [#focus_ore(2)], [0], [0], [0], [0], [0], [#focus_ore_totali(2)],
+  
+  [Carlo Nardin], [0], [0], [#focus_ore(4)], [0], [0], [0], [#focus_ore_totali(4)],
+  
+  [Mattia Pasquato], [0], [0], [0], [0], [0], [#focus_ore(4)], [#focus_ore_totali(4)],
+  
+  [Giacomo Ravazzolo], [0], [#focus_ore(5)], [0], [0], [0], [0], [#focus_ore_totali(5)],
+  
+  [Mattia Scomparin], [0], [0], [#focus_ore(1)], [0], [0], [0], [#focus_ore_totali(1)],
+
+  [*Totale per ruolo*],  [#focus_ore_totali(2)], [#focus_ore_totali(7)], [#focus_ore_totali(5)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(4)], [#focus_ore_totali(18)],
+  ),
+  caption: [#g[Consuntivo] delle ore per membro e ruolo nello #g[Sprint] 3]
+)
+
+#grafico-torta(
+  id_sprint: 3,
+  ciambella: true,
+  (
+    (ruolo: "Responsabile",   ore: 2, colore: rgb("2b83ba")),
+    (ruolo: "Amministratore", ore: 7, colore: rgb("1b9e77")),
+    (ruolo: "Analista",       ore: 5, colore: rgb("e6ab02")),
+    (ruolo: "Progettista",    ore: 0, colore: rgb("f28e2b")),
+    (ruolo: "Programmatore",  ore: 0, colore: rgb("c85815")),
+    (ruolo: "Verificatore",   ore: 4, colore: rgb("5e4fa2")),
+  ),
+)
+
+==== Costi sostenuti
+
+#figure(
+  table(
+    columns: 2,
+    table.header[*Ruolo*][*Costo*],
+    [Responsabile], [60 €],
+    [Amministratore], [140 €],
+    [Analista], [125 €],
+    [Progettista], [0 €],
+    [Programmatore], [0 €],
+    [Verificatore], [60 €],
+    [*Totale*], [*385 €*],
+  ),
+  caption: [Costi sostenuti nello #g[Sprint] 3]
+)
+
+==== Rischi riscontrati
+
+#lista-rischi(
+  badge-rischio("RO-1"),
+  badge-rischio("RO-5"),
+  badge-rischio("RO-6"),
+)
+
+==== Retrospettiva
+
+Il terzo #g[_sprint_] si è concluso con un bilancio complessivamente positivo per quanto riguarda l'avanzamento della documentazione, pur facendo emergere alcune difficoltà nella distribuzione del lavoro nel tempo.
+
+Le ore svolte sono state 18 sulle 25 stimate, con uno scarto di 7 ore in meno rispetto al #g[preventivo] che ha interessato i ruoli di Responsabile, Amministratore e Analista. La stima complessiva si è rivelata eccessiva: in attesa dell'incontro di #g[Design Sprint] del 2026-12-15, necessario per confermare le ipotesi alla base dell'_Analisi dei #g[Requisiti]_, il gruppo ha rallentato soprattutto le attività di analisi, per evitare di produrre contenuti che sarebbero poi stati scartati. La chiusura dello #g[_sprint_] è stata inoltre posticipata al 2026-12-20, sia per elaborare quanto emerso dall'incontro sia per agevolare la gestione degli impegni lavorativi all'interno del gruppo.
+
+La criticità principale ha riguardato le #g[verifiche], che si sono concentrate negli ultimi giorni dello #g[_sprint_]. Il rallentamento precedente al #g[Design Sprint] ha contribuito a far concludere molte attività a ridosso della scadenza, sovraccaricando il Verificatore e impedendogli di diluire il lavoro nel corso delle settimane.
+
+Per i prossimi #g[_sprint_], il gruppo ha quindi previsto di rilasciare sezioni più piccole dei documenti, suddividendo ove necessario le _issue_ in attività più contenute, così da permettere al Verificatore di dilazionare meglio i controlli. L'incontro interno di metà #g[_sprint_] sarà inoltre l'occasione per verificare che le attività vengano sottoposte a #g[verifica] con regolarità e, in caso contrario, riorganizzare le priorità.
+
+Come nello #g[_sprint_] precedente, il rapporto con l'azienda proponente si è confermato un punto di forza: le due sessioni di formazione su #g[AWS] e l'incontro di #g[Design Sprint], svolto assieme a Miriade Srl e Sanfilippo Fighters, hanno permesso di approfondire le tecnologie da utilizzare e di definire i ruoli degli utenti e le loro interazioni.
+
+Anche sul fronte documentale i progressi sono stati soddisfacenti, con l'avanzamento dell'_Analisi dei #g[Requisiti]_, delle _Norme di Progetto_, del _Piano di Progetto_ e del _Glossario_.
+
+#pagebreak()
+
+=== Sprint 4
+
+- *Inizio*: 2026-12-21
+- *Fine*: 2027-01-07
+
+La durata dello #g[_sprint_] è stata estesa rispetto alle due settimane standard per tenere conto della pausa natalizia, durante la quale il gruppo prosegue le attività ad eccezione dei giorni 24, 25 e 26 dicembre e 1 gennaio.
+
+==== Rischi attesi
+
+#lista-rischi(
+  badge-rischio("RO-1"),
+  badge-rischio("RO-5"),
+  badge-rischio("RO-6"),
+)
+
+==== Attività dello sprint
+
+- aggiornamento della #g[dashboard] di progetto con i dati a #g[consuntivo] dello #g[_Sprint_] 3;
+- continuazione della stesura dell'_Analisi dei #g[Requisiti]_, che comprende:
+  - la definizione dei #g[casi d'uso] relativi al calendario;
+  - la definizione dei #g[casi d'uso] relativi alla gestione della rete;
+  - la definizione dei #g[casi d'uso] relativi alla chat;
+  - la definizione dei #g[casi d'uso] relativi all'assistente #g[AI]\;
+  - la definizione dei #g[casi d'uso] relativi alla gestione dei documenti;
+- revisione degli utenti del sistema e della parte descrittiva di "Smart Checklist e Timeline di Cura" nell'_Analisi dei #g[Requisiti]_, a seguito di quanto emerso dal #g[Design Sprint] con Miriade Srl;
+- revisione dell'_Analisi dei #g[Requisiti]_ secondo le nuove indicazioni del committente, che comprende:
+  - la modifica delle schede dei #g[casi d'uso] UC1-UC20;
+  - la modifica dei diagrammi dei #g[casi d'uso] UC1-UC20;
+- redazione e impostazione del _Piano di Qualifica_;
+- aggiornamento del _Piano di Progetto_ con i dati a #g[consuntivo] dello #g[_Sprint_] 3 e i dati a #g[preventivo] dello #g[_Sprint_] 4;
+- revisione del flusso di #g[versionamento] dei documenti;
+- miglioramento della struttura dei template dei documenti;
+- modifica della denominazione del prodotto da "RareCare Navigator" a "RareCare" nei documenti;
+- stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-12-20, del 2026-12-22, del 2026-12-27 e del 2027-01-03.
+
+==== Preventivo
+
+Le 20 ore di Analista sono divise in parti uguali tra i tre membri, con valori arrotondati al primo decimale.
+
+#figure(
+  table(
+  columns: 8,
+  table.header[*Membro*][*Resp.*][*Amm.*][*Ana.*][*Proge.*][*Progr.*][*Ver.*][*Totale*],
+  [Godwin Agbleze], [0], [0], [#focus_ore("6,7")], [0], [0], [0], [#focus_ore_totali("6,7")],
+  
+  [Nikola Miljanovic], [0], [0], [#focus_ore("6,7")], [0], [0], [0], [#focus_ore_totali("6,7")],
+  
+  [Carlo Nardin], [0], [0], [0], [0], [0], [#focus_ore(10)], [#focus_ore_totali(10)],
+  
+  [Mattia Pasquato], [#focus_ore(2)], [0], [0], [0], [0], [0], [#focus_ore_totali(2)],
+  
+  [Giacomo Ravazzolo], [0], [0], [#focus_ore("6,7")], [0], [0], [0], [#focus_ore_totali("6,7")],
+  
+  [Mattia Scomparin], [0], [#focus_ore(5)], [0], [0], [0], [0], [#focus_ore_totali(5)],
+
+  [*Totale per ruolo*],  [#focus_ore_totali(2)], [#focus_ore_totali(5)], [#focus_ore_totali(20)], [#focus_ore_totali(0)], [#focus_ore_totali(0)], [#focus_ore_totali(10)], [#focus_ore_totali(37)],
+  ),
+  caption: [#g[Preventivo] delle ore per membro e ruolo nello #g[Sprint] 4]
 )
 
 ==== Consuntivo
