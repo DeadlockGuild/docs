@@ -929,7 +929,7 @@ La durata dello #g[_sprint_] è stata estesa rispetto alle due settimane standar
 - aggiornamento del _Piano di Progetto_ con i dati a #g[consuntivo] dello #g[_Sprint_] 3 e i dati a #g[preventivo] dello #g[_Sprint_] 4;
 - revisione del flusso di #g[versionamento] dei documenti;
 - miglioramento della struttura dei template dei documenti;
-- modifica della denominazione del prodotto da "RareCare" a "RareCare" nei documenti;
+- modifica della denominazione del prodotto da "RareCare Navigator" a "RareCare" nei documenti;
 - stesura e pubblicazione dei verbali riferiti alle riunioni interne del 2026-12-20, del 2026-12-22, del 2026-12-27 e del 2027-01-03.
 
 ==== Preventivo
