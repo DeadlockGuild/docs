@@ -43,12 +43,12 @@
     inset: (x: 10pt, y: 5pt),
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
-    text(weight: "bold")[Redattori:], [Nikola Miljanovic \ Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
+    text(weight: "bold")[Redattori:], [Mattia Scomparin \ Nikola Miljanovic \ Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
     text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato \ Carlo Nardin],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
   
-  #v(1.0cm)
+  #v(0.8cm)
   #line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
   #v(1.0cm)
 ]
