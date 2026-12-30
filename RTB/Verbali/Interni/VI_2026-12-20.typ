@@ -10,6 +10,7 @@
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   riassunto: "Retrospettiva e chiusura dello Sprint 3, revisione di scadenze e milestone a valle degli incontri con la proponente, pianificazione di Sprint 4 e incontri futuri con la proponente.",
   registro_modifiche: (
+    ([0.2.1], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Correzione minori di alcuni termini e locuzioni]),
     ([0.2.0], [2026-12-29], [Mattia Scomparin], [Carlo Nardin], [
       - Rielaborazione di alcuni paragrafi
       - Correzione di refusi e errori di battitura
@@ -74,7 +75,7 @@ L'incontro prosegue con l'aggiornamento della dashboard, registrando il consunti
 - *Analisti* (Carlo Nardin, Mattia Scomparin): 8 ore stimate complessive, 4 ore effettive per Carlo Nardin, 1 ora effettiva per Mattia Scomparin (5 totali);
 - *Verificatore* (Mattia Pasquato): 4 ore stimate, 4 ore effettive.
 
-Nel complesso, lo Sprint 3 totalizza 18 ore effettive a fronte di 25 ore stimate. Lo scostamento è legato principalmente all'attesa del Design Sprint del 2026-12-15, che ha rallentato le attività di analisi per evitare di produrre materiale poi da scartare, a cui si è aggiunta la difficoltà di coordinamento tra gli analisti emersa in retrospettiva. L'estensione dello Sprint al 2026-12-20 ha comunque permesso di iniziare ad rielaborare gli spunti del Design Sprint, rimandando ad un incontro dedicato la loro discussione e la definizione definitiva della versione condivisa su cui basare l'analisi. Per quanto riguarda gli amministratori, la differenza nella rendicontazione dipende da alcune attività che si sono rivelate più onerose del previsto per uno dei due.
+Nel complesso, lo Sprint 3 totalizza 18 ore effettive a fronte di 25 ore stimate. Lo scostamento è legato principalmente all'attesa del Design Sprint del 2026-12-15, che ha rallentato le attività di analisi per evitare di produrre materiale poi da scartare, a cui si è aggiunta la difficoltà di coordinamento tra gli analisti emersa in retrospettiva. L'estensione dello Sprint al 2026-12-20 ha comunque permesso di iniziare a rielaborare gli spunti del Design Sprint, rimandando ad un incontro dedicato la loro discussione e la definizione definitiva della versione condivisa su cui basare l'analisi. Per quanto riguarda gli amministratori, la differenza nella rendicontazione dipende da alcune attività che si sono rivelate più onerose del previsto per uno dei due.
 
 == Revisione milestone di progetto
 
@@ -105,7 +106,7 @@ Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base
 
 == Definizione dei prossimi impegni del gruppo con la proponente Miriade Srl
 
-Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di contattare Miriade Srl già il giorno successivo (2026-12-21) per richiedere un colloquio di confronto sui requisiti prodotti durante il periodo natalizio, puntando ad ottenerlo il prima possibile, idealmente il 2027-01-07 o il 2027-01-08 appena la proponente rientra dalle ferie natalizie. Viene anche preventivato un incontro coincidente con la seconda milestone di presentazione dei requisiti (2027-01-21), a seguito di un'affinazione dei requisiti già presentati. A questi riscontri, seguirà un confronto con il prof. Cardin riguardo la conformità dei requisiti analizzati.
+Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di contattare Miriade Srl già il giorno successivo (2026-12-21) per richiedere un colloquio di confronto sui requisiti prodotti durante il periodo natalizio, puntando ad ottenerlo il prima possibile, idealmente il 2027-01-07 o il 2027-01-08 appena la proponente rientra dalle ferie natalizie. Viene anche preventivato un incontro coincidente con la seconda milestone di presentazione dei requisiti (2027-01-21), a seguito di un affinamento dei requisiti già presentati. A questi riscontri, seguirà un confronto con il prof. Cardin riguardo la conformità dei requisiti analizzati.
 
 #fonte_decisione(
   [D29], [Mandare e-mail a Miriade Srl per pianificare l'incontro di confronto sui requisiti analizzati.]
@@ -121,7 +122,7 @@ Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di con
     (azione: [Proseguire con la stesura dell'Analisi dei Requisiti], issue: [#issue(155)], ass: [Godwin Agbleze, Nikola Miljanovic, Giacomo Ravazzolo], ver: [Carlo Nardin], scad: [2027-01-06]),
   )),
   (id: [D27], azioni: (
-    (azione: [Revisionare l'Analisi dei Requisiti tenendo di conto delle nuove specifiche sui Casi d'Uso], issue: [#issue(163)], ass: [Godwin Agbleze, Nikola Miljanovic], ver: [Carlo Nardin], scad: [2027-01-06]),
+    (azione: [Revisionare l'Analisi dei Requisiti tenendo conto delle nuove specifiche sui Casi d'Uso], issue: [#issue(163)], ass: [Godwin Agbleze, Nikola Miljanovic], ver: [Carlo Nardin], scad: [2027-01-06]),
   )),
   (id: [D28], azioni: (
     (azione: [Continuare il Piano di Progetto], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2027-01-06]),
