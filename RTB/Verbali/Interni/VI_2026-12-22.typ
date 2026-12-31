@@ -8,7 +8,7 @@
   redattore: "Mattia Scomparin",
   verificatore: "Carlo Nardin",
   destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
-  riassunto: "Discussione su quanto emerso nel Design Sprint con Miriade Srl del 2026-12-15: definizione di attori e componenti da implementare dell'applicazione.",
+  riassunto: "Incontro di allineamneto su quanto emerso nel Design Sprint con Miriade Srl del 2026-12-15: definizione di attori e componenti da implementare dell'applicazione. Variazioni nelle modalità di sviluppo dell'Analisi dei Requisiti.",
   registro_modifiche: (
     ([0.1.0], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Prima stesura])
   ),
@@ -73,7 +73,7 @@ Oltre alle principali, sono state proposte delle funzionalità aggiuntive, che s
 
 == Definizione delle modalità di sviluppo dell'Analisi dei Requisiti
 
-In coda alla riunione, viene deciso come procedere con l'Analisi dei Requisiti a fronte delle decisioni prese. Il gruppo concorda nel posticipare ad un secondo momento l'analisi dei requisiti opzionali elencati nel Capitolato, concentrandosi sui temi, opzionali e non, concordati in questo incontro, dividendoli in macro-aree corrispondenti alle funzionalità dell'applicazione individuate.
+In coda alla riunione, viene deciso come procedere con l'Analisi dei Requisiti a fronte delle decisioni prese. Il gruppo concorda nel posticipare ad un secondo momento l'analisi dei requisiti opzionali elencati nel Capitolato, concentrandosi sui temi, opzionali e non, concordati in questo incontro, dividendoli in macro-aree a grandi linee corrispondenti alle funzionalità dell'applicazione individuate.
 
 #fonte_decisione(
   [D30], [Proseguire con l'Analisi dei Requisiti, analizzando le funzionalità decise in questo incontro.]
@@ -83,7 +83,7 @@ In coda alla riunione, viene deciso come procedere con l'Analisi dei Requisiti a
 
 #tabella_decisioni(
   (id: [D30], azioni: (
-    (azione: [Continuare Analisi dei Requisiti], issue: [#issue(155)], ass: [Godwin Agbleze, Nikola Miljanovic, Giacomo Ravazzolo], ver: [Carlo Nardin], scad: [2027-01-06]),
+    (azione: [Integrare i contenuti emersi nell'incontro del 2026-12-22 nell'Analisi dei Requisiti], issue: [#issue(155)], ass: [Godwin Agbleze, Nikola Miljanovic, Giacomo Ravazzolo], ver: [Carlo Nardin], scad: [2027-01-06]),
   )),
 )
 
