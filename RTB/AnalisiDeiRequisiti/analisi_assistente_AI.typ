@@ -1,8 +1,182 @@
-= Quello che viene poi aggiunto nel registro delle modifiche quando verrà sistemato il file con l'analisi
+//parte iniziale necessaria per la compilazione
+#set text(lang: "it", font: ("Atkinson Hyperlegible Next", "Liberation Sans"), weight: 400)
+#show strong: set text(font: "Atkinson Hyperlegible Next", weight: 700)
+#set page(margin: (x: 2.5cm, y: 2.5cm))
+#set heading(numbering: "1.")
+#set par(justify: true)
+#set list(marker: [•])
+#show link: it => text(fill: rgb("#c85815"), weight: "bold")[#it]
+
+// Funzione di utilità per indicare i termini presenti nel Glossario
+#let g(term) = [#term#sub[*G*]]
+
+#align(center)[
+  #v(1cm)
+
+  #figure(image("../../assets/logo_nobg.png", width: 35%), outlined: false, numbering: none)
+  #v(0.5cm)
+  #text(size: 14pt, weight: "bold")[UNIVERSITÀ DEGLI STUDI DI PADOVA] \
+  #text(size: 12pt)[Corso di Laurea in Informatica] \
+  #text(size: 12pt)[Ingegneria del Software -- A.A. 2026/2027]
+  
+  #v(1.2cm)
+  #line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
+  #v(1.2cm)
+  
+  #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
+  #v(0.5cm)
+  #text(size: 14pt)[Data: 2026-12-14] \
+  #text(size: 14pt)[Versione: 0.3.4]
+  
+  #v(1.5cm)
+  #grid(
+    columns: (1fr, 1fr),
+    align: (right, left),
+    inset: (x: 10pt, y: 5pt),
+    row-gutter: 0.7em,
+    text(weight: "bold")[Uso:], [Esterno],
+    text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
+    text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato],
+    text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
+  )
+  
+  #v(1.0cm)
+  #line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
+  #v(1.0cm)
+]
+
+#pagebreak(weak: true)
+
+#set page(
+  numbering: "1",
+  header: [
+    #grid(
+      columns: (1fr, auto, 1fr),
+      align: horizon,
+      line(length: 100%, stroke: 1.5pt + rgb("#c85815")),
+      box(inset: (x: 10pt))[#image("../../assets/logo_text_nobg.png", width: 85pt)],
+      line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
+    )
+  ],
+)
+
+#pagebreak(weak: true)
+
+
+#show outline.entry.where(level: 1): it => {
+  v(12pt, weak: true)
+  strong(it)
+}
+#outline(title: [Indice], indent: auto)
+#pagebreak()
+
+#outline(
+    title: [Elenco delle immagini],
+    target: figure.where(kind: image),
+  )
+#pagebreak()
+
+=== UC5 - Autenticazione dell'utente <uc5>
+#figure(
+  image("/assets/use_cases/UC5-UC8.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UC5, UC6, UC7 e UC8],
+) <fig_uc2>
+
+- *#g[Attore] principale:* Utente non autenticato
+- *#g[Attori] secondari:* Servizio di autenticazione
+- *Precondizioni:*
+  - L'utente ha accesso all'applicazione web.
+  - L'utente possiede un account attivo.
+  - L'utente non dispone di una #g[sessione] di autenticazione già attiva sul dispositivo in uso.
+- *Postcondizioni:*
+  - L'utente risulta autenticato nel sistema.
+  - Il sistema presenta l'interfaccia corrispondente al ruolo dell'utente.
+- *Trigger:* L'utente seleziona l'opzione di accesso all'applicazione.
+- *Scenario principale:*
+  + Il sistema mostra il modulo di accesso.
+  + L'utente non autenticato inserisce il proprio indirizzo email (#link(<uc6>)[UC6]).
+  + L'utente non autenticato inserisce la password (#link(<uc7>)[UC7]).
+  + L'utente conferma l'invio dei dati.
+  + Il sistema #g[verifica] che i campi siano compilati e in un formato valido.
+  + Il sistema invia le credenziali al servizio di autenticazione, che #g[verifica] che corrispondano a un account esistente.
+  + Il sistema richiede all'utente il secondo fattore di #g[verifica].
+  + L'utente inserisce il secondo fattore di #g[verifica].
+  + Il servizio di autenticazione #g[verifica] il secondo fattore e conferma l'identità dell'utente.
+  + Il sistema consente l'accesso e mostra l'interfaccia corrispondente al ruolo dell'utente.
+- *Scenari alternativi:* 
+  - Al passo 5, se un campo è vuoto o l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 2.
+  - Al passo 5, se la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 3.
+  - Al passo 6, se le credenziali non corrispondono a nessun account, l'accesso viene negato e si procede con #link(<uc8>)[UC8].
+  - Al passo 9, se il secondo fattore è errato o scaduto, l'accesso viene negato e si procede con #link(<uc8>)[UC8].
+- *Inclusioni:* 
+  - #link(<uc6>)[UC6 - Inserimento indirizzo email durante l'autenticazione]
+  - #link(<uc7>)[UC7 - Inserimento password durante l'autenticazione]
+- *Estensioni:* 
+  - #link(<uc8>)[UC8 - Autenticazione fallita]
+- *Generalizzazioni:* -
+
+=== UC6 - Inserimento indirizzo email durante l'autenticazione <uc6>
+- *#g[Attore] principale:* Utente non autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc5>)[UC5] è in esecuzione ed è giunto al passo 2.
+  - Il sistema mostra all'utente il campo per l'indirizzo email.
+- *Postcondizioni:*
+  - Il sistema ha acquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc5>)[UC5].
+- *Trigger:* #link(<uc5>)[UC5] giunge al passo 2 e richiede l'inserimento dell'indirizzo email.
+- *Scenario principale:*
+  + Il sistema mostra il campo per l'inserimento dell'indirizzo email.
+  + L'utente non autenticato inserisce il proprio indirizzo email.
+  + Il sistema acquisisce il dato inserito nel campo per l'indirizzo email.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la #g[verifica] dei dati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC7 - Inserimento password durante l'autenticazione <uc7>
+- *#g[Attore] principale:* Utente non autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc5>)[UC5] è in esecuzione ed è giunto al passo 3.
+  - Il sistema mostra all'utente il campo per l'inserimento della password.
+- *Postcondizioni:*
+  - Il sistema ha acquisito la password indicata dall'utente, che verrà verificata da #link(<uc5>)[UC5].
+- *Trigger:* #link(<uc5>)[UC5] giunge al passo 3 e richiede l'inserimento della password.
+- *Scenario principale:*
+  + Il sistema mostra il campo per l'inserimento della password.
+  + L'utente non autenticato inserisce la password.
+  + Il sistema acquisisce il dato inserito nel campo password.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la #g[verifica] dei dati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC8 - Autenticazione fallita <uc8>
+- *#g[Attore] principale:* Utente non autenticato
+- *#g[Attori] secondari:* Servizio di autenticazione
+- *Precondizioni:*
+  - #link(<uc5>)[UC5] è in esecuzione.
+  - La #g[verifica] dell'identità dell'utente non ha avuto esito positivo (credenziali non corrispondenti o secondo fattore di autenticazione non superato).
+- *Postcondizioni:*
+  - L'utente non è stato autenticato e non ha accesso alla piattaforma.
+  - Il sistema presenta il modulo di accesso.
+- *Trigger:* Il servizio di autenticazione segnala che la #g[verifica] dell'identità non ha avuto esito positivo.
+- *Scenario principale:*
+  + Il servizio di autenticazione comunica al sistema l'esito negativo della #g[verifica].
+  + Il sistema mostra all'utente un messaggio di errore generico, senza indicare quale dato sia errato.
+  + Il sistema ripresenta il modulo di accesso.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+//Quello che viene poi aggiunto nel registro delle modifiche quando verrà sistemato il file con l'analisi
 [0.x.y], [2026-12-31], [Giacomo Ravazzolo], [Carlo Nardin], [
 - Scrittura dei casi d'uso dell'Assistente conversazionale da UCx1 a UCx11 con relativi diagrammi],
 
-= Frase che viene aggiunta alla sezione 3.2 degli attori
+//Frase che viene aggiunta alla sezione 3.2 degli attori
 *Servizio di #g[Intelligenza Artificiale]*: servizio esterno utilizzato dal sistema per consentire all'Assistente conversazionale di rispondere al #g[caregiver], supportandolo nella ricerca e nella comprensione delle informazioni.
 
 === UCx1 - Visualizzazione apertura Assistente conversazionale <ucx1>
