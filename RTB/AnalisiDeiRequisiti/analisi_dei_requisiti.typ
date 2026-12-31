@@ -1149,6 +1149,11 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
+#figure(
+  image("/assets/use_cases/UC-calendario.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UCXX, UCXX, UCXX e UCXX],
+) <fig_ucxx>
+
 === UCXX - Creazione di un promemoria <ucxx>
 - *#g[Attore] principale:* Caregiver
 - *#g[Attori] secondari:* -
