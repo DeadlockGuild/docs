@@ -11,6 +11,7 @@
   registro_modifiche: (
     ([0.1.0], [2026-12-31], [Carlo Nardin], [Mattia Pasquato], [
       - Prima stesura: struttura del documento, introduzione e riferimenti
+      - Obiettivi di qualità di processo e di prodotto
     ]),
   ),
 )
@@ -76,3 +77,104 @@ Il _Piano di Qualifica_ viene aggiornato a ogni #g[sprint] lungo tutto il proget
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T10.pdf")
 - *T11 -- Verifica e validazione: analisi dinamica* (ultimo accesso: 2026-12-27) \
   #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T11.pdf")
+
+
+#pagebreak()
+
+
+= Obiettivi di qualità
+
+La qualità di un progetto software dipende sia da come si lavora sia dalle caratteristiche del prodotto realizzato. Per valutarla in modo oggettivo e ripetibile, il gruppo adotta un insieme di metriche quantitative identificate da due prefissi:
+- *`MPC-<SIGLA>`* per le metriche relative alla *qualità di processo*;
+- *`MPD-<SIGLA>`* per le metriche relative alla *qualità di prodotto*.
+
+Per ciascuna metrica sono fissate due soglie di riferimento:
+- *Valore accettabile*: soglia minima richiesta per considerare adeguato il processo o il prodotto. Scendere sotto questo valore segnala un problema da analizzare in retrospettiva e correggere con azioni dedicate;
+- *Valore ottimale*: risultato ideale a cui puntare, scelto bilanciando costi e benefici delle attività di controllo.
+
+Le formule di calcolo e gli strumenti di misura di ogni metrica sono definiti nella sezione sull'accertamento della qualità delle _Norme di Progetto_.
+
+== Qualità di processo
+Gli obiettivi di processo seguono la suddivisione di *ISO/IEC 12207:1995* adottata nelle _Norme di Progetto_ (processi primari, di supporto e organizzativi) per controllare #g[efficacia] ed #g[efficienza] del #g[WoW] e guidarne il miglioramento continuo (*PDCA*).
+
+=== Processi primari
+
+==== Fornitura
+Per controllare tempi e costi rispetto agli impegni assunti nel _#g[Preventivo] Costi e Dichiarazione Impegni_, il processo di fornitura usa il metodo _Earned Value Management_ (EVM). A ogni chiusura di #g[sprint] il gruppo rileva cinque valori cumulati in euro:
+- *Budget at Completion (`BAC`)*: tetto massimo vincolante del progetto, fissato in candidatura a *11.220,00 €*;
+- *Planned Value (`PV`)*: valore a #g[preventivo] di tutto il lavoro che il gruppo aveva pianificato di completare entro la fine dello #g[sprint]\;
+- *Earned Value (`EV`)*: valore a #g[preventivo] del solo lavoro effettivamente concluso entro la fine dello #g[sprint] (non quanto si è speso, ma quanto valeva a #g[preventivo] ciò che è stato chiuso);
+- *Actual Cost (`AC`)*: costo reale delle ore produttive svolte dal gruppo fino alla data del #g[consuntivo]\;
+- *Estimate to Complete (`ETC`)*: stima del costo ancora necessario per completare il lavoro residuo.
+
+Su queste grandezze sono fissati tre indicatori con le relative soglie:
+- *`MPC-EAC` -- Estimate at Completion*: stima aggiornata del costo finale del progetto (`AC + ETC`). Il vincolo di candidatura impone di non superare mai il `BAC`. Come valore ottimale la stima resta tra il 95% e il 100% del budget, così da mantenersi aderente all'impegno preventivato;
+- *`MPC-SV` -- Schedule Variance*: confronta quanto lavoro è stato davvero concluso (`EV`) rispetto a quanto era pianificato (`PV`), espresso in percentuale. Un valore negativo indica ritardo sui tempi, `0%` indica allineamento al piano e un valore positivo indica anticipo;
+- *`MPC-CV` -- Cost Variance*: confronta quanto valeva a #g[preventivo] il lavoro concluso (`EV`) rispetto a quanto è costato davvero (`AC`), espresso in percentuale. Un valore positivo indica che stiamo spendendo meno del previsto per le attività completate (buona #g[efficienza]), mentre un valore negativo indica costi superiori alle stime.
+
+==== Sviluppo
+Per capire quanto l'analisi è stabile e ridurre il rischio di modifiche tardive durante progettazione e codifica, il gruppo misura quanto cambiano i #g[requisiti] nel tempo:
+- *`MPC-ISR` -- Indice di Stabilità dei #g[Requisiti]*: percentuale di #g[requisiti] rimasti invariati (né aggiunti, né modificati, né rimossi) rispetto allo #g[sprint] precedente. L'indice deve raggiungere almeno la soglia accettabile prima della #g[RTB] e mantenersi stabile durante lo sviluppo verso la #g[PB].
+
+#figure(
+  kind: table,
+  supplement: [Tabella],
+  tabella_pdq(
+    (1.1fr, 2.4fr, 1.9fr, 1.6fr),
+    (center + horizon, left + horizon, center + horizon, center + horizon),
+    ([Codice], [Nome metrica], [Valore accettabile], [Valore ottimale]),
+    [`MPC-EAC`], [Estimate at Completion], [`EAC` ≤ 11.220 €], [10.659 € ≤ `EAC` ≤ 11.220 €],
+    [`MPC-SV`], [Schedule Variance], [≥ -10%], [≥ 0%],
+    [`MPC-CV`], [Cost Variance], [≥ -5%], [≥ 0%],
+    [`MPC-ISR`], [Indice di Stabilità dei #g[Requisiti]], [≥ 75%], [100%],
+  ),
+  caption: [Obiettivi di qualità per i processi primari (Fornitura e Sviluppo)]
+)
+
+=== Processi di supporto
+
+==== Documentazione
+Per mantenere i documenti chiari, scorrevoli e privi di refusi sono fissate due metriche:
+- *`MPC-IG` -- Indice Gulpease*: misura la leggibilità di un testo italiano su una scala da 0 a 100 in base alla lunghezza di parole e frasi. Un valore di almeno 40 indica una lettura adeguata anche per testi tecnici e ricchi di termini specialistici; da 60 in su la lettura diventa molto scorrevole;
+- *`MPC-CO` -- Correttezza ortografica*: numero di errori ortografici o refusi rimasti in un documento sottoposto a #g[verifica] e pubblicato. L'obiettivo è azzerarli prima di ogni integrazione nel #g[branch] `main`.
+
+==== Accertamento della qualità
+Per avere a fine #g[sprint] un quadro immediato sullo stato complessivo della qualità, il gruppo usa una metrica riassuntiva:
+- *`MPC-MS` -- Metriche soddisfatte*: percentuale di metriche di base attive nello #g[sprint] corrente (escluso l'indicatore stesso) che raggiungono almeno la rispettiva soglia accettabile.
+
+Con l'avvio dei test verranno aggiunti gli indicatori di copertura e avanzamento della #g[verifica].
+
+#figure(
+  kind: table,
+  supplement: [Tabella],
+  tabella_pdq(
+    (1.1fr, 2.5fr, 1.8fr, 1.4fr),
+    (center + horizon, left + horizon, center + horizon, center + horizon),
+    ([Codice], [Nome metrica], [Valore accettabile], [Valore ottimale]),
+    [`MPC-IG`], [Indice Gulpease], [≥ 40], [≥ 60],
+    [`MPC-CO`], [Correttezza ortografica], [0 errori], [0 errori],
+    [`MPC-MS`], [Metriche soddisfatte], [≥ 80%], [100%],
+  ),
+  caption: [Obiettivi di qualità per i processi di supporto attivi]
+)
+
+=== Processi organizzativi
+Il rispetto della pianificazione su #g[sprint] di due settimane dipende da quanto il gruppo stima bene il carico di lavoro e anticipa gli imprevisti:
+- *`MPC-VH` -- Varianza dell'impegno orario*: differenza percentuale tra le ore produttive complessive svolte nello #g[sprint] e quelle stimate a #g[preventivo] all'inizio del periodo. Scostamenti forti, in più o in meno, segnalano stime poco realistiche, carichi sbilanciati o blocchi comunicati tardi;
+- *`MPC-RI` -- Rischi non preventivati*: numero di rischi verificatisi nello #g[sprint] che non erano stati previsti a inizio periodo nel _Piano di Progetto_. Ogni nuovo rischio emerso viene poi aggiunto alla sezione rischi con le relative contromisure.
+
+#figure(
+  kind: table,
+  supplement: [Tabella],
+  tabella_pdq(
+    (1.1fr, 2.5fr, 1.8fr, 1.4fr),
+    (center + horizon, left + horizon, center + horizon, center + horizon),
+    ([Codice], [Nome metrica], [Valore accettabile], [Valore ottimale]),
+    [`MPC-VH`], [Varianza dell'impegno orario], [tra -15% e +15%], [0%],
+    [`MPC-RI`], [Rischi non preventivati], [≤ 2 per #g[sprint]], [0 per #g[sprint]],
+  ),
+  caption: [Obiettivi di qualità per i processi organizzativi]
+)
+
+== Qualità di prodotto
+Le metriche di qualità del prodotto (`MPD-*`), definite secondo lo standard *ISO/IEC 25010:2011*, verranno inserite con l'avvio del #g[PoC] e della codifica verso la #g[RTB] e la #g[PB].
