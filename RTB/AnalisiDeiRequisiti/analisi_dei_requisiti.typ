@@ -1149,6 +1149,73 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
+=== UCXX - Creazione di un promemoria <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+- *Postcondizioni:*
+  - Il promemoria è salvato e la relativa notifica è pianificata.
+- *Trigger:* Il Caregiver seleziona l'opzione per creare un promemoria.
+- *Scenario principale:*
+  + Il sistema mostra il modulo per la creazione del promemoria.
+  + Il Caregiver inserisce il titolo, la data e l'ora del promemoria e, facoltativamente, una descrizione.
+  + Il Caregiver seleziona l'opzione per ricevere una notifica senza richiesta di check.
+  + Il Caregiver conferma la creazione del promemoria.
+  + Il sistema salva il promemoria, pianifica la notifica e informa il Caregiver dell'avvenuta creazione.
+- *Scenari alternativi:*
+  - Al passo 3, il Caregiver seleziona l'opzione con richiesta di check. Il sistema registra che, dopo aver ricevuto la notifica, il destinatario dovrà indicare se l'attività è stata completata; il flusso riprende dal passo 4.
+  - Al passo 4, se uno o più dati obbligatori non sono validi, il sistema segnala i campi da correggere e consente al Caregiver di aggiornare il modulo.
+- *Scenari di errore:*
+  - Al passo 5, se si verifica un errore durante il salvataggio o la pianificazione della notifica, il sistema mostra un messaggio di errore e non conferma la creazione del promemoria.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Modifica di un promemoria <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+  - È presente un promemoria che il Caregiver può gestire.
+- *Postcondizioni:*
+  - Il promemoria contiene i dati aggiornati e le notifiche sono pianificate in base alle nuove impostazioni.
+- *Trigger:* Il Caregiver seleziona l'opzione per modificare un promemoria.
+- *Scenario principale:*
+  + Il sistema mostra il modulo di modifica precompilato con i dati del promemoria selezionato.
+  + Il Caregiver modifica uno o più dati del promemoria, inclusi titolo, data, ora, descrizione, richiesta di check o notifiche.
+  + Il Caregiver conferma le modifiche.
+  + Il sistema verifica i dati, salva le modifiche, aggiorna la pianificazione delle notifiche e informa il Caregiver dell'avvenuto aggiornamento.
+- *Scenari alternativi:*
+  - Al passo 3, il Caregiver annulla l'operazione; il sistema mantiene invariati il promemoria e le notifiche pianificate.
+  - Al passo 4, se uno o più dati non sono validi, il sistema segnala i campi da correggere e consente al Caregiver di aggiornare il modulo.
+- *Scenari di errore:*
+  - Al passo 4, se si verifica un errore durante il salvataggio o l'aggiornamento delle notifiche, il sistema mostra un messaggio di errore e mantiene i dati e la pianificazione precedenti.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Eliminazione di un promemoria <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+  - È presente un promemoria che il Caregiver può gestire.
+- *Postcondizioni:*
+  - Il promemoria è eliminato e le notifiche associate a esso sono annullate.
+- *Trigger:* Il Caregiver seleziona l'opzione per eliminare un promemoria.
+- *Scenario principale:*
+  + Il sistema mostra i dettagli del promemoria selezionato.
+  + Il Caregiver conferma l'eliminazione.
+  + Il sistema elimina il promemoria, annulla le notifiche e informa il Caregiver dell'avvenuta eliminazione.
+- *Scenari alternativi:*
+  - Al passo 2, il Caregiver annulla l'operazione; il sistema mantiene il promemoria e termina il caso d'uso.
+- *Scenari di errore:*
+  - Al passo 3, se si verifica un errore durante l'eliminazione, il sistema mostra un messaggio di errore e mantiene il promemoria e le relative notifiche pianificate.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
 #pagebreak()
 
 #set list(marker: [•])
