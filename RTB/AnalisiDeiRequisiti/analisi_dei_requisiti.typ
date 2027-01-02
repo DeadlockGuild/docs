@@ -1454,14 +1454,14 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Scenario principale:*
   + Il sistema mostra il modulo per la creazione del promemoria.
   + Il #g[Caregiver] inserisce il titolo, la data e l'ora del promemoria e, facoltativamente, una descrizione.
-  + Il #g[Caregiver] seleziona l'opzione per ricevere una notifica senza richiesta di check.
+  + Il #g[Caregiver] seleziona l'opzione per ricevere una notifica senza richiesta di conferma di completamento.
   + Il #g[Caregiver] conferma la creazione del promemoria.
   + Il sistema verifica i dati, salva il promemoria, pianifica la notifica e informa il #g[Caregiver] dell'avvenuta creazione.
 - *Scenari alternativi:*
   - Al passo 3, il #g[Caregiver] seleziona l'opzione con richiesta di conferma di completamento. Il sistema registra che, dopo aver ricevuto la notifica, il destinatario dovrà indicare se l'attività è stata completata; il flusso riprende dal passo 4.
   - Al passo 4, se uno o più dati obbligatori non sono validi, il sistema segnala l'errore e si torna al passo 2 dove il #g[Caregiver] può correggere i dati.
 - *Scenari di errore:*
-  - Al passo 5, se si verifica un errore durante il salvataggio o la pianificazione della notifica, il sistema mostra un messaggio di errore e senza salvare il promemoria né pianificare la notifica.
+  - Al passo 5, se si verifica un errore durante il salvataggio o la pianificazione della notifica, il sistema mostra un messaggio di errore senza salvare il promemoria né pianificare la notifica.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -1477,7 +1477,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* Il #g[Caregiver] seleziona l'opzione per modificare un promemoria.
 - *Scenario principale:*
   + Il sistema mostra il modulo di modifica precompilato con i dati del promemoria selezionato.
-  + Il #g[Caregiver] modifica uno o più dati del promemoria, inclusi titolo, data, ora, descrizione, richiesta di check o notifiche.
+  + Il #g[Caregiver] modifica uno o più dati del promemoria, inclusi titolo, data, ora, descrizione, richiesta di conferma di completamento o notifiche.
   + Il #g[Caregiver] conferma le modifiche.
   + Il sistema verifica i dati, salva le modifiche, aggiorna la pianificazione delle notifiche e informa il #g[Caregiver] dell'avvenuto aggiornamento.
 - *Scenari alternativi:*
