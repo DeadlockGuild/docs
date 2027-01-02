@@ -12,6 +12,7 @@
     ([0.1.0], [2026-12-31], [Carlo Nardin], [Mattia Pasquato], [
       - Prima stesura: struttura del documento, introduzione e riferimenti
       - Obiettivi di qualità di processo e di prodotto
+      - Strategia di testing: livelli e struttura delle specifiche di test
     ]),
   ),
 )
@@ -178,3 +179,28 @@ Il rispetto della pianificazione su #g[sprint] di due settimane dipende da quant
 
 == Qualità di prodotto
 Le metriche di qualità del prodotto (`MPD-*`), definite secondo lo standard *ISO/IEC 25010:2011*, verranno inserite con l'avvio del #g[PoC] e della codifica verso la #g[RTB] e la #g[PB].
+
+
+#pagebreak()
+
+
+= Strategia di verifica e validazione
+
+Le procedure operative e gli strumenti di #g[verifica] fanno parte del #g[WoW] definito nelle _Norme di Progetto_. Questa sezione descrive invece l'organizzazione dei test sul prodotto *RareCare* e raccoglie le relative specifiche man mano che vengono redatte ed eseguite.
+
+== Livelli di test
+Tutte le prove dinamiche sono progettate per essere ripetibili e automatizzate, impiegando esclusivamente *#g[mock data]* sintetici e mai dati reali di pazienti. Le attività di testing si articolano su cinque livelli:
+- *Test di Unità (`TU`)*: verificano in isolamento il funzionamento di singole funzioni, metodi o moduli;
+- *Test di Integrazione (`TI`)*: verificano la corretta interazione tra i diversi componenti e servizi del sistema;
+- *Test di Sistema (`TS`)*: verificano il comportamento complessivo della piattaforma rispetto ai #g[requisiti] funzionali, prestazionali, di sicurezza e di qualità definiti nell'_Analisi dei #g[Requisiti]_;
+- *Test di Accettazione (`TA`)*: supportano la #g[validazione] del prodotto finale sui principali flussi utente insieme alla proponente *Miriade Srl*, accertando la corrispondenza ai bisogni del #g[Capitolato]\;
+- *Test di Regressione (`TR`)*: rieseguono automaticamente i test già superati a ogni modifica del codice per accertare che gli aggiornamenti non introducano difetti su funzionalità esistenti.
+
+== Specifica e stato dei test
+Ogni test avrà un codice univoco (`<TIPO>-<NUMERO>`), una descrizione della prova, il #g[requisito] o modulo di riferimento e lo stato attuale:
+- *`NI` (Non Implementato)*: il test è stato specificato, ma non è ancora stato implementato;
+- *`I` (Implementato)*: il test è stato codificato nella suite automatica, ma non è ancora stato eseguito sulla versione corrente;
+- *`S` (Superato)*: il test è stato eseguito con esito positivo;
+- *`NS` (Non Superato)*: il test è stato eseguito ma ha dato esito negativo.
+
+Le tabelle dei *Test di Sistema (`TS`)* e dei *Test di Accettazione (`TA`)*, con il relativo tracciamento sui #g[requisiti], verranno inserite al consolidamento dell'_Analisi dei #g[Requisiti]_ verso la #g[RTB]\; quelle dei test di unità e di integrazione seguiranno con la progettazione e la codifica verso la #g[PB].
