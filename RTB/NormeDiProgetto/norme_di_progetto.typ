@@ -3,11 +3,12 @@
 #show: verbale.with(
   titolo: "Norme di Progetto",
   data: "2026-12-17",
-  versione: "0.4.0",
+  versione: "0.4.1",
   redattore: ("Mattia Pasquato", "Mattia Scomparin", "Carlo Nardin", "Giacomo Ravazzolo", "Godwin Agbleze"),
-  verificatore: ("Mattia Scomparin", "Nikola Miljanovic", "Mattia Pasquato"),
+  verificatore: ("Mattia Scomparin", "Nikola Miljanovic", "Mattia Pasquato", "Carlo Nardin"),
   destinatari: ("Gruppo DeadlockGuild", "Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
   registro_modifiche: (
+    ([0.4.1], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Corretto nome del progetto]),
     ([0.4.0], [2026-12-17], [Godwin Agbleze], [Mattia Pasquato], [- Aggiunta sezione filtro per ruolo]),
     ([0.3.3], [2026-12-14], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni minori]),
     ([0.3.2], [2026-12-12], [Giacomo Ravazzolo], [Mattia Pasquato], [- Correzioni occorrenze dei termini presenti nel glossario]),
@@ -34,7 +35,7 @@ Il documento di _Norme di Progetto_ definisce e raccoglie le regole, le convenzi
 Disporre di un insieme di norme condiviso e documentato offre al gruppo un riferimento comune da rispettare, permettendo a tutti i componenti di operare con uniformità e di portare a termine il progetto secondo criteri di #g[efficacia] ed #g[efficienza]. Poiché il modo di lavorare del gruppo evolve con l'avvio di nuove fasi e si affina con l'esperienza maturata sul campo, il documento segue un approccio *iterativo e incrementale*: viene sia esteso con nuove sezioni lungo il #g[ciclo di vita del software], sia rivisto sulle parti già redatte sulla base delle decisioni e delle retrospettive interne, fino al consolidamento delle #g[Baseline] di progetto.
 
 == Scopo del prodotto
-Il progetto ha come obiettivo la realizzazione di *RareCare Navigator* (#g[Capitolato] C5), un applicativo multipiattaforma dotato di assistente virtuale basato su #g[Intelligenza Artificiale], proposto dall'azienda *Miriade Srl* per supportare la gestione delle malattie rare e complesse, a partire dalla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III).
+Il progetto ha come obiettivo la realizzazione di *RareCare* (#g[Capitolato] C5), un applicativo multipiattaforma dotato di assistente virtuale basato su #g[Intelligenza Artificiale], proposto dall'azienda *Miriade Srl* per supportare la gestione delle malattie rare e complesse, a partire dalla *#g[Sindrome di Sanfilippo]* (Mucopolisaccaridosi di tipo III).
 
 Il sistema mira a superare la frammentazione informativa e organizzativa che le famiglie dei pazienti si trovano ad affrontare, affiancando la figura del *#g[Care Navigator]* con un insieme di strumenti integrati: un hub collaborativo per la rete di cura, un #g[Fascicolo Digitale] cifrato, la gestione delle scadenze e delle Smart Checklist per fase clinica, e un assistente conversazionale basato su architettura #g[RAG] e su fonti documentali verificate.
 

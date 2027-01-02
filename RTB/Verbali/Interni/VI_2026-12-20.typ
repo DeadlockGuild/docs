@@ -1,0 +1,176 @@
+#import "../template.typ": *
+
+#show: verbale.with(
+  titolo: "Verbale Incontro #11",
+  data: "2026-12-20",
+  versione: "0.2.0",
+  uso: "Interno",
+  redattore: "Mattia Scomparin",
+  verificatore: "Carlo Nardin",
+  destinatari: ("Prof. Tullio Vardanega", "Prof. Riccardo Cardin"),
+  riassunto: "Retrospettiva e chiusura dello Sprint 3, revisione di scadenze e milestone a valle degli incontri con la proponente, pianificazione di Sprint 4 e incontri futuri con la proponente.",
+  registro_modifiche: (
+    ([0.2.1], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Correzione minori di alcuni termini e locuzioni]),
+    ([0.2.0], [2026-12-29], [Mattia Scomparin], [Carlo Nardin], [
+      - Rielaborazione di alcuni paragrafi
+      - Correzione di refusi e errori di battitura
+      - Rimozione decisioni non fattuali
+      - Correzioni su diciture e dettagli di decisioni
+    ]),
+    ([0.1.0], [2026-12-27], [Mattia Scomparin], [Carlo Nardin], [- Prima stesura]),
+  ),
+)
+
+= Informazioni generali
+
+== Luogo e data della riunione
+
+- *Luogo*: Google Meet
+- *Data*: 2026-12-20
+- *Ora*: 09:30
+- *Durata*: 2 ore e 30 minuti
+
+== Partecipanti
+
+- Godwin Agbleze
+- Nikola Miljanovic
+- Carlo Nardin
+- Mattia Pasquato
+- Giacomo Ravazzolo
+- Mattia Scomparin
+
+= Ordine del giorno
+
++ Gestione del lavoro durante la pausa natalizia
++ Retrospettiva dello Sprint 3 e analisi delle criticità emerse
++ Consuntivo orario e chiusura dello Sprint 3
++ Revisione milestone di progetto
++ Pianificazione dello Sprint 4 e definizione delle attività
++ Definizione dei prossimi impegni del gruppo con la proponente Miriade Srl
+
+= Discussione
+
+== Gestione del lavoro durante la pausa natalizia
+
+Il gruppo ha iniziato concordando di continuare il lavoro sul progetto durante il periodo di pausa dalle lezioni, escludendo i giorni 24, 25 e 26 dicembre e il giorno 1 gennaio, ponendo l'obiettivo di arrivare al rientro con una proposta di requisiti da sottoporre a Emanuele Righetto, referente per Miriade Srl, per un confronto.
+
+== Retrospettiva dello Sprint 3 e analisi delle criticità emerse
+
+Il responsabile uscente Nikola Miljanovic prosegue poi avviando la retrospettiva dello Sprint 3, invitando i membri del gruppo ad esprimere eventuali criticità e difficoltà riscontrate.
+Sono state riportate principalmente:
+
+- *Sovraccarico del verificatore a fine Sprint*: È stato fatto notare come per questo Sprint si sia finiti per richiedere la verifica a ridosso della fine dello stesso, oberando di lavoro il verificatore negli ultimi giorni. Questo è stato riconosciuto come rischio organizzativo, in particolare riguardo alla possibilità di richieste di verifica corpose in fase di sviluppo. Il gruppo ha convenuto di cercare il più possibile di diluire le richieste di verifica all'interno dello Sprint, lasciando la libertà ai membri di fissare eventuali scadenze intermedie per le proprie task o parti delle stesse.
+- *Coordinamento e suddivisione dei compiti nello stesso ruolo*: tra gli analisti è emerso un disallineamento su come suddividere le attività preliminari al Design Sprint del 2026-12-15. In assenza di una ripartizione esplicita e di aggiornamenti tempestivi, le aspettative reciproche sull'avvio dell'analisi non si sono allineate, generando uno sbilanciamento nel lavoro svolto. Per i prossimi Sprint è emersa la necessità di concordare chiaramente fin da subito la divisione delle attività e di confrontarsi in anticipo in caso di dubbi o blocchi.
+
+#fonte_decisione(
+  [D25], [Aggiungere al Piano di Progetto come rischio organizzativo la possibilità di caricare eccessivamente di lavoro i verificatori.],
+)
+
+== Consuntivo orario e chiusura dello Sprint 3
+
+L'incontro prosegue con l'aggiornamento della dashboard, registrando il consuntivo orario dello Sprint 3 (2026-12-03 - 2026-12-20) e confrontando le stime con il lavoro effettivo svolto da ciascun ruolo. Rimangono ancora esclusi i ruoli di Programmatore e Progettista.
+
+- *Responsabile* (Nikola Miljanovic): 3 ore stimate, 2 ore effettive;
+- *Amministratori* (Godwin Agbleze, Giacomo Ravazzolo): 10 ore stimate complessive, 2 ore effettive per Godwin Agbleze e 5 ore effettive per Giacomo Ravazzolo (7 totali);
+- *Analisti* (Carlo Nardin, Mattia Scomparin): 8 ore stimate complessive, 4 ore effettive per Carlo Nardin, 1 ora effettiva per Mattia Scomparin (5 totali);
+- *Verificatore* (Mattia Pasquato): 4 ore stimate, 4 ore effettive.
+
+Nel complesso, lo Sprint 3 totalizza 18 ore effettive a fronte di 25 ore stimate. Lo scostamento è legato principalmente all'attesa del Design Sprint del 2026-12-15, che ha rallentato le attività di analisi per evitare di produrre materiale poi da scartare, a cui si è aggiunta la difficoltà di coordinamento tra gli analisti emersa in retrospettiva. L'estensione dello Sprint al 2026-12-20 ha comunque permesso di iniziare a rielaborare gli spunti del Design Sprint, rimandando ad un incontro dedicato la loro discussione e la definizione definitiva della versione condivisa su cui basare l'analisi. Per quanto riguarda gli amministratori, la differenza nella rendicontazione dipende da alcune attività che si sono rivelate più onerose del previsto per uno dei due.
+
+== Revisione milestone di progetto
+
+A fronte dei rallentamenti causati dal Design Sprint, il gruppo ha deciso di rivedere le milestone di progetto, in quanto incompatibili con le tempistiche necessarie a soddisfarle. Le milestone di presentazione dei requisiti alla proponente sono state spostate a gennaio: la presentazione del primo lotto di requisiti è scalata al 2027-01-08 (era 2026-12-18), mentre la presentazione dei requisiti completi al 2027-01-21 (era 2027-01-15). Le milestone successive sono rimaste invariate, ma il gruppo si riserva di valutare ulteriori cambiamenti in base all'andamento dello Sprint.
+
+== Pianificazione dello Sprint 4 e definizione delle attività
+
+Con la chiusura, Sprint 3 lascia il posto allo Sprint 4, pianificato dal 2026-12-21 al 2027-01-07. Applicando la rotazione dei ruoli e i correttivi emersi nella retrospettiva, il gruppo ha definito la seguente assegnazione e stima oraria (per un totale di 37 ore complessive):
+
+- *Responsabile*: Mattia Pasquato (2 ore stimate);
+- *Amministratore*: Mattia Scomparin (5 ore stimate);
+- *Analisti*: Godwin Agbleze, Nikola Miljanovic e Giacomo Ravazzolo (20 ore stimate complessive);
+- *Verificatore*: Carlo Nardin (10 ore stimate);
+- *Progettista* e *Programmatore*: non assegnati in questo Sprint (0 ore).
+
+Le attività si concentreranno sull'espandere l'Analisi dei Requisiti sulla base di quanto deciso nell'incontro del 2026-12-22, organizzato per costruire la versione definitiva del prodotto a partire dalle varie opzioni presentate e analizzate nel Design Sprint, in coerenza con il capitolato. Sarà inoltre necessario rivedere i Casi d'Uso già redatti a fronte delle nuove indicazioni del prof. Cardin. Proseguirà, infine, l'aggiornamento di Glossario, Norme di Progetto e Piano di Progetto, e verrà avviata la stesura del Piano di Qualifica, a carico del verificatore.
+
+#fonte_decisione(
+  [D26], [Proseguire con l'Analisi dei Requisiti.]
+)
+#fonte_decisione(
+  [D27], [Correggere Casi d'Uso in base alle nuove specifiche.]
+)
+#fonte_decisione(
+  [D28], [Proseguire con la stesura di Glossario, Norme di Progetto e Piano di Progetto.]
+)
+
+
+== Definizione dei prossimi impegni del gruppo con la proponente Miriade Srl
+
+Il responsabile entrante Mattia Pasquato, d'accordo con il gruppo, decide di contattare Miriade Srl già il giorno successivo (2026-12-21) per richiedere un colloquio di confronto sui requisiti prodotti durante il periodo natalizio, puntando ad ottenerlo il prima possibile, idealmente il 2027-01-07 o il 2027-01-08 appena la proponente rientra dalle ferie natalizie. Viene anche preventivato un incontro coincidente con la seconda milestone di presentazione dei requisiti (2027-01-21), a seguito di un affinamento dei requisiti già presentati. A questi riscontri, seguirà un confronto con il prof. Cardin riguardo la conformità dei requisiti analizzati.
+
+#fonte_decisione(
+  [D29], [Mandare e-mail a Miriade Srl per pianificare l'incontro di confronto sui requisiti analizzati.]
+)
+
+= Tracciamento Azioni
+
+#tabella_decisioni(
+  (id: [D25], azioni: (
+    (azione: [Aggiornare il Piano di Progetto con i nuovi rischi emersi in retrospettiva], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2027-01-06]),
+  )),
+  (id: [D26], azioni: (
+    (azione: [Proseguire con la stesura dell'Analisi dei Requisiti], issue: [#issue(155)], ass: [Godwin Agbleze, Nikola Miljanovic, Giacomo Ravazzolo], ver: [Carlo Nardin], scad: [2027-01-06]),
+  )),
+  (id: [D27], azioni: (
+    (azione: [Revisionare l'Analisi dei Requisiti tenendo conto delle nuove specifiche sui Casi d'Uso], issue: [#issue(163)], ass: [Godwin Agbleze, Nikola Miljanovic], ver: [Carlo Nardin], scad: [2027-01-06]),
+  )),
+  (id: [D28], azioni: (
+    (azione: [Continuare il Piano di Progetto], issue: [#issue(157)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2027-01-06]),
+  )),
+  (id: [D29], azioni: (
+    (azione: [Inviare e-mail a Miriade Srl per organizzare i prossimi incontri], issue: [#issue(154)], ass: [Mattia Pasquato], ver: [Carlo Nardin], scad: [2026-12-21]),
+  )),
+)
+
+#pagebreak()
+
+= Tracciamento Decisioni Precedenti
+
+#tabella_decisioni_precedenti(
+  (id: [D11], azioni: (
+    (azione: [Revisione flusso di versionamento documenti], issue: [#issue(93)], stato: [In Corso]),
+  )),
+  (id: [D16], azioni: (
+    (azione: [Proseguimento della redazione del Piano di Progetto], issue: [#issue(123)], stato: [Completato]),
+  )),
+  (id: [D17], azioni: (
+    (azione: [Proseguire il documento Analisi dei Requisiti per integrare nuovi requisiti nel documento], issue: [#issue(122)], stato: [Completato]),
+    (azione: [Integrare le nuove decisioni nelle Norme di Progetto], issue: [#issue(118)], stato: [Completato]),
+  )),
+  (id: [D18], azioni: (
+    (azione: [Integrare i nuovi termini nel Glossario], issue: [#issue(91)], stato: [Completato]),
+    (azione: [Redigere il Diario di Bordo del 2026-12-14], issue: [#issue(121)], stato: [Completato]),
+    (azione: [Adeguare la marcatura dei termini di glossario nei documenti], issue: [#issue(103)], stato: [Completato]),
+    (azione: [Aggiustamenti allo strumento di redazione documentale], issue: [#issue(120)], stato: [Completato]),
+  )),
+  (id: [D19], azioni: (
+    (azione: [Aggiungere la sezione introduttiva del glossario], issue: [#issue(91)], stato: [Completato]),
+  )),
+  (id: [D20], azioni: (
+    (azione: [Uniformare le sezioni comuni presenti nei documenti], issue: [#issue(133)], stato: [In Attesa]),
+  )),
+  (id: [D21], azioni: (
+    (azione: [Adottare la denominazione RareCare nei documenti], issue: [#issue(147)], stato: [In Attesa]),
+  )),
+  (id: [D22], azioni: (
+    (azione: [Redazione e impostazione del Piano di Qualifica], issue: [#issue(144)], stato: [In Corso]),
+  )),
+  (id: [D23], azioni: (
+    (azione: [Riorganizzare e uniformare i template documentali nella repository], issue: [#issue(131)], stato: [In Attesa]),
+  )),
+  (id: [D24], azioni: (
+    (azione: [Aggiornare la dashboard a seguito dell’estensione dello Sprint 3], issue: [#issue(148)], stato: [In Corso]),
+  ))
+)
+
+*Prossimo incontro:* 2026-12-22 alle 18:00 su Google Meet.
