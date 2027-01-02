@@ -1424,6 +1424,25 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   caption: [Diagramma dei #g[casi d'uso] UCXX, UCXX, UCXX e UCXX],
 ) <fig_ucxx>
 
+=== UCXX - Visualizzazione del calendario <ucxx>
+- *#g[Attore] principale:* #g[Caregiver]
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione ed è #g[Caregiver] del paziente selezionato.
+- *Postcondizioni:*
+  - Il #g[Caregiver] visualizza nel calendario i promemoria del paziente selezionato.
+- *Trigger:* Il #g[Caregiver] seleziona l'opzione per visualizzare il calendario del paziente.
+- *Scenario principale:*
+  + Il sistema recupera i promemoria associati al paziente selezionato.
+  + Il sistema mostra i promemoria nel calendario.
+- *Scenari alternativi:*
+  - Al passo 1, se il paziente non ha promemoria, il sistema mostra il calendario vuoto.
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore durante il recupero dei promemoria, il sistema mostra un messaggio di errore e non carica il calendario.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
 === UCXX - Creazione di un promemoria <ucxx>
 - *#g[Attore] principale:* #g[Caregiver]
 - *#g[Attori] secondari:* -
@@ -1485,6 +1504,26 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Scenari alternativi:* -
 - *Scenari di errore:*
   - Al passo 3, se si verifica un errore durante l'eliminazione, il sistema mostra un messaggio di errore e mantiene il promemoria e le relative notifiche pianificate.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Completamento di un promemoria <ucxx>
+- *#g[Attore] principale:* #g[Caregiver]
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione ed è #g[Caregiver] del paziente selezionato.
+  - Il #g[Caregiver] ha selezionato un promemoria esistente del paziente.
+- *Postcondizioni:*
+  - Il promemoria è registrato come completato.
+- *Trigger:* Il #g[Caregiver] seleziona l'opzione per confermare il completamento di un promemoria.
+- *Scenario principale:*
+  + Il sistema mostra i dettagli del promemoria che richiede conferma.
+  + Il #g[Caregiver] conferma che l'attività associata al promemoria è stata completata.
+  + Il sistema registra il promemoria come completato e informa il #g[Caregiver] dell'avvenuto aggiornamento.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se si verifica un errore durante la registrazione del completamento, il sistema mostra un messaggio di errore e mantiene il promemoria da completare.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
