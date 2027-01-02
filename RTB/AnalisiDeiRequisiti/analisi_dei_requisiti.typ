@@ -9,6 +9,15 @@
 // Funzione di utilità per indicare i termini presenti nel Glossario
 #let g(term) = [#term#sub[*G*]]
 
+// Funzione di utilità per segnare gli slot per diagrammi/disegni UML futuri
+#let placeholder(testo) = block(
+  width: 100%,
+  inset: 16pt,
+  radius: 4pt,
+  fill: rgb("#f8e6d9"),
+  stroke: (paint: rgb("#c85815"), dash: "dashed"),
+)[#align(center)[*Diagramma da inserire:* #testo]]
+
 #align(center)[
   #v(1cm)
 
@@ -24,22 +33,22 @@
   
   #text(size: 28pt, font: "Montserrat", weight: 800, fill: rgb("#c85815"))[Analisi dei Requisiti] \
   #v(0.5cm)
-  #text(size: 14pt)[Data: 2026-12-29] \
-  #text(size: 14pt)[Versione: 0.5.4]
+  #text(size: 14pt)[Data: 2026-12-30] \
+  #text(size: 14pt)[Versione: 0.6.2]
   
-  #v(1.5cm)
+  #v(0.5cm)
   #grid(
     columns: (1fr, 1fr),
     align: (right, left),
     inset: (x: 10pt, y: 5pt),
     row-gutter: 0.7em,
     text(weight: "bold")[Uso:], [Esterno],
-    text(weight: "bold")[Redattori:], [Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo \ Mattia Scomparin],
+    text(weight: "bold")[Redattori:], [Mattia Scomparin \ Nikola Miljanovic \ Godwin Agbleze \ Carlo Nardin \ Mattia Pasquato \ Giacomo Ravazzolo],
     text(weight: "bold")[Verificatori:], [Mattia Scomparin \ Nikola Miljanovic \ Mattia Pasquato \ Carlo Nardin],
     text(weight: "bold")[Destinatari:], [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Miriade Srl],
   )
   
-  #v(1.0cm)
+  #v(0.8cm)
   #line(length: 100%, stroke: 1.5pt + rgb("#c85815"))
   #v(1.0cm)
 ]
@@ -67,13 +76,23 @@
     columns: (0.7fr, 1.5fr, 2fr, 2fr, 4fr),
     align: horizon + left,
     table.header([*Ver.*], [*Data*], [*Redattore*], [*Verificatore*], [*Descrizione*]),
-    [0.5.4], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [- Corretto nome del progetto],
-    [0.5.3], [2026-12-29], [Giacomo Ravazzolo], [Carlo Nardin], [
+    [0.6.2], [2026-12-30], [Nikola Miljanovic], [Carlo Nardin], [
     - Correzioni minori],
-    [0.5.2], [2026-12-28], [Giacomo Ravazzolo], [Carlo Nardin], [
+    [0.6.1], [2026-12-30], [Mattia Scomparin], [Carlo Nardin], [
+    - Corretto nome del progetto],
+    [0.6.0], [2026-12-30], [Nikola Miljanovic], [Carlo Nardin], [
+    - Aggiunta dei casi d'uso su dati anagrafici, MFA e gestione del consenso GDPR
+    - Riordino e rinumerazione dei casi d'uso da UC1 a UC48 con aggiornamento dei riferimenti
+    - Riallineamento di scenari alternativi e scenari di errore nei casi d'uso
+    - Inserimento dei placeholder per i diagrammi aggiornati e correzioni minori di formattazione],
+    [0.5.4], [2026-12-29], [Giacomo Ravazzolo], [Carlo Nardin], [
+    - Correzioni minori],
+    [0.5.3], [2026-12-28], [Giacomo Ravazzolo], [Carlo Nardin], [
     - Correzione della sezione 2.2.1
     - Correzione della sezione 2.3
     - Correzione della sezione 3.2],
+    [0.5.2], [2026-12-28], [Godwin Agbleze], [Carlo Nardin], [
+    - Aggiunta campo scenari d'errore a casi d'uso da UC1 a UC20 e correzione testuale scenari alternativi],
     [0.5.1], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
     - Correzioni ai casi d'uso da UC26 a UC40],
     [0.5.0], [2026-12-19], [Carlo Nardin], [Mattia Pasquato], [
@@ -104,13 +123,13 @@
   strong(it)
 }
 #outline(title: [Indice], indent: auto)
-#pagebreak()
+#pagebreak(weak: true)
 
 #outline(
     title: [Elenco delle immagini],
     target: figure.where(kind: image),
   )
-#pagebreak()
+#pagebreak(weak: true)
 
 = Introduzione
 
@@ -246,115 +265,193 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
     - *#g[Caregiver]*: familiare o tutore che ha la responsabilità del paziente e ne gestisce la rete di cura. Eredita da Membro della rete di cura.
 - *Servizio di autenticazione:* servizio esterno di gestione delle identità e di verifica a più fattori, con cui il sistema interagisce per registrare e autenticare gli utenti.
 
-
 == Elenco dei Casi d'uso
+#set list(marker: ([•], [◦]))
 === UC1 - Registrazione dell'utente <uc1>
 #figure(
-  image("/assets/use_cases/UC1-UC4.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC1, UC2, UC3 e UC4],
+  placeholder("UC1-UC7"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC1, UC2, UC3, UC4, UC5, UC6 e UC7],
 ) <fig_uc1>
 
-- *#g[Attore] principale:* Utente non registrato
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - L'utente ha accesso all'applicazione web.
+  - L'utente ha accesso all'applicazione.
   - L'utente non possiede un account.
 - *Postcondizioni:*
-  - Il sistema ha creato un account associato all'indirizzo email indicato.
+  - Il sistema ha creato un account associato all'indirizzo email indicato e ha salvato nome e cognome nel profilo dell'utente.
   - L'account è stato attivato tramite la verifica dell'indirizzo email.
+  - Il consenso dell'utente al trattamento dei dati è salvato nel sistema con data e ora di conferma.
 - *Trigger:* L'utente seleziona l'opzione di registrazione per creare un account.
 - *Scenario principale:*
   + Il sistema mostra il modulo di registrazione.
-  + L'utente inserisce il proprio indirizzo email (#link(<uc2>)[UC2]).
-  + L'utente inserisce la password (#link(<uc3>)[UC3]).
+  + L'utente inserisce il proprio nome (#link(<uc2>)[UC2]).
+  + L'utente inserisce il proprio cognome (#link(<uc3>)[UC3]).
+  + L'utente inserisce il proprio indirizzo email (#link(<uc4>)[UC4]).
+  + L'utente inserisce la password (#link(<uc5>)[UC5]).
+  + L'utente accetta l'informativa sulla privacy prestando il consenso al trattamento dei dati sanitari (#link(<uc6>)[UC6]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che i campi siano compilati e in un formato valido.
   + Il sistema invia i dati al servizio di autenticazione, che verifica che l'indirizzo email non sia già associato a un account.
-  + Il servizio di autenticazione crea l'account in attesa di verifica e invia all'utente un'email contenente un link di conferma.
+  + Il servizio di autenticazione crea l'account all'indirizzo email fornito, salva il nome e il cognome dell'utente associandoli al profilo e invia all'utente un'email contenente un link di verifica.
   + Il sistema informa l'utente che l'email di conferma è stata inviata.
   + L'utente apre il link di conferma ricevuto via email.
   + Il servizio di autenticazione verifica il link e attiva l'account.
+  + Il sistema salva il consenso al trattamento dei dati, associandolo all'account dell'utente con data e ora di conferma.
   + Il sistema informa l'utente che la registrazione è stata completata.
 - *Scenari alternativi:*
-  - Al passo 5, se l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 2 dove l'utente può correggerlo.
-  - Al passo 5, se la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 3 dove l'utente può correggerla.
-  - Al passo 5, se ci sono campi obbligatori mancanti, il sistema segnala l'errore e si torna al passo 2.
-  - Al passo 6, se l'indirizzo email è già associato a un account, il sistema informa l'utente e il #g[caso d'uso] termina.
-  - Al passo 10, se l'utente apre un link di conferma scaduto, l'account resta non attivo e si procede con #link(<uc4>)[UC4].
+  - Al passo 8, se il nome o il cognome non sono in un formato valido, il sistema segnala l'errore e si torna al passo 2 dove l'utente può correggerli.
+  - Al passo 8, se l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 4 dove l'utente può correggerlo.
+  - Al passo 8, se la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 5 dove l'utente può correggerla.
+  - Al passo 8, se ci sono campi obbligatori mancanti, il sistema segnala l'errore e si torna al passo 2.
+  - Al passo 8, se l'informativa sulla privacy non è stata accettata, il sistema segnala l'errore e si torna al passo 6.
+- *Scenari di errore:*
+  - Al passo 9, se l'indirizzo email è già associato a un account, il sistema informa l'utente e il #g[caso d'uso] termina.
+  - Al passo 13, se l'utente apre un link di conferma scaduto, l'account resta non attivo e si procede con #link(<uc7>)[UC7].
 - *Inclusioni:* 
-  - #link(<uc2>)[UC2 - Inserimento indirizzo email durante la registrazione]
-  - #link(<uc3>)[UC3 - Inserimento password durante la registrazione]
-- *Estensioni:* 
-  - #link(<uc4>)[UC4 - Registrazione fallita]
+  - #link(<uc2>)[UC2 - Inserimento del nome durante la registrazione]
+  - #link(<uc3>)[UC3 - Inserimento del cognome durante la registrazione]
+  - #link(<uc4>)[UC4 - Inserimento indirizzo email durante la registrazione]
+  - #link(<uc5>)[UC5 - Inserimento password durante la registrazione]
+  - #link(<uc6>)[UC6 - Presa visione dell'informativa e consenso al trattamento dei dati]
+- *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC2 - Inserimento indirizzo email durante la registrazione <uc2>
-- *#g[Attore] principale:* Utente non registrato
+=== UC2 - Inserimento del nome durante la registrazione <uc2>
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 2.
-  - Il sistema mostra all'utente il campo email nel modulo di registrazione.
+  - Il sistema mostra all'utente il campo per il nome nel modulo di registrazione.
 - *Postcondizioni:*
-  - Il sistema ha acquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc1>)[UC1].
-- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] raggiunge il passo 2 e richiede all'utente l'inserimento dell'indirizzo email.
+  - Il sistema ha acquisito il nome indicato dall'utente, che verrà verificato da #link(<uc1>)[UC1].
+- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] raggiunge il passo 2 e richiede all'utente l'inserimento del nome.
 - *Scenario principale:*
-  + Il sistema mostra il campo per l'inserimento dell'indirizzo email.
-  + L'utente non registrato inserisce il proprio indirizzo email.
-  + Il sistema acquisisce il dato inserito nel campo email del modulo di registrazione.
+  + Il sistema mostra il campo per l'inserimento del nome.
+  + L'utente inserisce il proprio nome.
+  + Il sistema acquisisce il dato inserito nel campo nome del modulo di registrazione.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo per l'indirizzo email vuoto o inserisce un indirizzo non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati inviati.
+  - Al passo 2, se l'utente lascia il campo per il nome vuoto o inserisce un valore non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 8, durante la verifica dei dati inviati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC3 - Inserimento password durante la registrazione <uc3>
-- *#g[Attore] principale:* Utente non registrato
+=== UC3 - Inserimento del cognome durante la registrazione <uc3>
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 3.
-  - Il sistema mostra all'utente il campo password nel modulo di registrazione.
+  - Il sistema mostra all'utente il campo per il cognome nel modulo di registrazione.
 - *Postcondizioni:*
-  - Il sistema ha acquisito la password indicata dall'utente, che verrà verificata da #link(<uc1>)[UC1].
-- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] ha raggiunto il passo 3 e richiede all'utente di inserire la password.
+  - Il sistema ha acquisito il cognome indicato dall'utente, che verrà verificato da #link(<uc1>)[UC1].
+- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] raggiunge il passo 3 e richiede all'utente l'inserimento del cognome.
 - *Scenario principale:*
-  + Il sistema mostra il campo per l'inserimento della password nel modulo di registrazione.
-  + L'utente non registrato inserisce la password.
-  + Il sistema acquisisce il dato inserito nel campo password del modulo di registrazione.
+  + Il sistema mostra il campo per l'inserimento del cognome.
+  + L'utente inserisce il proprio cognome.
+  + Il sistema acquisisce il dato inserito nel campo cognome del modulo di registrazione.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 5, durante la verifica dei dati.
+  - Al passo 2, se l'utente lascia il campo per il cognome vuoto o inserisce un valore non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 8, durante la verifica dei dati inviati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC4 - Registrazione fallita <uc4>
-- *#g[Attore] principale:* Utente non registrato
+=== UC4 - Inserimento indirizzo email durante la registrazione <uc4>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 4.
+  - Il sistema mostra all'utente il campo email nel modulo di registrazione.
+- *Postcondizioni:*
+  - Il sistema ha acquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc1>)[UC1].
+- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] raggiunge il passo 4 e richiede all'utente l'inserimento dell'indirizzo email.
+- *Scenario principale:*
+  + Il sistema mostra il campo per l'inserimento dell'indirizzo email.
+  + L'utente inserisce il proprio indirizzo email.
+  + Il sistema acquisisce il dato inserito nel campo email del modulo di registrazione.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo per l'indirizzo email vuoto o inserisce un indirizzo non valido, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 8, durante la verifica dei dati inviati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC5 - Inserimento password durante la registrazione <uc5>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 5.
+  - Il sistema mostra all'utente il campo password nel modulo di registrazione.
+- *Postcondizioni:*
+  - Il sistema ha acquisito la password indicata dall'utente, che verrà verificata da #link(<uc1>)[UC1].
+- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] ha raggiunto il passo 5 e richiede all'utente di inserire la password.
+- *Scenario principale:*
+  + Il sistema mostra il campo per l'inserimento della password nel modulo di registrazione.
+  + L'utente inserisce la password.
+  + Il sistema acquisisce il dato inserito nel campo password del modulo di registrazione.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc1>)[UC1] al passo 8, durante la verifica dei dati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC6 - Presa visione dell'informativa e consenso al trattamento dei dati <uc6>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc1>)[UC1] è in esecuzione ed è giunto al passo 6.
+  - Il sistema mostra all'utente il campo per la visione e l'accettazione dell'informativa sulla privacy.
+  - L'utente non ha ancora accettato l'informativa sulla privacy e sul trattamento dei dati prevista dal #g[GDPR].
+- *Postcondizioni:*
+  - Il sistema ha acquisito l'accettazione dell'informativa sulla privacy da parte dell'utente.
+- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] raggiunge il passo 6 e invita l'utente a leggere e confermare l'informativa sulla privacy come richiesto dal #g[GDPR].
+- *Scenario principale:*
+  + Il sistema mostra all'utente l'informativa sul trattamento dei dati.
+  + L'utente accetta l'informativa sulla privacy prestando il consenso al trattamento dei dati sanitari.
+  + Il sistema acquisisce l'accettazione al trattamento dei dati.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente rifiuta di prestare il consenso richiesto per il trattamento dei dati, il sistema non registra il consenso, informa l'utente che senza accettare l'informativa non è possibile usare l'applicazione e segnala l'errore in #link(<uc1>)[UC1] al passo 8, durante la verifica dei dati inviati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC7 - Registrazione fallita <uc7>
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - #link(<uc1>)[UC1] è in esecuzione e ha raggiunto il passo 10.
+  - #link(<uc1>)[UC1] è in esecuzione e ha raggiunto il passo 13.
   - Il link di conferma inviato all'utente è scaduto.
 - *Postcondizioni:*
   - La registrazione non viene completata e l'account non viene attivato.
   - I dati della registrazione non confermata non sono più utilizzabili, così l'utente può registrarsi di nuovo con lo stesso indirizzo email.
-- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] ha raggiunto il passo 10 e l'utente apre il link di conferma dopo la sua scadenza.
+- *Trigger:* Lo scenario principale di #link(<uc1>)[UC1] ha raggiunto il passo 13 e l'utente apre il link di conferma dopo la sua scadenza.
 - *Scenario principale:*
   + Il servizio di autenticazione segnala al sistema che il link di conferma è scaduto. 
   + Il sistema informa l'utente, con un messaggio di errore, che la registrazione non è stata completata.
-  + Il sistema offre all'utente la possibilità di avviare una nuova registrazione.
+  + Il sistema invalida la procedura di creazione account e offre all'utente la possibilità di avviare una nuova registrazione.
 - *Scenari alternativi:* - 
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* - 
 - *Generalizzazioni:* -
 
-=== UC5 - Autenticazione dell'utente <uc5>
+#pagebreak(weak: true)
+
+=== UC8 - Autenticazione dell'utente <uc8>
 #figure(
-  image("/assets/use_cases/UC5-UC8.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC5, UC6, UC7 e UC8],
+  placeholder("UC8-UC11"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC8, UC9, UC10 e UC11],
 ) <fig_uc2>
 
-- *#g[Attore] principale:* Utente non autenticato
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - L'utente ha accesso all'applicazione web.
+  - L'utente ha accesso all'applicazione.
   - L'utente possiede un account attivo.
   - L'utente non dispone di una #g[sessione] di autenticazione già attiva sul dispositivo in uso.
 - *Postcondizioni:*
@@ -363,70 +460,72 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* L'utente seleziona l'opzione di accesso all'applicazione.
 - *Scenario principale:*
   + Il sistema mostra il modulo di accesso.
-  + L'utente non autenticato inserisce il proprio indirizzo email (#link(<uc6>)[UC6]).
-  + L'utente non autenticato inserisce la password (#link(<uc7>)[UC7]).
+  + L'utente inserisce il proprio indirizzo email (#link(<uc9>)[UC9]).
+  + L'utente inserisce la password (#link(<uc10>)[UC10]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che i campi siano compilati e in un formato valido.
-  + Il sistema invia le credenziali al servizio di autenticazione, che verifica che corrispondano a un account esistente.
-  + Il sistema richiede all'utente il secondo fattore di verifica.
-  + L'utente inserisce il secondo fattore di verifica.
-  + Il servizio di autenticazione verifica il secondo fattore e conferma l'identità dell'utente.
+  + Il sistema invia le credenziali al servizio di autenticazione, che verifica che corrispondano a un account esistente e controlla se per l'utente è prevista la verifica a più fattori.
   + Il sistema consente l'accesso e mostra l'interfaccia corrispondente al ruolo dell'utente.
-- *Scenari alternativi:* 
+- *Scenari alternativi:*
   - Al passo 5, se un campo è vuoto o l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 2.
-  - Al passo 5, se la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 3.
-  - Al passo 6, se le credenziali non corrispondono a nessun account, l'accesso viene negato e si procede con #link(<uc8>)[UC8].
-  - Al passo 9, se il secondo fattore è errato o scaduto, l'accesso viene negato e si procede con #link(<uc8>)[UC8].
-- *Inclusioni:* 
-  - #link(<uc6>)[UC6 - Inserimento indirizzo email durante l'autenticazione]
-  - #link(<uc7>)[UC7 - Inserimento password durante l'autenticazione]
-- *Estensioni:* 
-  - #link(<uc8>)[UC8 - Autenticazione fallita]
+  - Al passo 5, se la password non rispetta i criteri richiesti, il sistema segnala un errore generico e si torna al passo 3.
+  - Al passo 6, se l'account richiede la verifica a più fattori, il sistema richiede il secondo fattore di verifica, l'utente lo inserisce e il servizio di autenticazione ne verifica la validità confermando l'identità prima di proseguire al passo 7.
+  - Al passo 6, se il consenso al trattamento dei dati risulta revocato (#link(<uc32>)[UC32]), il sistema avvia la riaccettazione del consenso (#link(<uc33>)[UC33]) prima di proseguire al passo 7.
+- *Scenari di errore:*
+  - Al passo 6, se le credenziali non corrispondono a nessun account, l'accesso viene negato e si procede con #link(<uc11>)[UC11].
+  - Al passo 6, nel caso in cui sia richiesto il secondo fattore di verifica e il codice inserito risulti errato o scaduto, l'accesso viene negato e si procede con #link(<uc11>)[UC11].
+- *Inclusioni:*
+  - #link(<uc9>)[UC9 - Inserimento indirizzo email durante l'autenticazione]
+  - #link(<uc10>)[UC10 - Inserimento password durante l'autenticazione]
+- *Estensioni:*
+  - #link(<uc33>)[UC33 - Riaccettazione del consenso al trattamento dei dati personali]
 - *Generalizzazioni:* -
 
-=== UC6 - Inserimento indirizzo email durante l'autenticazione <uc6>
-- *#g[Attore] principale:* Utente non autenticato
+=== UC9 - Inserimento indirizzo email durante l'autenticazione <uc9>
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc5>)[UC5] è in esecuzione ed è giunto al passo 2.
+  - #link(<uc8>)[UC8] è in esecuzione ed è giunto al passo 2.
   - Il sistema mostra all'utente il campo per l'indirizzo email.
 - *Postcondizioni:*
-  - Il sistema ha acquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc5>)[UC5].
-- *Trigger:* #link(<uc5>)[UC5] giunge al passo 2 e richiede l'inserimento dell'indirizzo email.
+  - Il sistema ha acquisito l'indirizzo email indicato dall'utente, che verrà verificato da #link(<uc8>)[UC8].
+- *Trigger:* #link(<uc8>)[UC8] giunge al passo 2 e richiede l'inserimento dell'indirizzo email.
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento dell'indirizzo email.
-  + L'utente non autenticato inserisce il proprio indirizzo email.
+  + L'utente inserisce il proprio indirizzo email.
   + Il sistema acquisisce il dato inserito nel campo per l'indirizzo email.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc8>)[UC8] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC7 - Inserimento password durante l'autenticazione <uc7>
-- *#g[Attore] principale:* Utente non autenticato
+=== UC10 - Inserimento password durante l'autenticazione <uc10>
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc5>)[UC5] è in esecuzione ed è giunto al passo 3.
+  - #link(<uc8>)[UC8] è in esecuzione ed è giunto al passo 3.
   - Il sistema mostra all'utente il campo per l'inserimento della password.
 - *Postcondizioni:*
-  - Il sistema ha acquisito la password indicata dall'utente, che verrà verificata da #link(<uc5>)[UC5].
-- *Trigger:* #link(<uc5>)[UC5] giunge al passo 3 e richiede l'inserimento della password.
+  - Il sistema ha acquisito la password indicata dall'utente, che verrà verificata da #link(<uc8>)[UC8].
+- *Trigger:* #link(<uc8>)[UC8] giunge al passo 3 e richiede l'inserimento della password.
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento della password.
-  + L'utente non autenticato inserisce la password.
+  + L'utente inserisce la password.
   + Il sistema acquisisce il dato inserito nel campo password.
 - *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc5>)[UC5] al passo 5, durante la verifica dei dati.
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore generico viene segnalato da #link(<uc8>)[UC8] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC8 - Autenticazione fallita <uc8>
-- *#g[Attore] principale:* Utente non autenticato
+=== UC11 - Autenticazione fallita <uc11>
+- *#g[Attore] principale:* Utente
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - #link(<uc5>)[UC5] è in esecuzione.
+  - #link(<uc8>)[UC8] è in esecuzione.
   - La verifica dell'identità dell'utente non ha avuto esito positivo (credenziali non corrispondenti o secondo fattore di autenticazione non superato).
 - *Postcondizioni:*
   - L'utente non è stato autenticato e non ha accesso alla piattaforma.
@@ -437,14 +536,16 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + Il sistema mostra all'utente un messaggio di errore generico, senza indicare quale dato sia errato.
   + Il sistema ripresenta il modulo di accesso.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC9 - Logout dall'applicazione <uc9>
+=== UC12 - Logout dall'applicazione <uc12>
 #figure(
-  image("/assets/use_cases/UC9.png", width: 80%),
-  caption: [Diagramma del #g[caso d'uso] UC9],
+  placeholder("UC12"),
+  kind: image,
+  caption: [Diagramma del #g[caso d'uso] UC12],
 ) <fig_uc3>
 
 - *#g[Attore] principale:* Utente autenticato
@@ -461,15 +562,240 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + Il sistema ripresenta il modulo di accesso per effettuare il login.
 - *Scenari alternativi:* 
   - Al passo 1, se la #g[sessione] risulta già scaduta o non più valida, il sistema informa l'utente che la #g[sessione] era già terminata e mostra il modulo di accesso. 
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC10 - Modifica della password <uc10>
+#pagebreak(weak: true)
+
+=== UC13 - Recupero della password <uc13>
 #figure(
-  image("/assets/use_cases/UC10-UC15.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC10, UC11, UC12, UC13, UC14 e UC15],
+  placeholder("UC13-UC17"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC13, UC14, UC15, UC16 e UC17],
 ) <fig_uc4>
+
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* Servizio di autenticazione
+- *Precondizioni:*
+  - L'utente è registrato ma non è autenticato.
+- *Postcondizioni:*
+  - La password precedente non è più valida e l'utente può accedere con quella nuova.
+  - L'utente rimane non autenticato e nella schermata del modulo di accesso.
+- *Trigger:* L'utente seleziona l'opzione di recupero della password nel modulo di accesso.
+- *Scenario principale:*
+  + Il sistema mostra il modulo per il recupero della password.
+  + Il sistema chiede all'utente di inserire il proprio indirizzo email.
+  + L'utente inserisce il proprio indirizzo email nel campo apposito (#link(<uc14>)[UC14]).
+  + L'utente conferma l'invio dei dati.
+  + Il sistema verifica che il campo sia compilato e che l'indirizzo email sia in un formato valido.
+  + Il sistema invia l'indirizzo email inserito dall'utente al servizio di autenticazione.
+  + Il servizio di autenticazione verifica l'email dell'utente e invia a tale indirizzo un codice #g[OTP].
+  + Il sistema informa l'utente che riceverà un codice #g[OTP] per il recupero della password.
+  + L'utente inserisce nel campo opportuno il codice #g[OTP] ricevuto (#link(<uc15>)[UC15]).
+  + L'utente inserisce nel campo opportuno la nuova password (#link(<uc16>)[UC16]).
+  + L'utente conferma l'invio dei dati.
+  + Il sistema verifica che i campi siano compilati e che la nuova password rispetti i criteri richiesti.
+  + Il sistema invia al servizio di autenticazione il codice #g[OTP] e la nuova password inseriti dall'utente.
+  + Il servizio di autenticazione verifica che il codice #g[OTP] sia valido e sostituisce la password dell'account con quella nuova.
+  + Il servizio di autenticazione comunica al sistema l'esito positivo del recupero della password.
+  + Il sistema informa l'utente che la password è stata reimpostata e ripresenta il modulo di accesso.
+- *Scenari alternativi:* 
+  - Al passo 5, se il campo è vuoto o l'indirizzo email non è in un formato valido, il sistema segnala l'errore e si torna al passo 3.
+  - Al passo 7, se l'indirizzo email non è associato a nessun account, il servizio di autenticazione lo comunica al sistema, che informa l'utente con un messaggio di errore generico e si torna al passo 3.
+  - Al passo 12, se il campo del codice #g[OTP] è vuoto, il sistema segnala l'errore e si torna al passo 9.
+  - Al passo 12, se il campo della nuova password è vuoto o la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 10.
+- *Scenari di errore:* 
+  - Al passo 14, se il codice #g[OTP] non è valido (errato o scaduto), si procede con #link(<uc17>)[UC17].
+- *Inclusioni:* 
+  - #link(<uc14>)[UC14 - Inserimento indirizzo email durante il recupero password]
+  - #link(<uc15>)[UC15 - Inserimento codice OTP]
+  - #link(<uc16>)[UC16 - Inserimento della nuova password durante il recupero]
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC14 - Inserimento indirizzo email durante il recupero password <uc14>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc13>)[UC13] è in esecuzione ed è giunto al passo 3.
+  - Il sistema mostra all'utente il campo per l'inserimento dell'indirizzo email nel modulo di recupero della password.
+- *Postcondizioni:*
+  - Il sistema ha acquisito l'indirizzo email inserito dall'utente, che verrà verificato da #link(<uc13>)[UC13].
+- *Trigger:* #link(<uc13>)[UC13] giunge al passo 3 e richiede l'inserimento dell'indirizzo email per il recupero della password.
+- *Scenario principale:*
+  + Il sistema mostra il campo per l'indirizzo email nel modulo di recupero della password.
+  + L'utente inserisce il proprio indirizzo email.
+  + Il sistema acquisisce il dato inserito nel campo dedicato all'indirizzo email.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc13>)[UC13] al passo 5, durante la verifica dei dati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC15 - Inserimento codice OTP <uc15>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc13>)[UC13] è in esecuzione ed è giunto al passo 9.
+  - Il sistema mostra all'utente il campo per il codice #g[OTP].
+- *Postcondizioni:*
+  - Il sistema ha acquisito il codice #g[OTP] inserito dall'utente, che verrà verificato dal servizio di autenticazione tramite #link(<uc13>)[UC13].
+- *Trigger:* #link(<uc13>)[UC13] giunge al passo 9 e richiede l'inserimento del codice #g[OTP].
+- *Scenario principale:*
+  + Il sistema mostra all'utente il campo per l'inserimento del codice #g[OTP] nel modulo di recupero della password.
+  + L'utente inserisce il codice #g[OTP].
+  + Il sistema acquisisce il dato inserito nel campo del modulo di recupero password.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc13>)[UC13] al passo 12, durante la verifica dei dati.
+  - Al passo 2, se il codice inserito non è valido, l'errore viene segnalato da #link(<uc13>)[UC13] al passo 14, durante la verifica del servizio di autenticazione.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC16 - Inserimento della nuova password durante il recupero <uc16>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc13>)[UC13] è in esecuzione ed è giunto al passo 10.
+  - Il sistema mostra all'utente il campo per la nuova password.
+- *Postcondizioni:*
+  - Il sistema ha acquisito la nuova password inserita dall'utente, che verrà verificata da #link(<uc13>)[UC13].
+- *Trigger:* #link(<uc13>)[UC13] giunge al passo 10 e richiede l'inserimento della nuova password.
+- *Scenario principale:*
+  + Il sistema mostra il campo per l'inserimento della nuova password nel modulo di recupero della password.
+  + L'utente inserisce la nuova password.
+  + Il sistema acquisisce il dato inserito nel campo del modulo di recupero della password.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc13>)[UC13] al passo 12, durante la verifica dei dati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC17 - Recupero password fallito <uc17>
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* Servizio di autenticazione
+- *Precondizioni:*
+  - #link(<uc13>)[UC13] è in esecuzione ed è giunto al passo 14.
+  - Il codice #g[OTP] inserito dall'utente non è valido (errato o scaduto).
+- *Postcondizioni:*
+  - La password dell'account non è stata modificata e l'utente rimane non autenticato.
+  - L'utente può avviare di nuovo il recupero a partire dal passo 2 di #link(<uc13>)[UC13].
+- *Trigger:* Il servizio di autenticazione comunica al sistema che il codice #g[OTP] inserito dall'utente non è valido.
+- *Scenario principale:*
+  + Il servizio di autenticazione interrompe la procedura di recupero della password e segnala l'errore al sistema.
+  + Il sistema informa l'utente, con un messaggio di errore, che il recupero password non è andato a buon fine.
+  + Il sistema ripresenta il modulo di recupero della password e si torna al passo 2 di #link(<uc13>)[UC13].
+- *Scenari alternativi:* -
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+#pagebreak(weak: true)
+
+=== UC18 - Visualizzazione del profilo utente <uc18>
+#figure(
+  placeholder("UC18-UC21"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC18, UC19, UC20 e UC21],
+) <fig_uc5>
+
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+- *Postcondizioni:*
+  - Il sistema mostra i dati anagrafici e di contatto del profilo dell'utente, l'indirizzo email di accesso, gli eventuali ruoli ricoperti nelle reti di cura dei pazienti a cui è collegato e lo stato dell'autenticazione a più fattori (MFA attiva/disattiva).
+- *Trigger:* L'utente autenticato seleziona l'opzione per visualizzare il proprio profilo personale.
+- *Scenario principale:*
+  + Il sistema recupera i dati anagrafici e di contatto del profilo, l'indirizzo email di accesso, gli eventuali ruoli associati all'utente nelle reti di cura a cui partecipa e lo stato della MFA.
+  + Il sistema mostra all'utente la schermata del profilo personale.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero dei dati del profilo, il sistema mostra un messaggio di errore e lascia l'utente nella schermata precedente.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC19 - Modifica dei dati del profilo utente <uc19>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+  - L'utente si trova nella schermata del proprio profilo personale (#link(<uc18>)[UC18]).
+- *Postcondizioni:*
+  - I dati anagrafici e di contatto del profilo dell'utente sono stati aggiornati nel sistema con i nuovi valori inseriti.
+- *Trigger:* L'utente autenticato seleziona l'opzione di modifica dei dati del profilo.
+- *Scenario principale:*
+  + Il sistema mostra il modulo di modifica compilato con i dati anagrafici e di contatto eventualmente già presenti nel profilo.
+  + L'utente autenticato modifica i campi desiderati.
+  + L'utente conferma il salvataggio delle modifiche.
+  + Il sistema verifica che tutti i campi obbligatori siano compilati e in un formato valido.
+  + Il sistema salva i nuovi dati anagrafici e di contatto del profilo dell'utente.
+  + Il sistema informa l'utente che il profilo è stato aggiornato e mostra i dati aggiornati.
+- *Scenari alternativi:*
+  - Al passo 2, l'utente modifica il proprio nome (#link(<uc20>)[UC20]).
+  - Al passo 2, l'utente modifica il proprio cognome (#link(<uc21>)[UC21]).
+  - Al passo 4, se uno o più campi obbligatori sono vuoti o contengono valori non validi, il sistema non salva le modifiche, segnala l'errore indicando i campi da correggere e si torna al passo 2.
+- *Scenari di errore:*
+  - Al passo 5, se si verifica un errore durante il salvataggio, il sistema mostra un messaggio di errore e lascia invariati i dati del profilo.
+- *Inclusioni:* -
+- *Estensioni:*
+  - #link(<uc20>)[UC20 - Modifica del nome]
+  - #link(<uc21>)[UC21 - Modifica del cognome]
+- *Generalizzazioni:* -
+
+=== UC20 - Modifica del nome <uc20>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc19>)[UC19] è in esecuzione ed è giunto al passo 2.
+  - Il sistema mostra all'utente il campo del nome precompilato nel modulo di modifica del profilo.
+- *Postcondizioni:*
+  - Il sistema ha acquisito il nuovo nome inserito dall'utente, che verrà verificato e salvato da #link(<uc19>)[UC19].
+- *Trigger:* L'utente autenticato interviene sul campo del nome nel modulo di modifica del profilo.
+- *Scenario principale:*
+  + L'utente autenticato inserisce il nuovo nome nel campo dedicato.
+  + Il sistema acquisisce il nuovo valore nel modulo di modifica del profilo.
+- *Scenari alternativi:*
+  - Al passo 1, se l'utente lascia il campo del nome vuoto o inserisce un valore non valido, l'errore viene segnalato da #link(<uc19>)[UC19] al passo 4, durante la verifica dei dati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC21 - Modifica del cognome <uc21>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc19>)[UC19] è in esecuzione ed è giunto al passo 2.
+  - Il sistema mostra all'utente il campo del cognome precompilato nel modulo di modifica del profilo.
+- *Postcondizioni:*
+  - Il sistema ha acquisito il nuovo cognome inserito dall'utente, che verrà verificato e salvato da #link(<uc19>)[UC19].
+- *Trigger:* L'utente autenticato interviene sul campo del cognome nel modulo di modifica del profilo.
+- *Scenario principale:*
+  + L'utente autenticato inserisce il nuovo cognome nel campo dedicato.
+  + Il sistema acquisisce il nuovo valore nel modulo di modifica del profilo.
+- *Scenari alternativi:*
+  - Al passo 1, se l'utente lascia il campo del cognome vuoto o inserisce un valore non valido, l'errore viene segnalato da #link(<uc19>)[UC19] al passo 4, durante la verifica dei dati.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+#pagebreak(weak: true)
+
+=== UC22 - Modifica della password <uc22>
+#figure(
+  placeholder("UC22-UC27"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC22, UC23, UC24, UC25, UC26 e UC27],
+) <fig_uc6>
 
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* Servizio di autenticazione
@@ -481,9 +807,9 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* L'utente seleziona l'opzione di modifica della password del proprio account.
 - *Scenario principale:*
   + Il sistema mostra il modulo di modifica della password.
-  + L'utente autenticato inserisce la vecchia password (#link(<uc11>)[UC11]).
-  + L'utente autenticato inserisce la nuova password (#link(<uc12>)[UC12]).
-  + L'utente autenticato inserisce di nuovo la nuova password per confermarla (#link(<uc13>)[UC13]).
+  + L'utente autenticato inserisce la vecchia password (#link(<uc23>)[UC23]).
+  + L'utente autenticato inserisce la nuova password (#link(<uc24>)[UC24]).
+  + L'utente autenticato inserisce di nuovo la nuova password per confermarla (#link(<uc25>)[UC25]).
   + L'utente conferma l'invio dei dati.
   + Il sistema verifica che i campi siano compilati, che la nuova password rispetti i criteri richiesti e che coincida con la sua conferma.
   + Il sistema invia al servizio di autenticazione i dati inseriti dall'utente.
@@ -493,315 +819,195 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Scenari alternativi:* 
   - Al passo 6, se l'utente lascia un campo vuoto, il sistema segnala l'errore e si torna al passo 2.
   - Al passo 6, se la nuova password non rispetta i criteri richiesti o non coincide con la sua conferma, il sistema segnala l'errore e si torna al passo 3.
-  - Al passo 8, se la vecchia password inserita dall'utente non è corretta, si procede con #link(<uc14>)[UC14].
-  - Al passo 8, se la nuova password coincide con la vecchia, si procede con #link(<uc15>)[UC15].
+- *Scenari di errore:*
+  - Al passo 8, se la vecchia password inserita dall'utente non è corretta, si procede con #link(<uc26>)[UC26].
+  - Al passo 8, se la nuova password coincide con la vecchia, si procede con #link(<uc27>)[UC27].
 - *Inclusioni:* 
-  - #link(<uc11>)[UC11 - Inserimento della vecchia password]
-  - #link(<uc12>)[UC12 - Inserimento della nuova password]
-  - #link(<uc13>)[UC13 - Conferma della nuova password]
-- *Estensioni:* 
-  - #link(<uc14>)[UC14 - Vecchia password errata]
-  - #link(<uc15>)[UC15 - Vecchia e nuova password coincidenti]
+  - #link(<uc23>)[UC23 - Inserimento della vecchia password]
+  - #link(<uc24>)[UC24 - Inserimento della nuova password]
+  - #link(<uc25>)[UC25 - Conferma della nuova password]
+- *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC11 - Inserimento della vecchia password <uc11>
+=== UC23 - Inserimento della vecchia password <uc23>
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 2.
+  - #link(<uc22>)[UC22] è in esecuzione ed è giunto al passo 2.
   - Il sistema mostra all'utente il campo per inserire la vecchia password.
 - *Postcondizioni:*
-  - Il sistema ha acquisito la vecchia password inserita dall'utente, che verrà verificata dal servizio di autenticazione tramite #link(<uc10>)[UC10].
-- *Trigger:* #link(<uc10>)[UC10] giunge al passo 2 e richiede l'inserimento della vecchia password.
+  - Il sistema ha acquisito la vecchia password inserita dall'utente, che verrà verificata dal servizio di autenticazione tramite #link(<uc22>)[UC22].
+- *Trigger:* #link(<uc22>)[UC22] giunge al passo 2 e richiede l'inserimento della vecchia password.
 - *Scenario principale:*
   + Il sistema mostra all'utente il campo per l'inserimento della vecchia password nel modulo di modifica della password.
   + L'utente autenticato inserisce la vecchia password nel campo indicato.
   + Il sistema acquisisce il dato inserito nel campo della vecchia password nel modulo di modifica della password.
-- *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto e non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc22>)[UC22] al passo 6, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC12 - Inserimento della nuova password <uc12>
+=== UC24 - Inserimento della nuova password <uc24>
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 3.
+  - #link(<uc22>)[UC22] è in esecuzione ed è giunto al passo 3.
   - Il sistema mostra all'utente il campo per la nuova password.
 - *Postcondizioni:*
-  - Il sistema ha acquisito la nuova password inserita dall'utente, che verrà verificata da #link(<uc10>)[UC10].
-- *Trigger:* #link(<uc10>)[UC10] giunge al passo 3 e richiede l'inserimento della nuova password.
+  - Il sistema ha acquisito la nuova password inserita dall'utente, che verrà verificata da #link(<uc22>)[UC22].
+- *Trigger:* #link(<uc22>)[UC22] giunge al passo 3 e richiede l'inserimento della nuova password.
 - *Scenario principale:*
   + Il sistema mostra il campo per l'inserimento della nuova password nel modulo di modifica della password.
   + L'utente autenticato inserisce la nuova password.
   + Il sistema acquisisce il dato inserito nel campo della nuova password nel modulo di modifica della password. 
-- *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc22>)[UC22] al passo 6, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC13 - Conferma della nuova password <uc13>
+=== UC25 - Conferma della nuova password <uc25>
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 4.
+  - #link(<uc22>)[UC22] è in esecuzione ed è giunto al passo 4.
   - Il sistema mostra all'utente il campo per la conferma della nuova password.
 - *Postcondizioni:*
-  - Il sistema ha acquisito la conferma della nuova password inserita dall'utente, che verrà confrontata con la nuova password da #link(<uc10>)[UC10].
-- *Trigger:* #link(<uc10>)[UC10] giunge al passo 4 e richiede all'utente di inserire di nuovo la nuova password.
+  - Il sistema ha acquisito la conferma della nuova password inserita dall'utente, che verrà confrontata con la nuova password da #link(<uc22>)[UC22].
+- *Trigger:* #link(<uc22>)[UC22] giunge al passo 4 e richiede all'utente di inserire di nuovo la nuova password.
 - *Scenario principale:*
   + Il sistema mostra all'utente il campo per la conferma della nuova password nel modulo di modifica della password.
   + L'utente autenticato inserisce di nuovo la nuova password.
   + Il sistema acquisisce il dato inserito nel campo di conferma nel modulo di modifica della password. 
-- *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto o non soddisfa i criteri stabiliti, l'errore viene segnalato da #link(<uc10>)[UC10] al passo 6, durante la verifica dei dati.
+- *Scenari alternativi:*
+  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non coincide con la nuova password, l'errore viene segnalato da #link(<uc22>)[UC22] al passo 6, durante la verifica dei dati.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC14 - Vecchia password errata <uc14>
+=== UC26 - Vecchia password errata <uc26>
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 8.
+  - #link(<uc22>)[UC22] è in esecuzione ed è giunto al passo 8.
   - La vecchia password inserita dall'utente non corrisponde a quella attuale dell'account.
 - *Postcondizioni:*
   - La password dell'account dell'utente non è stata cambiata. 
-  - L'utente può reinserire i dati nel modulo di modifica della password, a partire dal passo 2 di #link(<uc10>)[UC10].
+  - L'utente può reinserire i dati nel modulo di modifica della password, a partire dal passo 2 di #link(<uc22>)[UC22].
 - *Trigger:* Il servizio di autenticazione comunica al sistema che la vecchia password non è corretta. 
 - *Scenario principale:*
   + Il servizio di autenticazione interrompe la modifica della password e segnala l'errore al sistema.
   + Il sistema informa l'utente, con un messaggio di errore, che la vecchia password non è corretta.
-  + Il sistema ripresenta il modulo di modifica della password e si torna al passo 2 di #link(<uc10>)[UC10].
+  + Il sistema ripresenta il modulo di modifica della password e si torna al passo 2 di #link(<uc22>)[UC22].
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC15 - Vecchia e nuova password coincidenti <uc15>
+=== UC27 - Vecchia e nuova password coincidenti <uc27>
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - #link(<uc10>)[UC10] è in esecuzione ed è giunto al passo 8.
+  - #link(<uc22>)[UC22] è in esecuzione ed è giunto al passo 8.
   - La nuova password inserita dall'utente coincide con quella vecchia.
 - *Postcondizioni:*
   - La password dell'account dell'utente non è stata cambiata.
-  - L'utente può inserire una nuova password diversa, a partire dal passo 3 di #link(<uc10>)[UC10].
+  - L'utente può inserire una nuova password diversa, a partire dal passo 3 di #link(<uc22>)[UC22].
 - *Trigger:* Il servizio di autenticazione comunica al sistema che la nuova password coincide con la vecchia.
 - *Scenario principale:*
   + Il servizio di autenticazione interrompe la modifica della password e segnala l'errore al sistema.
   + Il sistema informa l'utente, con un messaggio di errore, che la nuova password deve essere diversa da quella vecchia.
-  + Il sistema ripresenta il modulo di modifica della password e si torna al passo 3 di #link(<uc10>)[UC10].
+  + Il sistema ripresenta il modulo di modifica della password e si torna al passo 3 di #link(<uc22>)[UC22].
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC16 - Recupero della password <uc16>
+#pagebreak(weak: true)
+
+=== UC28 - Attivazione dell'autenticazione a più fattori (MFA) <uc28>
 #figure(
-  image("/assets/use_cases/UC16-UC20.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC16, UC17, UC18, UC19 e UC20],
-) <fig_uc5>
-
-- *#g[Attore] principale:* Utente non autenticato
-- *#g[Attori] secondari:* Servizio di autenticazione
-- *Precondizioni:*
-  - L'utente è registrato ma non è autenticato.
-- *Postcondizioni:*
-  - La password precedente non è più valida e l'utente può accedere con quella nuova.
-  - L'utente rimane non autenticato e nella schermata del modulo di accesso.
-- *Trigger:* L'utente non autenticato seleziona l'opzione di recupero della password nel modulo di accesso.
-- *Scenario principale:*
-  + Il sistema mostra il modulo per il recupero della password.
-  + Il sistema chiede all'utente non autenticato di inserire il proprio indirizzo email.
-  + L'utente inserisce il proprio indirizzo email nel campo apposito (#link(<uc17>)[UC17]).
-  + L'utente conferma l'invio dei dati.
-  + Il sistema verifica che il campo sia compilato e che l'indirizzo email sia in un formato valido.
-  + Il sistema invia l'indirizzo email inserito dall'utente al servizio di autenticazione.
-  + Il servizio di autenticazione verifica l'email dell'utente e invia a tale indirizzo un codice #g[OTP].
-  + Il sistema informa l'utente che riceverà un codice #g[OTP] per il recupero della password.
-  + L'utente inserisce nel campo opportuno il codice #g[OTP] ricevuto (#link(<uc18>)[UC18]).
-  + L'utente inserisce nel campo opportuno la nuova password (#link(<uc19>)[UC19]).
-  + L'utente conferma l'invio dei dati.
-  + Il sistema verifica che i campi siano compilati e che la nuova password rispetti i criteri richiesti.
-  + Il sistema invia al servizio di autenticazione il codice #g[OTP] e la nuova password inseriti dall'utente non autenticato.
-  + Il servizio di autenticazione verifica che il codice #g[OTP] sia valido e sostituisce la password dell'account con quella nuova.
-  + Il servizio di autenticazione comunica al sistema l'esito positivo del recupero della password.
-  + Il sistema informa l'utente che la password è stata reimpostata e ripresenta il modulo di accesso.
-- *Scenari alternativi:* 
-  - Al passo 5, se il campo è vuoto o l'indirizzo email non è in formato valido, il sistema segnala l'errore e si ritorna al passo 3.
-  - Al passo 7, se l'indirizzo email non è associato a nessun account, il servizio di autenticazione lo comunica al sistema, che informa l'utente con un messaggio di errore generico e si torna al passo 3.
-  - Al passo 12, se il campo del codice #g[OTP] è vuoto, il sistema segnala l'errore e si torna al passo 9.
-  - Al passo 12, se il campo della nuova password è vuoto o la password non rispetta i criteri richiesti, il sistema segnala l'errore e si torna al passo 10.
-  - Al passo 14, se il codice #g[OTP] non è valido (errato o scaduto), si procede con #link(<uc20>)[UC20].
-- *Inclusioni:* 
-  - #link(<uc17>)[UC17 - Inserimento indirizzo email durante il recupero password]
-  - #link(<uc18>)[UC18 - Inserimento codice OTP]
-  - #link(<uc19>)[UC19 - Inserimento della nuova password durante il recupero]
-- *Estensioni:* 
-  - #link(<uc20>)[UC20 - Recupero password fallito]
-- *Generalizzazioni:* -
-
-=== UC17 - Inserimento indirizzo email durante il recupero password <uc17>
-- *#g[Attore] principale:* Utente non autenticato
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 3.
-  - Il sistema mostra all'utente il campo per l'inserimento dell'indirizzo email nel modulo di recupero della password.
-- *Postcondizioni:*
-  - Il sistema ha acquisito l'indirizzo email inserito dall'utente, che verrà verificato da #link(<uc16>)[UC16].
-- *Trigger:* #link(<uc16>)[UC16] giunge al passo 3 e richiede l'inserimento dell'indirizzo email per il recupero della password.
-- *Scenario principale:*
-  + Il sistema mostra il campo per l'indirizzo email nel modulo di recupero della password.
-  + L'utente non autenticato inserisce il proprio indirizzo email.
-  + Il sistema acquisisce il dato inserito nel campo dedicato all'indirizzo email.
-- *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce un indirizzo email non valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 5, durante la verifica dei dati.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC18 - Inserimento codice OTP <uc18>
-- *#g[Attore] principale:* Utente non autenticato
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 9.
-  - Il sistema mostra all'utente il campo per il codice #g[OTP].
-- *Postcondizioni:*
-  - Il sistema ha acquisito il codice #g[OTP] inserito dall'utente, che verrà verificato dal servizio di autenticazione tramite #link(<uc16>)[UC16].
-- *Trigger:* #link(<uc16>)[UC16] giunge al passo 9 e richiede l'inserimento del codice #g[OTP].
-- *Scenario principale:*
-  + Il sistema mostra all'utente il campo per l'inserimento del codice #g[OTP] nel modulo di recupero della password.
-  + L'utente non autenticato inserisce il codice #g[OTP].
-  + Il sistema acquisisce il dato inserito nel campo del modulo di recupero password.
-- *Scenari alternativi:* 
-  - Al passo 2, se l'utente lascia il campo vuoto, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
-  - Al passo 2, se il codice inserito non è valido, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 14, durante la verifica del servizio di autenticazione.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC19 - Inserimento della nuova password durante il recupero <uc19>
-- *#g[Attore] principale:* Utente non autenticato
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 10.
-  - Il sistema mostra all'utente il campo per la nuova password.
-- *Postcondizioni:*
-  - Il sistema ha acquisito la nuova password inserita dall'utente, che verrà verificata da #link(<uc16>)[UC16].
-- *Trigger:* #link(<uc16>)[UC16] giunge al passo 10 e richiede l'inserimento della nuova password.
-- *Scenario principale:*
-  + Il sistema mostra il campo per l'inserimento della nuova password nel modulo di recupero della password.
-  + L'utente non autenticato inserisce la nuova password.
-  + Il sistema acquisisce il dato inserito nel campo del modulo di recupero della password.
-- *Scenari alternativi:*
-  - Al passo 2, se l'utente lascia il campo vuoto o inserisce una password che non rispetta i criteri richiesti, l'errore viene segnalato da #link(<uc16>)[UC16] al passo 12, durante la verifica dei dati.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC20 - Recupero password fallito <uc20>
-- *#g[Attore] principale:* Utente non autenticato
-- *#g[Attori] secondari:* Servizio di autenticazione
-- *Precondizioni:*
-  - #link(<uc16>)[UC16] è in esecuzione ed è giunto al passo 14.
-  - Il codice #g[OTP] inserito dall'utente non è valido (errato o scaduto).
-- *Postcondizioni:*
-  - La password dell'account non è stata modificata e l'utente rimane non autenticato.
-  - L'utente può avviare di nuovo il recupero a partire dal passo 2 di #link(<uc16>)[UC16].
-- *Trigger:* Il servizio di autenticazione comunica al sistema che il codice #g[OTP], inserito dall'utente, non è valido.
-- *Scenario principale:*
-  + Il servizio di autenticazione interrompe la procedura di recupero della password e segnala l'errore al sistema.
-  + Il sistema informa l'utente, con un messaggio di errore, che il recupero password non è andato a buon fine.
-  + Il sistema ripresenta il modulo di recupero della password e si torna al passo 2 di #link(<uc16>)[UC16].
-- *Scenari alternativi:* -
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC21 - Visualizzazione del profilo utente <uc21>
-#figure(
-  image("/assets/use_cases/UC21-UC22.png", width: 85%),
-  caption: [Diagramma dei #g[casi d'uso] UC21 e UC22],
-) <fig_uc6>
-
-- *#g[Attore] principale:* Utente autenticato
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - L'utente è autenticato nell'applicazione.
-- *Postcondizioni:*
-  - Il sistema mostra all'utente i dati anagrafici e di contatto del proprio profilo, l'indirizzo email di accesso e gli eventuali ruoli ricoperti nelle reti di cura dei pazienti a cui è collegato.
-- *Trigger:* L'utente autenticato seleziona l'opzione per visualizzare il proprio profilo personale.
-- *Scenario principale:*
-  + Il sistema recupera i dati anagrafici e di contatto del profilo, l'indirizzo email di accesso e gli eventuali ruoli associati all'utente nelle reti di cura a cui partecipa.
-  + Il sistema mostra all'utente la schermata del profilo personale.
-- *Scenari alternativi:* -
-- *Scenari di errore:*
-  - Al passo 1, se si verifica un errore nel recupero dei dati del profilo, il sistema mostra un messaggio di errore e lascia l'utente nella schermata precedente.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC22 - Modifica dei dati del profilo utente <uc22>
-- *#g[Attore] principale:* Utente autenticato
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - L'utente è autenticato nell'applicazione.
-  - L'utente si trova nella schermata del proprio profilo personale (#link(<uc21>)[UC21]).
-- *Postcondizioni:*
-  - I dati anagrafici e di contatto del profilo dell'utente sono stati aggiornati nel sistema con i nuovi valori inseriti.
-- *Trigger:* L'utente autenticato seleziona l'opzione di modifica dei dati del profilo.
-- *Scenario principale:*
-  + Il sistema mostra il modulo di modifica compilato con i dati anagrafici e di contatto eventualmente già presenti nel profilo.
-  + L'utente autenticato modifica i campi desiderati.
-  + L'utente conferma il salvataggio delle modifiche.
-  + Il sistema verifica che tutti i campi obbligatori siano compilati e in un formato valido.
-  + Il sistema salva i nuovi dati anagrafici e di contatto del profilo dell'utente.
-  + Il sistema informa l'utente che il profilo è stato aggiornato e mostra i dati aggiornati.
-- *Scenari alternativi:* -
-- *Scenari di errore:*
-  - Al passo 4, se uno o più campi obbligatori sono vuoti o contengono valori non validi, il sistema non salva le modifiche, segnala l'errore indicando i campi da correggere e si torna al passo 2.
-  - Al passo 5, se si verifica un errore durante il salvataggio, il sistema mostra un messaggio di errore e lascia invariati i dati del profilo.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC23 - Presa visione dell'informativa e consenso al trattamento dei dati <uc23>
-#figure(
-  image("/assets/use_cases/UC23-UC25.png", width: 95%),
-  caption: [Diagramma dei #g[casi d'uso] UC23, UC24 e UC25],
+  placeholder("UC28-UC29"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC28 e UC29],
 ) <fig_uc7>
 
 - *#g[Attore] principale:* Utente autenticato
-- *#g[Attori] secondari:* -
+- *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
-  - L'utente ha effettuato l'accesso all'applicazione.
-  - L'utente non ha ancora accettato l'informativa sulla privacy e sul trattamento dei dati prevista dal #g[GDPR] (ad esempio al primo accesso).
+  - L'utente è autenticato nell'applicazione.
+  - L'utente si trova nella sezione di gestione del proprio profilo o delle impostazioni di sicurezza dell'account.
+  - L'autenticazione a più fattori non è attualmente attiva sull'account dell'utente.
 - *Postcondizioni:*
-  - Il consenso dell'utente al trattamento dei dati è salvato nel sistema con data e ora di conferma.
-  - L'utente può accedere alle funzionalità dell'applicazione.
-- *Trigger:* Subito dopo l'accesso, il sistema rileva che per l'account dell'utente non è ancora registrato un consenso attivo.
+  - L'autenticazione a più fattori è attiva sull'account dell'utente presso il servizio di autenticazione.
+  - La verifica a più fattori viene richiesta a partire dal successivo accesso (#link(<uc8>)[UC8]).
+- *Trigger:* L'utente autenticato seleziona l'opzione per attivare l'autenticazione a più fattori nelle impostazioni del proprio account.
 - *Scenario principale:*
-  + Il sistema mostra all'utente l'informativa sulla privacy e sul trattamento dei dati.
-  + L'utente autenticato accetta l'informativa prestando il proprio consenso e conferma la scelta.
-  + Il sistema salva il consenso associandolo all'account dell'utente con data e ora di conferma.
-  + Il sistema mostra la schermata iniziale dell'applicazione.
-- *Scenari alternativi:* -
+  + Il sistema avvia la procedura di configurazione della MFA tramite il servizio di autenticazione.
+  + Il servizio di autenticazione genera i parametri di configurazione del secondo fattore e li trasmette al sistema.
+  + Il sistema mostra all'utente le istruzioni per configurare il secondo fattore e richiede l'inserimento di un codice di verifica per completare l'attivazione.
+  + L'utente configura il secondo fattore, inserisce il codice di verifica ricevuto e conferma l'attivazione.
+  + Il sistema verifica che il campo del codice di verifica sia compilato e lo invia al servizio di autenticazione.
+  + Il servizio di autenticazione verifica la validità del codice, attiva la MFA sull'account e comunica l'esito positivo al sistema.
+  + Il sistema aggiorna lo stato della MFA nelle impostazioni dell'account e informa l'utente che l'autenticazione a più fattori è stata attivata.
+- *Scenari alternativi:*
+  - Al passo 5, se il campo del codice di verifica è vuoto, il sistema segnala l'errore lasciando la MFA disattivata e si torna al passo 4.
+  - Al passo 6, se il codice di verifica inserito è errato o scaduto, il servizio di autenticazione rifiuta l'attivazione e comunica l'esito negativo al sistema, che segnala l'errore lasciando la MFA disattivata e permette all'utente di riprovare dal passo 4.
 - *Scenari di errore:*
-  - Al passo 2, se l'utente rifiuta di prestare il consenso richiesto per il trattamento dei dati, il sistema non registra il consenso, informa l'utente che senza accettare l'informativa non è possibile usare l'applicazione e termina la #g[sessione], riportandolo alla schermata di accesso.
+  - Al passo 1 o al passo 6, se si verifica un errore di comunicazione con il servizio di autenticazione, il sistema informa l'utente con un messaggio di errore e lascia la MFA disattivata.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC24 - Richiesta di esportazione dei dati personali <uc24>
+=== UC29 - Disattivazione dell'autenticazione a più fattori (MFA) <uc29>
+- *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* Servizio di autenticazione
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+  - L'utente si trova nella sezione di gestione del proprio profilo o delle impostazioni di sicurezza dell'account.
+  - L'autenticazione a più fattori è attualmente attiva sull'account dell'utente.
+- *Postcondizioni:*
+  - L'autenticazione a più fattori è disattivata sull'account dell'utente presso il servizio di autenticazione.
+  - La verifica a più fattori non viene più richiesta a partire dal successivo accesso (#link(<uc8>)[UC8]).
+- *Trigger:* L'utente autenticato seleziona l'opzione per disattivare l'autenticazione a più fattori nelle impostazioni del proprio account.
+- *Scenario principale:*
+  + Il sistema verifica che l'utente non ricopra un ruolo professionale per il quale la MFA è obbligatoria.
+  + Il sistema chiede all'utente di confermare l'operazione inserendo la propria password e un codice del secondo fattore di verifica.
+  + L'utente inserisce le credenziali richieste e conferma la disattivazione.
+  + Il sistema verifica che i campi delle credenziali siano compilati e invia la richiesta al servizio di autenticazione.
+  + Il servizio di autenticazione verifica la validità delle credenziali, disattiva la MFA sull'account e comunica l'esito positivo al sistema.
+  + Il sistema aggiorna lo stato della MFA nelle impostazioni dell'account e informa l'utente che l'autenticazione a più fattori è stata disattivata.
+- *Scenari alternativi:*
+  - Al passo 4, se i campi delle credenziali sono vuoti, il sistema segnala l'errore senza disattivare la MFA e si torna al passo 3.
+  - Al passo 5, se le credenziali di conferma inserite non sono corrette, il servizio di autenticazione comunica l'esito negativo al sistema, che informa l'utente con un messaggio di errore mantenendo la MFA attiva e permette di riprovare dal passo 3.
+- *Scenari di errore:*
+  - Al passo 1, se l'utente ricopre un ruolo professionale per il quale la MFA è obbligatoria, il sistema impedisce la disattivazione, mantiene la MFA attiva e mostra un messaggio di errore.
+  - Al passo 5, se si verifica un errore di comunicazione con il servizio di autenticazione, il sistema informa l'utente con un messaggio di errore e lascia la MFA attiva.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+#pagebreak(weak: true)
+
+=== UC30 - Richiesta di esportazione dei dati personali <uc30>
+#figure(
+  placeholder("UC30-UC32"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC30, UC31 e UC32],
+) <fig_uc8>
+
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione.
 - *Postcondizioni:*
-  - Il sistema ha creato un file con i dati personali del proprio profilo e lo ha reso disponibile per lo scaricamento.
+  - Il sistema ha creato un file con i dati personali del profilo dell'utente e lo ha reso disponibile per lo scaricamento.
 - *Trigger:* L'utente autenticato seleziona l'opzione per esportare i propri dati personali dalle impostazioni dell'account.
 - *Scenario principale:*
   + Il sistema mostra un riepilogo dell'operazione di esportazione dei dati personali del profilo e chiede conferma all'utente.
@@ -815,15 +1021,15 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC25 - Richiesta di cancellazione dell'account e dei dati personali <uc25>
+=== UC31 - Richiesta di cancellazione dell'account e dei dati personali <uc31>
 - *#g[Attore] principale:* Utente autenticato
 - *#g[Attori] secondari:* Servizio di autenticazione
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione.
 - *Postcondizioni:*
-  - L'account dell'utente è stato eliminato dal servizio di autenticazione e i dati personali del proprio profilo sono stati cancellati dal sistema.
+  - L'account dell'utente è stato eliminato dal servizio di autenticazione e i dati personali del profilo sono stati cancellati dal sistema.
   - La #g[sessione] dell'utente è terminata e non è più possibile accedere con le credenziali dell'account eliminato.
-- *Trigger:* L'utente autenticato seleziona l'opzione di cancellazione del proprio account dalle impostazioni.
+- *Trigger:* L'utente seleziona l'opzione di cancellazione del proprio account dalle impostazioni o dalla schermata di riaccettazione del consenso (#link(<uc33>)[UC33]).
 - *Scenario principale:*
   + Il sistema avvisa l'utente che l'operazione è irreversibile e chiede di inserire la propria password per confermare.
   + L'utente autenticato inserisce la password e conferma la richiesta di cancellazione.
@@ -833,23 +1039,81 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + Il sistema richiede al servizio di autenticazione di eliminare l'account dell'utente.
   + Il servizio di autenticazione elimina l'account e comunica l'esito positivo al sistema.
   + Il sistema cancella i dati personali del profilo dell'utente, termina la #g[sessione] attiva, informa l'utente che l'account è stato cancellato e mostra la schermata di accesso.
-- *Scenari alternativi:* -
-- *Scenari di errore:*
+- *Scenari alternativi:*
   - Al passo 3, se il campo della password è vuoto, il sistema segnala l'errore e si torna al passo 2.
   - Al passo 5, se la password inserita non è corretta, il servizio di autenticazione comunica l'esito negativo al sistema, che mostra un messaggio di errore senza cancellare l'account e si torna al passo 2.
+- *Scenari di errore:*
   - Al passo 7, se si verifica un errore durante l'eliminazione dell'account presso il servizio di autenticazione, il sistema interrompe l'operazione lasciando invariati sia l'account sia i dati del profilo e informa l'utente con un messaggio di errore.
   - Al passo 8, se si verifica un errore durante la cancellazione dei dati del profilo dopo l'eliminazione dell'account, il sistema termina comunque la #g[sessione] attiva (poiché l'account non esiste più), prende in carico il completamento della rimozione dei dati del profilo e mostra la schermata di accesso informando l'utente.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC26 - Visualizzazione dell'elenco dei documenti del paziente <uc26>
-#figure(
-  image("/assets/use_cases/UC26-UC31.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC26, UC27, UC28, UC29, UC30 e UC31],
-) <fig_uc8>
-
+=== UC32 - Revoca del consenso al trattamento dei dati personali <uc32>
 - *#g[Attore] principale:* Utente autenticato
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione.
+  - Il consenso al trattamento dei dati personali è attivo.
+- *Postcondizioni:*
+  - La revoca del consenso è registrata nel sistema con data e ora di conferma.
+  - L'accesso all'applicazione è sospeso fino a quando l'utente non accetta nuovamente l'informativa sulla privacy (#link(<uc33>)[UC33]).
+  - La #g[sessione] è terminata e il sistema mostra la schermata di accesso.
+- *Trigger:* L'utente autenticato seleziona l'opzione per revocare il consenso dalle impostazioni dell'account.
+- *Scenario principale:*
+  + Il sistema avvisa l'utente che la revoca comporta la sospensione dell'accesso e la disconnessione, e chiede conferma.
+  + L'utente autenticato conferma la revoca del consenso.
+  + Il sistema registra la revoca con data e ora e sospende l'accesso all'applicazione.
+  + Il sistema termina la #g[sessione] attiva, informa l'utente e mostra la schermata di accesso.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se si verifica un errore durante la registrazione, il sistema segnala l'errore e mantiene attivo il consenso.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC33 - Riaccettazione del consenso al trattamento dei dati personali <uc33>
+#figure(
+  placeholder("UC33"),
+  kind: image,
+  caption: [Diagramma del #g[caso d'uso] UC33],
+) <fig_uc9>
+
+- *#g[Attore] principale:* Utente
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente ha superato la verifica delle credenziali in #link(<uc8>)[UC8].
+  - Il consenso al trattamento dei dati personali risulta revocato (#link(<uc32>)[UC32]).
+- *Postcondizioni:*
+  - Il nuovo consenso al trattamento dei dati è salvato nel sistema con data e ora di conferma.
+  - L'accesso all'applicazione è ripristinato.
+- *Trigger:* Dopo la verifica delle credenziali in #link(<uc8>)[UC8], il sistema rileva il consenso revocato e mostra la schermata di riaccettazione.
+- *Scenario principale:*
+  + Il sistema informa l'utente della revoca e mostra l'informativa sulla privacy, insieme alle opzioni per esportare i dati o cancellare l'account.
+  + L'utente legge e accetta nuovamente l'informativa sulla privacy.
+  + L'utente conferma l'accettazione.
+  + Il sistema salva il nuovo consenso con data e ora, ripristina l'accesso all'applicazione e informa l'utente.
+- *Scenari alternativi:*
+  - Al passo 2, l'utente può esportare i propri dati personali (#link(<uc30>)[UC30]) prima di riaccettare il consenso.
+- *Scenari di errore:*
+  - Al passo 2, se l'utente sceglie di cancellare l'account, il sistema avvia la cancellazione (#link(<uc31>)[UC31]).
+  - Al passo 2, se l'utente rifiuta e sceglie di uscire, il sistema termina la #g[sessione] e ripresenta la schermata di accesso.
+  - Al passo 4, se si verifica un errore nel salvataggio, il sistema segnala l'errore e mantiene sospeso l'accesso.
+- *Inclusioni:* -
+- *Estensioni:*
+  - #link(<uc30>)[UC30 - Richiesta di esportazione dei dati personali]
+- *Generalizzazioni:* -
+
+#pagebreak(weak: true)
+
+=== UC34 - Visualizzazione dell'elenco dei documenti del paziente <uc34>
+#figure(
+  placeholder("UC34-UC39"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC34, UC35, UC36, UC37, UC38 e UC39],
+) <fig_uc10>
+
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e fa parte della rete di cura del paziente selezionato.
@@ -858,32 +1122,32 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* L'utente autenticato apre la sezione del #g[Fascicolo Digitale] del paziente.
 - *Scenario principale:*
   + Il sistema recupera i documenti del paziente presenti nel #g[Fascicolo Digitale] per i quali l'utente ha permessi di lettura.
-  + Per ogni documento recuperato, il sistema mostra i dati principali nella lista (#link(<uc27>)[UC27]).
+  + Per ogni documento recuperato, il sistema mostra i dati principali nella lista (#link(<uc35>)[UC35]).
 - *Scenari alternativi:*
   - Al passo 1, se non ci sono documenti visibili all'utente nel #g[Fascicolo Digitale], il sistema mostra la vista dell'elenco vuota con un messaggio informativo, senza proseguire al passo 2.
-  - Al passo 2, l'utente può cercare dei documenti tramite parola chiave (#link(<uc28>)[UC28]).
-  - Al passo 2, l'utente può filtrare l'elenco dei documenti per categoria (#link(<uc29>)[UC29]).
-  - Al passo 2, l'utente può filtrare l'elenco dei documenti per intervallo di date (#link(<uc30>)[UC30]).
-  - Al passo 2, l'utente può filtrare l'elenco per vedere solo i documenti segnati come preferiti (#link(<uc31>)[UC31]).
+  - Al passo 2, l'utente può cercare dei documenti tramite parola chiave (#link(<uc36>)[UC36]).
+  - Al passo 2, l'utente può filtrare l'elenco dei documenti per categoria (#link(<uc37>)[UC37]).
+  - Al passo 2, l'utente può filtrare l'elenco dei documenti per intervallo di date (#link(<uc38>)[UC38]).
+  - Al passo 2, l'utente può filtrare l'elenco per vedere solo i documenti segnati come preferiti (#link(<uc39>)[UC39]).
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero dei documenti dal #g[Fascicolo Digitale], il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:*
-  - #link(<uc27>)[UC27 - Visualizzazione dei dati principali di un documento in elenco]
+  - #link(<uc35>)[UC35 - Visualizzazione dei dati principali di un documento in elenco]
 - *Estensioni:*
-  - #link(<uc28>)[UC28 - Ricerca di documenti per parola chiave]
-  - #link(<uc29>)[UC29 - Filtraggio dei documenti per categoria]
-  - #link(<uc30>)[UC30 - Filtraggio dei documenti per data]
-  - #link(<uc31>)[UC31 - Filtraggio dei soli documenti preferiti]
+  - #link(<uc36>)[UC36 - Ricerca di documenti per parola chiave]
+  - #link(<uc37>)[UC37 - Filtraggio dei documenti per categoria]
+  - #link(<uc38>)[UC38 - Filtraggio dei documenti per data]
+  - #link(<uc39>)[UC39 - Filtraggio dei soli documenti preferiti]
 - *Generalizzazioni:* -
 
-=== UC27 - Visualizzazione dei dati principali di un documento in elenco <uc27>
-- *#g[Attore] principale:* Utente autenticato
+=== UC35 - Visualizzazione dei dati principali di un documento in elenco <uc35>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc26>)[UC26] è in esecuzione ed è presente almeno un documento visibile all'utente nel #g[Fascicolo Digitale] del paziente.
+  - #link(<uc34>)[UC34] è in esecuzione ed è presente almeno un documento visibile all'utente nel #g[Fascicolo Digitale] del paziente.
 - *Postcondizioni:*
   - L'utente visualizza la riga riepilogativa del documento nell'elenco, senza aprirne il file.
-- *Trigger:* #link(<uc26>)[UC26] giunge al passo 2 e richiede di mostrare ciascun documento nell'elenco.
+- *Trigger:* #link(<uc34>)[UC34] giunge al passo 2 e richiede di mostrare ciascun documento nell'elenco.
 - *Scenario principale:*
   + Il sistema mostra le informazioni principali che identificano il documento nella lista.
   + Il sistema indica se il documento è segnato tra i preferiti dell'utente.
@@ -893,13 +1157,13 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC28 - Ricerca di documenti per parola chiave <uc28>
-- *#g[Attore] principale:* Utente autenticato
+=== UC36 - Ricerca di documenti per parola chiave <uc36>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+  - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
 - *Postcondizioni:*
-  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente che corrispondono alla parola chiave cercata.
+  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti visibili all'utente che corrispondono alla parola chiave cercata.
 - *Trigger:* L'utente autenticato avvia una ricerca per parola chiave nell'elenco dei documenti del #g[Fascicolo Digitale].
 - *Scenario principale:*
   + L'utente autenticato inserisce il testo da cercare nella barra di ricerca e conferma.
@@ -911,13 +1175,13 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC29 - Filtraggio dei documenti per categoria <uc29>
-- *#g[Attore] principale:* Utente autenticato
+=== UC37 - Filtraggio dei documenti per categoria <uc37>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+  - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
 - *Postcondizioni:*
-  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente che appartengono alla categoria scelta.
+  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti visibili all'utente che appartengono alla categoria scelta.
 - *Trigger:* L'utente autenticato applica un filtro per categoria sull'elenco dei documenti.
 - *Scenario principale:*
   + L'utente autenticato sceglie una delle categorie disponibili nel filtro.
@@ -929,32 +1193,32 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC30 - Filtraggio dei documenti per data <uc30>
-- *#g[Attore] principale:* Utente autenticato
+=== UC38 - Filtraggio dei documenti per data <uc38>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+  - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
 - *Postcondizioni:*
-  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente compresi nell'intervallo di date scelto.
+  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti visibili all'utente compresi nell'intervallo di date scelto.
 - *Trigger:* L'utente autenticato applica un filtro per intervallo di date sull'elenco dei documenti.
 - *Scenario principale:*
   + L'utente autenticato seleziona la data di inizio e la data di fine dell'intervallo e conferma il filtro.
   + Il sistema controlla che l'intervallo di date sia valido, filtra i documenti visibili all'utente e aggiorna l'elenco.
 - *Scenari alternativi:*
   - Al passo 2, se nessun documento visibile all'utente rientra nell'intervallo di date scelto, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
-- *Scenari di errore:*
   - Al passo 2, se la data di inizio è successiva alla data di fine, il sistema segnala l'errore senza applicare il filtro e si torna al passo 1.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC31 - Filtraggio dei soli documenti preferiti <uc31>
-- *#g[Attore] principale:* Utente autenticato
+=== UC39 - Filtraggio dei soli documenti preferiti <uc39>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc26>)[UC26] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+  - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
 - *Postcondizioni:*
-  - L'elenco visualizzato in #link(<uc26>)[UC26] è aggiornato e mostra solo i documenti visibili all'utente segnati come preferiti.
+  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti visibili all'utente segnati come preferiti.
 - *Trigger:* L'utente autenticato attiva il filtro rapido dei documenti preferiti.
 - *Scenario principale:*
   + Il sistema seleziona tra i documenti visibili all'utente quelli segnati come preferiti.
@@ -966,13 +1230,16 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC32 - Caricamento di un documento nel Fascicolo Digitale <uc32>
-#figure(
-  image("/assets/use_cases/UC32-UC37.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC32, UC33, UC34, UC35, UC36 e UC37],
-) <fig_uc9>
+#pagebreak(weak: true)
 
-- *#g[Attore] principale:* Utente autenticato
+=== UC40 - Caricamento di un documento nel Fascicolo Digitale <uc40>
+#figure(
+  placeholder("UC40-UC45"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC40, UC41, UC42, UC43, UC44 e UC45],
+) <fig_uc11>
+
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione, fa parte della rete di cura del paziente selezionato e ha i permessi per caricare documenti nel #g[Fascicolo Digitale].
@@ -985,16 +1252,16 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + Il sistema verifica che il file rispetti i formati e la dimensione massima ammessi e che i campi obbligatori siano compilati.
   + Il sistema salva il documento e le informazioni associate nel #g[Fascicolo Digitale] del paziente, rendendolo inizialmente visibile solo all'utente che lo ha caricato e al #g[Caregiver] del paziente.
   + Il sistema informa l'utente che il documento è stato caricato e mostra l'elenco aggiornato dei documenti.
-- *Scenari alternativi:* -
-- *Scenari di errore:*
+- *Scenari alternativi:*
   - Al passo 3, se manca il file, il formato non è supportato, il file supera la dimensione massima consentita oppure mancano dei campi obbligatori, il sistema non carica il documento, segnala l'errore e si torna al passo 2.
+- *Scenari di errore:*
   - Al passo 4, se si verifica un errore durante il salvataggio del file, il sistema informa l'utente che il caricamento non è andato a buon fine e gli permette di riprovare.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC33 - Apertura e consultazione di un documento <uc33>
-- *#g[Attore] principale:* Utente autenticato
+=== UC41 - Apertura e consultazione di un documento <uc41>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e visualizza a schermo il riferimento a un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
@@ -1011,8 +1278,8 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC34 - Scaricamento di un documento <uc34>
-- *#g[Attore] principale:* Utente autenticato
+=== UC42 - Scaricamento di un documento <uc42>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
@@ -1028,14 +1295,14 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC35 - Aggiunta di un documento ai preferiti <uc35>
-- *#g[Attore] principale:* Utente autenticato
+=== UC43 - Aggiunta di un documento ai preferiti <uc43>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
   - Il documento non è già segnato come preferito dall'utente.
 - *Postcondizioni:*
-  - Il documento è segnato tra i preferiti dell'utente ed è ritrovabile tramite il filtro rapido dei documenti preferiti (#link(<uc31>)[UC31]).
+  - Il documento è segnato tra i preferiti dell'utente ed è ritrovabile tramite il filtro rapido dei documenti preferiti (#link(<uc39>)[UC39]).
 - *Trigger:* L'utente autenticato seleziona l'opzione per aggiungere il documento ai preferiti.
 - *Scenario principale:*
   + Il sistema aggiunge il documento all'elenco dei preferiti dell'utente per quel paziente.
@@ -1047,8 +1314,8 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC36 - Rimozione di un documento dai preferiti <uc36>
-- *#g[Attore] principale:* Utente autenticato
+=== UC44 - Rimozione di un documento dai preferiti <uc44>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
@@ -1066,12 +1333,12 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC37 - Gestione della condivisione e visibilità di un documento <uc37>
-- *#g[Attore] principale:* Utente autenticato
+=== UC45 - Gestione della condivisione e visibilità di un documento <uc45>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento presente nel #g[Fascicolo Digitale] del paziente.
-  - L'utente ha i permessi per modificare la visibilità del documento (come #g[Caregiver] del paziente oppure come utente che lo ha caricato, nei limiti previsti dal proprio ruolo).
+  - L'utente ha i permessi per modificare la visibilità del documento.
 - *Postcondizioni:*
   - I permessi di visibilità del documento sono aggiornati nel sistema, attivando o revocando subito l'accesso per i membri della rete di cura selezionati.
 - *Trigger:* L'utente autenticato seleziona l'opzione di condivisione e gestione della visibilità del documento.
@@ -1088,13 +1355,16 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC38 - Caricamento di una nuova versione di un documento <uc38>
-#figure(
-  image("/assets/use_cases/UC38-UC40.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC38, UC39 e UC40],
-) <fig_uc10>
+#pagebreak(weak: true)
 
-- *#g[Attore] principale:* Utente autenticato
+=== UC46 - Caricamento di una nuova versione di un documento <uc46>
+#figure(
+  placeholder("UC46-UC48"),
+  kind: image,
+  caption: [Diagramma dei #g[casi d'uso] UC46, UC47 e UC48],
+) <fig_uc12>
+
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha i permessi per aggiornare il documento selezionato nel #g[Fascicolo Digitale].
@@ -1106,16 +1376,16 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + L'utente autenticato allega il nuovo file, aggiunge eventuali note sull'aggiornamento e conferma il caricamento.
   + Il sistema verifica che il file rispetti i formati e la dimensione massima consentiti.
   + Il sistema sposta la versione precedente nello storico, salva il nuovo file come versione attuale insieme ai dati del caricamento e informa l'utente che il documento è stato aggiornato.
-- *Scenari alternativi:* -
-- *Scenari di errore:*
+- *Scenari alternativi:*
   - Al passo 3, se manca il file, il formato non è supportato o il file supera la dimensione massima consentita, il sistema non aggiorna il documento, segnala l'errore e si torna al passo 2.
+- *Scenari di errore:*
   - Al passo 4, se si verifica un errore durante il salvataggio della nuova versione, il sistema mostra un messaggio di errore e mantiene invariata la versione attuale.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC39 - Consultazione dello storico delle versioni di un documento <uc39>
-- *#g[Attore] principale:* Utente autenticato
+=== UC47 - Consultazione dello storico delle versioni di un documento <uc47>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento del #g[Fascicolo Digitale] su cui ha permessi di lettura.
@@ -1124,23 +1394,23 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* L'utente autenticato seleziona l'opzione per vedere lo storico delle versioni del documento.
 - *Scenario principale:*
   + Il sistema recupera l'elenco delle versioni salvate per il documento selezionato, ordinandole per data di caricamento.
-  + Per ciascuna versione presente nello storico, il sistema ne mostra le informazioni principali (#link(<uc40>)[UC40]).
+  + Per ciascuna versione presente nello storico, il sistema ne mostra le informazioni principali (#link(<uc48>)[UC48]).
 - *Scenari alternativi:* -
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero dello storico delle versioni, il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:*
-  - #link(<uc40>)[UC40 - Visualizzazione della singola versione nello storico]
+  - #link(<uc48>)[UC48 - Visualizzazione della singola versione nello storico]
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC40 - Visualizzazione della singola versione nello storico <uc40>
-- *#g[Attore] principale:* Utente autenticato
+=== UC48 - Visualizzazione della singola versione nello storico <uc48>
+- *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc39>)[UC39] è in esecuzione ed è presente almeno una versione salvata per il documento selezionato.
+  - #link(<uc47>)[UC47] è in esecuzione ed è presente almeno una versione salvata per il documento selezionato.
 - *Postcondizioni:*
   - L'utente visualizza le informazioni della singola versione all'interno dello storico.
-- *Trigger:* #link(<uc39>)[UC39] giunge al passo 2 e richiede di mostrare ciascuna versione presente nello storico.
+- *Trigger:* #link(<uc47>)[UC47] giunge al passo 2 e richiede di mostrare ciascuna versione presente nello storico.
 - *Scenario principale:*
   + Il sistema mostra il numero della versione e le informazioni relative al suo caricamento.
 - *Scenari alternativi:* -
@@ -1221,7 +1491,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-#pagebreak()
+#pagebreak(weak: true)
 
 #set list(marker: [•])
 
