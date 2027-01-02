@@ -263,6 +263,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   - *Amministratore di sistema*: utente autenticato responsabile della gestione dei #g[Disease Pack]. Specializza Utente autenticato.
   - *Membro della rete di cura*: utente autenticato che fa parte della rete di cura di uno o più pazienti, come il #g[Care Navigator], il medico, il terapista, l'infermiere, la babysitter o l'insegnante. È la generalizzazione di #g[Caregiver] e specializza Utente autenticato.
     - *#g[Caregiver]*: familiare o tutore che ha la responsabilità del paziente e ne gestisce la rete di cura. Eredita da Membro della rete di cura.
+    - *Membro di supporto*: membro della rete di cura diverso dal #g[Caregiver], come il #g[Care Navigator], il medico, il terapista, l'infermiere, la babysitter o l'insegnante. Specializza Utente autenticato.
 - *Servizio di autenticazione:* servizio esterno di gestione delle identità e di verifica a più fattori, con cui il sistema interagisce per registrare e autenticare gli utenti.
 
 == Elenco dei Casi d'uso
@@ -1501,6 +1502,46 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   - Al passo 1, se non ci sono altri attori collegati, il sistema mostra un messaggio informativo e un elenco vuoto.
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero degli attori, il sistema mostra un messaggio di errore senza caricare l'elenco.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Accettazione di un invito alla rete di cura <ucxx>
+- *#g[Attore] principale:* Membro di supporto
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione ed è destinatario di un invito pendente alla rete di cura di un paziente, inviato dal #g[Caregiver].
+- *Postcondizioni:*
+  - L'invito è accettato e il Membro di supporto è aggiunto alla rete di cura del paziente con il ruolo e i permessi indicati nell'invito.
+- *Trigger:* Il Membro di supporto invitato seleziona l'opzione per accettare l'invito.
+- *Scenario principale:*
+  + Il sistema mostra i dettagli dell'invito ricevuto, inclusi il paziente e il ruolo proposto.
+  + Il Membro di supporto conferma di voler entrare nella rete di cura.
+  + Il sistema registra l'accettazione, aggiunge il Membro di supporto alla rete con il ruolo e i permessi indicati nell'invito e informa l'utente dell'avvenuta accettazione.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 2, se l'invito non è più pendente o non è valido, il sistema mostra un messaggio di errore e non modifica la rete di cura.
+  - Al passo 3, se si verifica un errore durante la registrazione dell'accettazione, il sistema mostra un messaggio di errore e mantiene invariato lo stato dell'invito e la rete di cura.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Rifiuto di un invito alla rete di cura <ucxx>
+- *#g[Attore] principale:* Membro di supporto
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione ed è destinatario di un invito pendente alla rete di cura di un paziente, inviato dal #g[Caregiver].
+- *Postcondizioni:*
+  - L'invito è rifiutato e l'utente non viene aggiunto alla rete di cura del paziente.
+- *Trigger:* Il Membro di supporto invitato seleziona l'opzione per rifiutare l'invito.
+- *Scenario principale:*
+  + Il sistema mostra i dettagli dell'invito ricevuto.
+  + Il Membro di supporto conferma di voler rifiutare l'invito.
+  + Il sistema registra il rifiuto, non aggiunge l'utente alla rete di cura e informa l'utente dell'avvenuto rifiuto.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 2, se l'invito non è più pendente o non è valido, il sistema mostra un messaggio di errore senza modificarne lo stato.
+  - Al passo 3, se si verifica un errore durante la registrazione del rifiuto, il sistema mostra un messaggio di errore e mantiene lo stato precedente dell'invito.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
