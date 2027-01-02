@@ -1109,7 +1109,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 === UC34 - Visualizzazione dell'elenco dei documenti del paziente <uc34>
 #figure(
   image("/assets/use_cases/UC-visualizzazione-documenti.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC34, UC35, UC36, UC37, UC38, UC39, UC40, UC41, UC42 e UC43],
+  caption: [Diagramma dei #g[casi d'uso] UC34, UC35, UC36, UC37, UC38, UC39, UC40, UC41, UC42, UC43 e UC44],
 ) <fig_uc10>
 
 - *#g[Attore] principale:* Membro della rete di cura
@@ -1129,9 +1129,10 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   - Al passo 2, l'utente può filtrare l'elenco dei documenti per intervallo di date (#link(<uc38>)[UC38]).
   - Al passo 2, l'utente può filtrare l'elenco per vedere solo i documenti segnati come preferiti (#link(<uc39>)[UC39]).
   - Al passo 2, l'utente può filtrare l'elenco per vedere solo i nuovi documenti (#link(<uc40>)[UC40]).
-  - Al passo 2, l'utente può ordinare l'elenco dei documenti per data di caricamento (#link(<uc41>)[UC41]).
-  - Al passo 2, l'utente può ordinare l'elenco dei documenti per data di scadenza (#link(<uc42>)[UC42]).
-  - Al passo 2, l'utente può ordinare l'elenco dei documenti per titolo (#link(<uc43>)[UC43]).
+  - Al passo 2, l'utente può filtrare l'elenco dei documenti per tag (#link(<uc41>)[UC41]).
+  - Al passo 2, l'utente può ordinare l'elenco dei documenti per data di caricamento (#link(<uc42>)[UC42]).
+  - Al passo 2, l'utente può ordinare l'elenco dei documenti per data di scadenza (#link(<uc43>)[UC43]).
+  - Al passo 2, l'utente può ordinare l'elenco dei documenti per titolo (#link(<uc44>)[UC44]).
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero dei documenti dal #g[Fascicolo Digitale], il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:*
@@ -1142,9 +1143,10 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   - #link(<uc38>)[UC38 - Filtraggio dei documenti per data]
   - #link(<uc39>)[UC39 - Filtraggio dei soli documenti preferiti]
   - #link(<uc40>)[UC40 - Filtraggio dei nuovi documenti]
-  - #link(<uc41>)[UC41 - Ordinamento dei documenti per data di caricamento]
-  - #link(<uc42>)[UC42 - Ordinamento dei documenti per data di scadenza]
-  - #link(<uc43>)[UC43 - Ordinamento dei documenti per titolo]
+  - #link(<uc41>)[UC41 - Filtraggio per tag]
+  - #link(<uc42>)[UC42 - Ordinamento dei documenti per data di caricamento]
+  - #link(<uc43>)[UC43 - Ordinamento dei documenti per data di scadenza]
+  - #link(<uc44>)[UC44 - Ordinamento dei documenti per titolo]
 - *Generalizzazioni:* -
 
 === UC35 - Visualizzazione dei dati principali di un documento in elenco <uc35>
@@ -1243,19 +1245,37 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Precondizioni:*
   - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
 - *Postcondizioni:*
-  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i nuovi documenti visibili all'utente.
+  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti visibili non ancora visualizzati dall'utente.
 - *Trigger:* L'utente attiva il filtro rapido dei nuovi documenti.
 - *Scenario principale:*
-  + Il sistema seleziona tra i documenti visibili all'utente quelli contrassegnati come nuovi.
-  + Il sistema aggiorna l'elenco mostrando solo i nuovi documenti.
+  + Il sistema seleziona tra i documenti visibili quelli che non sono ancora stati visualizzati dall'utente.
+  + Il sistema aggiorna l'elenco mostrando solo i documenti selezionati.
 - *Scenari alternativi:*
-  - Al passo 2, se non sono presenti nuovi documenti visibili all'utente, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
+  - Al passo 2, se tutti i documenti visibili sono già stati visualizzati dall'utente, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
 - *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC41 - Ordinamento dei documenti per data di caricamento <uc41>
+=== UC41 - Filtraggio per tag <uc41>
+- *#g[Attore] principale:* #g[Caregiver]
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
+- *Postcondizioni:*
+  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti associati ai tag selezionati.
+- *Trigger:* L'utente applica un filtro per tag sull'elenco dei documenti.
+- *Scenario principale:*
+  + L'utente seleziona uno o più tag tra quelli disponibili nel filtro e conferma.
+  + Il sistema filtra i documenti visibili in base ai tag selezionati e aggiorna l'elenco.
+- *Scenari alternativi:*
+  - Al passo 2, se nessun documento è associato ai tag selezionati, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
+- *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UC42 - Ordinamento dei documenti per data di caricamento <uc42>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1272,7 +1292,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC42 - Ordinamento dei documenti per data di scadenza <uc42>
+=== UC43 - Ordinamento dei documenti per data di scadenza <uc43>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1282,15 +1302,14 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* L'utente seleziona l'ordinamento per data di scadenza sull'elenco dei documenti.
 - *Scenario principale:*
   + L'utente sceglie l'ordine crescente o decrescente.
-  + Il sistema ordina i documenti visibili per data di scadenza secondo l'ordine scelto, mantenendo eventuali filtri attivi, e aggiorna l'elenco.
-- *Scenari alternativi:*
-  - Al passo 2, eventuali documenti privi di data di scadenza vengono posizionati in coda all'elenco.
+  + Il sistema ordina i documenti visibili per data di scadenza secondo l'ordine scelto, mantenendo eventuali filtri attivi e posizionando in coda eventuali documenti privi di data di scadenza, quindi aggiorna l'elenco.
+- *Scenari alternativi:* -
 - *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC43 - Ordinamento dei documenti per titolo <uc43>
+=== UC44 - Ordinamento dei documenti per titolo <uc44>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1309,10 +1328,10 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 
 #pagebreak(weak: true)
 
-=== UC44 - Caricamento di un documento nel Fascicolo Digitale <uc44>
+=== UC45 - Caricamento di un documento nel Fascicolo Digitale <uc45>
 #figure(
   image("/assets/use_cases/UC-gestione-documenti.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC44, UC45, UC46, UC47, UC48 e UC49],
+  caption: [Diagramma dei #g[casi d'uso] UC45, UC46, UC47, UC48, UC49 e UC50],
 ) <fig_uc11>
 
 - *#g[Attore] principale:* Membro della rete di cura
@@ -1336,7 +1355,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC45 - Apertura e consultazione di un documento <uc45>
+=== UC46 - Apertura e consultazione di un documento <uc46>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1354,7 +1373,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC46 - Scaricamento di un documento <uc46>
+=== UC47 - Scaricamento di un documento <uc47>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1371,7 +1390,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC47 - Aggiunta di un documento ai preferiti <uc47>
+=== UC48 - Aggiunta di un documento ai preferiti <uc48>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1390,7 +1409,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC48 - Rimozione di un documento dai preferiti <uc48>
+=== UC49 - Rimozione di un documento dai preferiti <uc49>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1409,7 +1428,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC49 - Gestione della condivisione e visibilità di un documento <uc49>
+=== UC50 - Gestione della condivisione e visibilità di un documento <uc50>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1433,10 +1452,10 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 
 #pagebreak(weak: true)
 
-=== UC50 - Caricamento di una nuova versione di un documento <uc50>
+=== UC51 - Caricamento di una nuova versione di un documento <uc51>
 #figure(
   image("/assets/use_cases/UC-storico-documenti.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC50, UC51, UC52 e UC53],
+  caption: [Diagramma dei #g[casi d'uso] UC51, UC52 e UC53],
 ) <fig_uc12>
 
 - *#g[Attore] principale:* Membro della rete di cura
@@ -1459,7 +1478,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC51 - Consultazione dello storico delle versioni di un documento <uc51>
+=== UC52 - Consultazione dello storico delle versioni di un documento <uc52>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
@@ -1469,23 +1488,23 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Trigger:* L'utente autenticato seleziona l'opzione per vedere lo storico delle versioni del documento.
 - *Scenario principale:*
   + Il sistema recupera l'elenco delle versioni salvate per il documento selezionato, ordinandole per data di caricamento.
-  + Per ciascuna versione presente nello storico, il sistema ne mostra le informazioni principali (#link(<uc52>)[UC52]).
+  + Per ciascuna versione presente nello storico, il sistema ne mostra le informazioni principali (#link(<uc53>)[UC53]).
 - *Scenari alternativi:* -
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero dello storico delle versioni, il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:*
-  - #link(<uc52>)[UC52 - Visualizzazione della singola versione nello storico]
+  - #link(<uc53>)[UC53 - Visualizzazione della singola versione nello storico]
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC52 - Visualizzazione della singola versione nello storico <uc52>
+=== UC53 - Visualizzazione della singola versione nello storico <uc53>
 - *#g[Attore] principale:* Membro della rete di cura
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc51>)[UC51] è in esecuzione ed è presente almeno una versione salvata per il documento selezionato.
+  - #link(<uc52>)[UC52] è in esecuzione ed è presente almeno una versione salvata per il documento selezionato.
 - *Postcondizioni:*
   - L'utente visualizza le informazioni della singola versione all'interno dello storico.
-- *Trigger:* #link(<uc51>)[UC51] giunge al passo 2 e richiede di mostrare ciascuna versione presente nello storico.
+- *Trigger:* #link(<uc52>)[UC52] giunge al passo 2 e richiede di mostrare ciascuna versione presente nello storico.
 - *Scenario principale:*
   + Il sistema mostra il numero della versione e le informazioni relative al suo caricamento.
 - *Scenari alternativi:* -
@@ -1494,27 +1513,9 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC53 - Aggiornamento del registro degli accessi di un documento <uc53>
-- *#g[Attore] principale:* Membro della rete di cura
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - L'utente è autenticato nell'applicazione, ha i permessi sul documento e ha appena completato un'operazione di lettura o scrittura.
-- *Postcondizioni:*
-  - Una nuova voce è registrata nel registro degli accessi del documento.
-- *Trigger:* Il sistema rileva il completamento di un'operazione di lettura o scrittura sul documento da parte dell'utente.
-- *Scenario principale:*
-  + Il sistema raccoglie i dati dell'operazione eseguita, inclusi l'utente, il tipo di operazione, il documento coinvolto e l'istante temporale.
-  + Il sistema aggiunge la nuova voce nella tabella del registro degli accessi del documento.
-- *Scenari alternativi:* -
-- *Scenari di errore:*
-  - Al passo 2, se si verifica un errore durante la registrazione dell'accesso, il sistema segnala l'anomalia e lascia invariato il registro.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
 #pagebreak(weak: true)
 
-=== UC54 - Consultazione del registro degli accessi di un documento <uc54>
+=== UC54 - Consultazione del registro degli accessi del Fascicolo Digitale <uc54>
 #figure(
   image("/assets/use_cases/UC-consultazione-registro-accessi.png", width: 100%),
   caption: [Diagramma del #g[caso d'uso] UC54],
@@ -1523,15 +1524,15 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *#g[Attore] principale:* #g[Caregiver]
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - L'utente è autenticato nell'applicazione e ha selezionato un documento presente nel #g[Fascicolo Digitale] del paziente.
+  - L'utente è autenticato nell'applicazione e si trova nel #g[Fascicolo Digitale] del paziente.
 - *Postcondizioni:*
-  - Il sistema mostra all'utente l'elenco ordinato cronologicamente delle operazioni eseguite sul documento.
-- *Trigger:* L'utente seleziona l'opzione per consultare il registro degli accessi del documento.
+  - Il sistema mostra all'utente l'elenco ordinato cronologicamente delle operazioni eseguite sui documenti del paziente, inclusi quelli eliminati.
+- *Trigger:* L'utente seleziona l'opzione per consultare il registro degli accessi del #g[Fascicolo Digitale].
 - *Scenario principale:*
-  + Il sistema recupera le voci del registro degli accessi associate al documento selezionato, ordinandole cronologicamente.
-  + Il sistema mostra l'elenco degli accessi indicando per ciascuna voce l'utente, l'operazione eseguita e l'istante temporale.
+  + Il sistema recupera le voci del registro degli accessi associate al #g[Fascicolo Digitale] del paziente, ordinandole cronologicamente.
+  + Il sistema mostra l'elenco degli accessi indicando per ciascuna voce l'utente, il documento coinvolto, l'operazione eseguita e l'istante temporale.
 - *Scenari alternativi:*
-  - Al passo 1, se non sono ancora presenti accessi registrati per il documento, il sistema mostra un elenco vuoto con un messaggio informativo.
+  - Al passo 1, se non sono ancora presenti accessi registrati per il #g[Fascicolo Digitale], il sistema mostra un elenco vuoto con un messaggio informativo, senza proseguire al passo 2.
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero del registro degli accessi, il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:* -
@@ -1543,7 +1544,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 === UC55 - Modifica dei metadati di un documento <uc55>
 #figure(
   image("/assets/use_cases/UC-modifiche-tag-documenti.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC55, UC56, UC57, UC58, UC59, UC60, UC61 e UC62],
+  caption: [Diagramma dei #g[casi d'uso] UC55, UC56, UC57, UC58, UC59, UC60 e UC61],
 ) <fig_uc14>
 
 - *#g[Attore] principale:* #g[Caregiver]
@@ -1551,19 +1552,20 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e ha selezionato un documento presente nel #g[Fascicolo Digitale] del paziente.
 - *Postcondizioni:*
-  - I metadati aggiornati del documento sono salvati nel #g[Fascicolo Digitale].
+  - I metadati aggiornati del documento, inclusi eventuali tag modificati, sono salvati nel #g[Fascicolo Digitale].
 - *Trigger:* L'utente seleziona l'opzione per modificare i metadati del documento.
 - *Scenario principale:*
   + Il sistema mostra il modulo di modifica con i metadati attuali del documento.
-  + L'utente modifica le informazioni desiderate e conferma il salvataggio.
+  + L'utente modifica le informazioni desiderate.
+  + L'utente conferma il salvataggio delle modifiche.
   + Il sistema verifica che i campi obbligatori siano compilati e in un formato valido.
   + Il sistema salva i nuovi metadati del documento nel #g[Fascicolo Digitale] e informa l'utente dell'avvenuto aggiornamento.
 - *Scenari alternativi:*
   - Al passo 2, l'utente può aggiungere uno o più tag al documento (#link(<uc56>)[UC56]).
   - Al passo 2, l'utente può rimuovere uno o più tag dal documento (#link(<uc57>)[UC57]).
-  - Al passo 3, se mancano dei campi obbligatori o i dati inseriti non sono validi, il sistema non salva le modifiche, segnala l'errore e si torna al passo 2.
+  - Al passo 4, se mancano dei campi obbligatori o i dati inseriti non sono validi, il sistema non salva le modifiche, segnala l'errore e si torna al passo 2.
 - *Scenari di errore:*
-  - Al passo 4, se si verifica un errore durante il salvataggio dei metadati, il sistema mostra un messaggio di errore e mantiene i dati precedenti.
+  - Al passo 5, se si verifica un errore durante il salvataggio dei metadati, il sistema mostra un messaggio di errore e mantiene i dati precedenti.
 - *Inclusioni:* -
 - *Estensioni:*
   - #link(<uc56>)[UC56 - Aggiunta di un tag ad un documento]
@@ -1576,15 +1578,14 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Precondizioni:*
   - #link(<uc55>)[UC55] è in esecuzione ed è presente almeno un tag disponibile per il paziente.
 - *Postcondizioni:*
-  - Uno o più tag selezionati sono associati al documento nel #g[Fascicolo Digitale].
+  - I tag selezionati sono aggiunti al modulo di modifica del documento e verranno salvati al completamento di #link(<uc55>)[UC55].
 - *Trigger:* L'utente seleziona l'opzione per aggiungere uno o più tag durante la modifica dei metadati del documento.
 - *Scenario principale:*
   + Il sistema mostra l'elenco dei tag disponibili per il paziente, evidenziando quelli già associati al documento.
-  + L'utente seleziona uno o più tag da associare al documento e conferma.
-  + Il sistema associa i tag selezionati al documento, mantenendo eventuali altri tag già presenti.
+  + L'utente seleziona uno o più tag da associare al documento e conferma la selezione.
+  + Il sistema aggiunge i tag selezionati al modulo di modifica del documento, mantenendo eventuali altri tag già presenti.
 - *Scenari alternativi:* -
-- *Scenari di errore:*
-  - Al passo 3, se si verifica un errore durante l'associazione, il sistema mostra un messaggio di errore e lascia invariati i tag del documento.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -1595,15 +1596,14 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *Precondizioni:*
   - #link(<uc55>)[UC55] è in esecuzione ed è presente almeno un tag associato al documento.
 - *Postcondizioni:*
-  - Uno o più tag selezionati sono rimossi dal documento nel #g[Fascicolo Digitale].
+  - I tag selezionati sono rimossi dal modulo di modifica del documento e la rimozione verrà salvata al completamento di #link(<uc55>)[UC55].
 - *Trigger:* L'utente seleziona l'opzione per rimuovere uno o più tag durante la modifica dei metadati del documento.
 - *Scenario principale:*
   + Il sistema mostra l'elenco dei tag attualmente associati al documento.
-  + L'utente seleziona uno o più tag da rimuovere e conferma.
-  + Il sistema rimuove l'associazione dei tag selezionati dal documento, mantenendo eventuali altri tag già presenti.
+  + L'utente seleziona uno o più tag da rimuovere e conferma la selezione.
+  + Il sistema rimuove i tag selezionati dal modulo di modifica del documento, mantenendo eventuali altri tag già presenti.
 - *Scenari alternativi:* -
-- *Scenari di errore:*
-  - Al passo 3, se si verifica un errore durante la rimozione dell'associazione, il sistema mostra un messaggio di errore e lascia invariati i tag del documento.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
@@ -1621,26 +1621,20 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + Il sistema mostra l'elenco dei tag disponibili.
 - *Scenari alternativi:*
   - Al passo 1, se non sono presenti tag associati al paziente, il sistema mostra un elenco vuoto con un messaggio informativo, senza proseguire al passo 2.
-  - Al passo 2, l'utente può creare un nuovo tag (#link(<uc59>)[UC59]).
-  - Al passo 2, l'utente può modificare un tag esistente (#link(<uc60>)[UC60]).
-  - Al passo 2, l'utente può eliminare un tag esistente (#link(<uc61>)[UC61]).
 - *Scenari di errore:*
   - Al passo 1, se si verifica un errore nel recupero dei tag, il sistema mostra un messaggio di errore senza caricare l'elenco.
 - *Inclusioni:* -
-- *Estensioni:*
-  - #link(<uc59>)[UC59 - Creazione di un tag]
-  - #link(<uc60>)[UC60 - Modifica di un tag]
-  - #link(<uc61>)[UC61 - Eliminazione di un tag]
+- *Estensioni:* -
 - *Generalizzazioni:* -
 
 === UC59 - Creazione di un tag <uc59>
 - *#g[Attore] principale:* #g[Caregiver]
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc58>)[UC58] è in esecuzione e l'utente sta visualizzando la gestione dei tag del paziente.
+  - L'utente è autenticato nell'applicazione e si trova nella sezione di gestione dei tag del paziente.
 - *Postcondizioni:*
   - Il nuovo tag è salvato nel sistema ed è disponibile per essere associato ai documenti del paziente.
-- *Trigger:* Durante #link(<uc58>)[UC58], l'utente seleziona l'opzione per creare un nuovo tag.
+- *Trigger:* L'utente seleziona l'opzione per creare un nuovo tag.
 - *Scenario principale:*
   + Il sistema mostra il modulo per l'inserimento del nuovo tag.
   + L'utente inserisce il nome del tag e conferma la creazione.
@@ -1658,10 +1652,10 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *#g[Attore] principale:* #g[Caregiver]
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc58>)[UC58] è in esecuzione e l'utente sta visualizzando la gestione dei tag del paziente.
+  - L'utente è autenticato nell'applicazione e ha selezionato un tag esistente nella sezione di gestione dei tag del paziente.
 - *Postcondizioni:*
   - Le modifiche al tag sono salvate e aggiornate per tutti i documenti a cui è associato.
-- *Trigger:* #link(<uc58>)[UC58] ha raggiunto il passo 2 e l'utente seleziona l'opzione per modificare un tag esistente.
+- *Trigger:* L'utente seleziona l'opzione per modificare il tag selezionato.
 - *Scenario principale:*
   + Il sistema mostra il modulo di modifica con i dati attuali del tag.
   + L'utente modifica il nome del tag e conferma il salvataggio.
@@ -1679,47 +1673,29 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
 - *#g[Attore] principale:* #g[Caregiver]
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
-  - #link(<uc58>)[UC58] è in esecuzione e l'utente sta visualizzando la gestione dei tag del paziente.
+  - L'utente è autenticato nell'applicazione e ha selezionato un tag esistente nella sezione di gestione dei tag del paziente.
 - *Postcondizioni:*
   - Il tag è eliminato dal sistema e rimosso da tutti i documenti a cui era associato.
-- *Trigger:* #link(<uc58>)[UC58] ha raggiunto il passo 2 e l'utente seleziona l'opzione per eliminare un tag.
+- *Trigger:* L'utente seleziona l'opzione per eliminare il tag selezionato.
 - *Scenario principale:*
   + Il sistema chiede all'utente conferma dell'eliminazione del tag.
   + L'utente conferma l'operazione.
   + Il sistema elimina il tag e lo rimuove da tutti i documenti a cui era associato.
   + Il sistema informa l'utente che il tag è stato eliminato.
-- *Scenari alternativi:*
-  - Al passo 2, se l'utente annulla l'operazione, il sistema mantiene il tag e torna a #link(<uc58>)[UC58].
+- *Scenari alternativi:* -
 - *Scenari di errore:*
+  - Al passo 2, se l'utente annulla l'operazione, il sistema mantiene il tag e torna all'elenco dei tag.
   - Al passo 3, se si verifica un errore durante l'eliminazione, il sistema mostra un messaggio di errore e lascia invariato il tag.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Generalizzazioni:* -
-
-=== UC62 - Filtraggio per tag <uc62>
-- *#g[Attore] principale:* #g[Caregiver]
-- *#g[Attori] secondari:* -
-- *Precondizioni:*
-  - #link(<uc34>)[UC34] è in esecuzione e l'utente sta visualizzando l'elenco dei documenti del paziente.
-- *Postcondizioni:*
-  - L'elenco visualizzato in #link(<uc34>)[UC34] è aggiornato e mostra solo i documenti associati ai tag selezionati.
-- *Trigger:* L'utente applica un filtro per tag sull'elenco dei documenti.
-- *Scenario principale:*
-  + L'utente seleziona uno o più tag tra quelli disponibili nel filtro e conferma.
-  + Il sistema filtra i documenti visibili in base ai tag selezionati e aggiorna l'elenco.
-- *Scenari alternativi:*
-  - Al passo 2, se nessun documento è associato ai tag selezionati, il sistema aggiorna la vista mostrando un elenco vuoto e un messaggio informativo.
-- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
 #pagebreak(weak: true)
 
-=== UC63 - Eliminazione di un documento <uc63>
+=== UC62 - Eliminazione di un documento <uc62>
 #figure(
   image("/assets/use_cases/UC-eliminazione-documenti.png", width: 100%),
-  caption: [Diagramma dei #g[casi d'uso] UC63 e UC64],
+  caption: [Diagramma dei #g[casi d'uso] UC62 e UC63],
 ) <fig_uc15>
 
 - *#g[Attore] principale:* #g[Caregiver]
@@ -1728,36 +1704,38 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   - L'utente è autenticato nell'applicazione e ha selezionato un documento presente nel #g[Fascicolo Digitale] del paziente.
 - *Postcondizioni:*
   - Il documento selezionato e le relative versioni sono eliminati dal #g[Fascicolo Digitale].
+  - Le voci del registro degli accessi relative al documento restano conservate in modo immutabile, includendo la registrazione dell'eliminazione.
 - *Trigger:* L'utente seleziona l'opzione per eliminare il documento.
 - *Scenario principale:*
   + Il sistema chiede all'utente conferma dell'eliminazione del documento.
   + L'utente conferma l'operazione.
   + Il sistema elimina il documento dal #g[Fascicolo Digitale].
   + Il sistema informa l'utente e aggiorna l'elenco dei documenti.
-- *Scenari alternativi:*
-  - Al passo 2, se l'utente annulla l'operazione, il sistema non elimina il documento e torna alla schermata precedente.
+- *Scenari alternativi:* -
 - *Scenari di errore:*
+  - Al passo 2, se l'utente annulla l'operazione, il sistema non elimina il documento e torna alla schermata precedente.
   - Al passo 3, se si verifica un errore durante l'eliminazione, il sistema mostra un messaggio di errore e mantiene il documento nel #g[Fascicolo Digitale].
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
 
-=== UC64 - Eliminazione di più documenti selezionati <uc64>
+=== UC63 - Eliminazione di più documenti selezionati <uc63>
 - *#g[Attore] principale:* #g[Caregiver]
 - *#g[Attori] secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nell'applicazione e sta visualizzando l'elenco dei documenti del paziente (#link(<uc34>)[UC34]).
 - *Postcondizioni:*
   - Tutti i documenti selezionati e le relative versioni sono eliminati dal #g[Fascicolo Digitale].
+  - Le voci del registro degli accessi relative ai documenti eliminati restano conservate in modo immutabile, includendo la registrazione dell'eliminazione.
 - *Trigger:* L'utente seleziona più documenti dall'elenco e avvia l'eliminazione multipla.
 - *Scenario principale:*
   + Il sistema chiede all'utente conferma dell'eliminazione dei documenti selezionati.
   + L'utente conferma l'operazione.
   + Il sistema elimina i documenti selezionati dal #g[Fascicolo Digitale].
   + Il sistema informa l'utente e aggiorna l'elenco.
-- *Scenari alternativi:*
-  - Al passo 2, se l'utente annulla l'operazione, il sistema non elimina alcun documento e torna all'elenco.
+- *Scenari alternativi:* -
 - *Scenari di errore:*
+  - Al passo 2, se l'utente annulla l'operazione, il sistema non elimina alcun documento e torna all'elenco.
   - Al passo 3, se si verifica un errore durante l'eliminazione, il sistema segnala l'errore e mantiene i documenti nel #g[Fascicolo Digitale].
 - *Inclusioni:* -
 - *Estensioni:* -
