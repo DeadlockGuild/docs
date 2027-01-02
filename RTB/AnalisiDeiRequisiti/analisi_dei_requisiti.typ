@@ -263,6 +263,7 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   - *Amministratore di sistema*: utente autenticato responsabile della gestione dei #g[Disease Pack]. Specializza Utente autenticato.
   - *Membro della rete di cura*: utente autenticato che fa parte della rete di cura di uno o più pazienti, come il #g[Care Navigator], il medico, il terapista, l'infermiere, la babysitter o l'insegnante. È la generalizzazione di #g[Caregiver] e specializza Utente autenticato.
     - *#g[Caregiver]*: familiare o tutore che ha la responsabilità del paziente e ne gestisce la rete di cura. Eredita da Membro della rete di cura.
+    - *Membro di supporto*: membro della rete di cura diverso dal #g[Caregiver], come il #g[Care Navigator], il medico, il terapista, l'infermiere, la babysitter o l'insegnante. Specializza Utente autenticato.
 - *Servizio di autenticazione:* servizio esterno di gestione delle identità e di verifica a più fattori, con cui il sistema interagisce per registrare e autenticare gli utenti.
 
 == Elenco dei Casi d'uso
@@ -1415,6 +1416,132 @@ Gli #g[attori] individuati per il progetto *RareCare* sono i seguenti:
   + Il sistema mostra il numero della versione e le informazioni relative al suo caricamento.
 - *Scenari alternativi:* -
 - *Scenari di errore:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+#figure(
+  image("/assets/use_cases/UC-gestione-rete.png", width: 100%),
+  caption: [Diagramma dei #g[casi d'uso] UCXX, UCXX, UCXX e UCXX],
+) <fig_ucxx>
+
+=== UCXX - Aggiunta di una persona alla rete <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+- *Postcondizioni:*
+  - Un invito per entrare nella rete di cura del paziente è stato inviato alla persona indicata ed è in attesa di accettazione o rifiuto.
+- *Trigger:* Il Caregiver seleziona l'opzione per aggiungere una persona alla rete di cura del paziente.
+- *Scenario principale:*
+  + Il sistema mostra il modulo per invitare una persona e specificarne il ruolo nella rete di cura.
+  + Il Caregiver inserisce l'indirizzo email della persona, seleziona il ruolo e conferma l'invio dell'invito.
+  + Il sistema verifica i dati inseriti e invia l'invito alla persona indicata.
+  + Il sistema informa il Caregiver che l'invito è stato inviato.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se l'indirizzo email non è valido o la persona fa già parte della rete di cura del paziente, il sistema segnala l'errore e non invia l'invito.
+  - Al passo 3, se si verifica un errore durante l'invio dell'invito, il sistema mostra un messaggio di errore e non registra l'invito come inviato.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Eliminazione di una persona collegata alla rete <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+  - È presente almeno una persona nella rete di cura del paziente.
+- *Postcondizioni:*
+  - La persona selezionata non fa più parte della rete di cura del paziente e il suo accesso ai dati del paziente è revocato immediatamente.
+- *Trigger:* Il Caregiver seleziona l'opzione per rimuovere una persona dalla rete di cura del paziente.
+- *Scenario principale:*
+  + Il sistema mostra le persone collegate alla rete di cura del paziente.
+  + Il Caregiver seleziona la persona da rimuovere e conferma l'operazione.
+  + Il sistema rimuove la persona dalla rete di cura, revoca il suo accesso ai dati del paziente e conferma l'avvenuta rimozione.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 3, se si verifica un errore durante la rimozione, il sistema mostra un messaggio di errore e mantiene invariati l'appartenenza alla rete e i relativi permessi.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Modifica dei permessi di una persona <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+  - È presente nella rete di cura del paziente la persona di cui modificare i permessi.
+- *Postcondizioni:*
+  - Il ruolo e i relativi permessi della persona selezionata sono aggiornati nella rete di cura del paziente.
+- *Trigger:* Il Caregiver seleziona l'opzione per modificare i permessi di una persona collegata alla rete.
+- *Scenario principale:*
+  + Il sistema mostra le persone collegate alla rete di cura e i rispettivi ruoli.
+  + Il Caregiver seleziona una persona e sceglie il nuovo ruolo o i permessi da assegnarle.
+  + Il Caregiver conferma le modifiche.
+  + Il sistema aggiorna i permessi della persona in base alle scelte effettuate e informa il Caregiver dell'avvenuto aggiornamento.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 4, se si verifica un errore durante l'aggiornamento, il sistema mostra un messaggio di errore e mantiene i permessi precedenti.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Visualizzazione degli attori collegati <ucxx>
+- *#g[Attore] principale:* Caregiver
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione con il ruolo di Caregiver.
+- *Postcondizioni:*
+  - Il Caregiver visualizza l'elenco degli attori collegati alla rete di cura del paziente e i rispettivi ruoli.
+- *Trigger:* Il Caregiver seleziona l'opzione per visualizzare gli attori collegati alla rete di cura del paziente.
+- *Scenario principale:*
+  + Il sistema recupera gli attori della rete di cura del paziente e i rispettivi ruoli.
+  + Il sistema mostra al Caregiver l'elenco degli attori collegati e i relativi ruoli.
+- *Scenari alternativi:*
+  - Al passo 1, se non ci sono altri attori collegati, il sistema mostra un messaggio informativo e un elenco vuoto.
+- *Scenari di errore:*
+  - Al passo 1, se si verifica un errore nel recupero degli attori, il sistema mostra un messaggio di errore senza caricare l'elenco.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Accettazione di un invito alla rete di cura <ucxx>
+- *#g[Attore] principale:* Membro di supporto
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione ed è destinatario di un invito pendente alla rete di cura di un paziente, inviato dal #g[Caregiver].
+- *Postcondizioni:*
+  - L'invito è accettato e il Membro di supporto è aggiunto alla rete di cura del paziente con il ruolo e i permessi indicati nell'invito.
+- *Trigger:* Il Membro di supporto invitato seleziona l'opzione per accettare l'invito.
+- *Scenario principale:*
+  + Il sistema mostra i dettagli dell'invito ricevuto, inclusi il paziente e il ruolo proposto.
+  + Il Membro di supporto conferma di voler entrare nella rete di cura.
+  + Il sistema registra l'accettazione, aggiunge il Membro di supporto alla rete con il ruolo e i permessi indicati nell'invito e informa l'utente dell'avvenuta accettazione.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 2, se l'invito non è più pendente o non è valido, il sistema mostra un messaggio di errore e non modifica la rete di cura.
+  - Al passo 3, se si verifica un errore durante la registrazione dell'accettazione, il sistema mostra un messaggio di errore e mantiene invariato lo stato dell'invito e la rete di cura.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Generalizzazioni:* -
+
+=== UCXX - Rifiuto di un invito alla rete di cura <ucxx>
+- *#g[Attore] principale:* Membro di supporto
+- *#g[Attori] secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nell'applicazione ed è destinatario di un invito pendente alla rete di cura di un paziente, inviato dal #g[Caregiver].
+- *Postcondizioni:*
+  - L'invito è rifiutato e l'utente non viene aggiunto alla rete di cura del paziente.
+- *Trigger:* Il Membro di supporto invitato seleziona l'opzione per rifiutare l'invito.
+- *Scenario principale:*
+  + Il sistema mostra i dettagli dell'invito ricevuto.
+  + Il Membro di supporto conferma di voler rifiutare l'invito.
+  + Il sistema registra il rifiuto, non aggiunge l'utente alla rete di cura e informa l'utente dell'avvenuto rifiuto.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Al passo 2, se l'invito non è più pendente o non è valido, il sistema mostra un messaggio di errore senza modificarne lo stato.
+  - Al passo 3, se si verifica un errore durante la registrazione del rifiuto, il sistema mostra un messaggio di errore e mantiene lo stato precedente dell'invito.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Generalizzazioni:* -
